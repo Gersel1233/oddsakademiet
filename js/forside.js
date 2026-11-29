@@ -14,7 +14,7 @@
   const t = (s) => String(s || '').replace(':00', '').replace(':', '.');
   const kr = (n) => Number(n).toLocaleString('da-DK') + ' kr.';
   const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const BESTIL = 'bestil.html';
+  const BESTIL = document.documentElement.dataset.bestil || 'bestil.html';
   const bestilLink = (ret, kat) => (ret || kat)
     ? `${BESTIL}?ret=${encodeURIComponent(ret || '')}&kat=${encodeURIComponent(kat || '')}#bestil`
     : `${BESTIL}#bestil`;
@@ -104,7 +104,7 @@
   };
 
   /* ---------- kortene "Det, folk kommer tilbage efter" ---------- */
-  const IMG = 'ny/assets/v2/';
+  const IMG = document.documentElement.dataset.img || 'ny/assets/v2/';
   const tegnKort = () => {
     const el = $('#kort'); if (!el) return;
     const iso = idagISO(), l = retter(iso), nu = new Date();

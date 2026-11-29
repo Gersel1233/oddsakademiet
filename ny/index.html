@@ -1,14 +1,194 @@
 <!doctype html>
-<html lang="da">
+<html lang="da" data-bestil="../" data-img="assets/v2/">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>Spiis</title>
-<!-- Det nye design blev bygget her afsnit for afsnit og er nu selve forsiden (24/10).
-     Filerne ligger stadig i ny/ (spiis-ny.js, motor.css, billeder, skrifter). -->
-<link rel="canonical" href="https://spiis.dk/">
-<meta http-equiv="refresh" content="0; url=../">
-<script>location.replace('../' + location.search + location.hash);</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spiis – Hjemmelavet mad i Karlslunde | Dagens ret &amp; catering</title>
+  <meta name="description" content="Spiis i Karlslunde laver hjemmelavet mad fra bunden. Se dagens ret, bestil takeaway eller spis her, prøv vores tapas – og lad os holde jeres næste selskab. Kongens Enge 42, 2690 Karlslunde." />
+  <meta name="theme-color" content="#24170F" data-temafarve />
+  <meta property="og:title" content="Spiis – Hjemmelavet mad i Karlslunde" />
+  <meta property="og:description" content="Dagens ret, tapas og catering fra Spiis i Karlslunde Idrætsforening. Hjemmelavet fra bunden, hver eneste dag." />
+  <meta property="og:type" content="restaurant.restaurant" />
+  <meta property="og:url" content="https://spiis.dk/" />
+  <meta property="og:site_name" content="Spiis" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:image" content="https://spiis.dk/assets/selskab-3.jpg" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:alt" content="Hjemmelavet mad fra Spiis i Karlslunde" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spiis – Hjemmelavet mad i Karlslunde" />
+  <meta name="twitter:description" content="Dagens ret, tapas og catering fra Spiis i Karlslunde Idrætsforening." />
+  <meta name="twitter:image" content="https://spiis.dk/assets/selskab-3.jpg" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="../assets/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="../assets/favicon-96.png" />
+  <link rel="canonical" href="https://spiis.dk/" />
+  <meta name="robots" content="noindex" />
+  <!-- fortæller Google sidens navn, logo og forretning – pænere søgeresultat -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": "https://spiis.dk/",
+        "name": "Spiis",
+        "alternateName": "spiis.dk",
+        "creator": { "@type": "Organization", "name": "Lesreg", "url": "https://lesreg.com" }
+      },
+      {
+        "@type": "Restaurant",
+        "@id": "https://spiis.dk/#restaurant",
+        "name": "Spiis",
+        "legalName": "Spiis ApS",
+        "description": "Spiis laver hjemmelavet mad fra bunden i Karlslunde – dagens ret, takeaway, tapas og catering til selskaber.",
+        "url": "https://spiis.dk/",
+        "image": [
+          "https://spiis.dk/assets/selskab-3.jpg",
+          "https://spiis.dk/assets/selskab-2.jpg"
+        ],
+        "logo": "https://spiis.dk/assets/favicon-96.png",
+        "servesCuisine": "Dansk",
+        "priceRange": "$$",
+        "currenciesAccepted": "DKK",
+        "hasMenu": "https://spiis.dk/menu.html",
+        "vatID": "DK46303717",
+        "telephone": "+45 93 99 58 58",
+        "email": "spiis.bestilling@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Kongens Enge 42",
+          "postalCode": "2690",
+          "addressLocality": "Karlslunde",
+          "addressRegion": "Region Sjælland",
+          "addressCountry": "DK"
+        },
+        "containedInPlace": {
+          "@type": "Place",
+          "name": "Karlslunde Idrætsforening"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Karlslunde" },
+          { "@type": "City", "name": "Greve" },
+          { "@type": "City", "name": "Solrød" }
+        ],
+        "potentialAction": {
+          "@type": "OrderAction",
+          "target": "https://spiis.dk/#bestil",
+          "deliveryMethod": "http://purl.org/goodrelations/v1#PickUp"
+        }
+      }
+    ]
+  }
+  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Host+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/v2/hero.webp">
+<link rel="stylesheet" href="../css/forside.css?v=__V__">
 </head>
-<body><p><a href="../">Gå til Spiis' forside</a></p></body>
+<body>
+
+
+
+
+<nav class="topbar" id="topbar"><a class="mini" href="#top" aria-label="Til toppen"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="status-top" id="aabentnu" href="#find" hidden></a>
+ <button class="menuknap" id="menuknap" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul class="links" id="links"><li><a href="#tavle">Dagens ret</a></li><li><a href="#menu">Menukort</a></li><li><a href="#selskab">Selskaber</a></li><li><a href="#find">Find os</a></li><li><a href="../#bestil">Bestil</a></li><li class="menu-ekstra"><a class="knap" href="../#bestil">Bestil mad</a><p>Kongens Enge 42, Karlslunde · <a href="tel:+4593995858">93 99 58 58</a></p></li></ul></nav>
+
+<header class="hero" id="top" data-tone="moerk">
+ <div class="hero-ind">
+  <h1 class="logo" aria-label="Spiis"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></h1>
+  <p class="lille">Hjemmelavet mad i Kiffen, Karlslunde.<br>Hver dag fra kl. 16.</p>
+  <a class="idag-linje" id="idaglinje" href="#tavle" hidden></a>
+  <p class="dagbesked" id="dagbesked" role="status" hidden></p>
+  <a class="knap or hero-knap" href="../#bestil">Bestil mad</a>
+ </div>
+</header>
+
+
+<section class="band" id="mest"><div class="ind">
+ <div class="mest-top"><h2>Det, folk kommer tilbage efter.</h2><div class="pile"><button type="button" class="pil" data-v="-1" aria-label="Forrige">←</button><button type="button" class="pil" data-v="1" aria-label="Næste">→</button></div></div>
+ <div class="kort" id="kort"></div>
+</div></section>
+
+<section class="band nyt" id="nyt" hidden><div class="ind">
+ <div class="nyt-top"><h2><span>Nyt fra Spiis.</span></h2><p class="lede">Det, vi har gang i lige nu. Tryk på et opslag for at se det i fuld størrelse.</p></div>
+ <div class="nyt-liste" id="nytliste"></div>
+</div></section>
+<dialog class="opslag" id="opslag" aria-label="Opslag"><button type="button" class="opslag-luk" id="opslagluk">Luk</button><img id="opslagbill" alt=""><div class="opslag-tekst"><h3 id="opslagtitel"></h3><p class="tekst" id="opslagtekst"></p><a class="knap" id="opslagbestil" href="../#nyheder" hidden>Bestil</a></div></dialog>
+<section class="band tavle" id="tavle" data-tone="moerk"><div class="ind g">
+ <div><h2><span>Ny ret</span> <span>hver dag.</span></h2><p class="lede">Hjemmelavet aftensmad, lavet fra bunden. Bestil til take away, eller spis her.</p>
+  <div class="pris" id="tavlepris" hidden></div>
+  <div style="margin-top:30px"><a class="knap or" id="tavleknap" href="../#bestil">Bestil dagens ret</a></div></div>
+ <div id="uge"></div>
+</div></section>
+
+<section class="band" id="menu"><div class="ind">
+ <h2 class="menu-h"><span>Burgere, bowls og brød.</span> <span>Lavet i dag.</span></h2>
+ <p class="lede">Tryk + ved en ret for at bestille. Du vælger tidspunkt, og betaler når du kommer.</p>
+ <nav class="kat-nav" id="katnav" aria-label="Kategorier"></nav>
+ <div class="menu" id="menukort"></div>
+</div></section>
+
+<section class="band selskab" id="selskab"><div class="ind g">
+ <div class="tekst">
+  <h2><span>Lad os holde</span> <span>jeres næste fest.</span></h2>
+  <p class="lede">Vi sørger for maden, opdækningen og de små detaljer. I er sammen med jeres gæster.</p>
+  <ul class="anledning"><li>Fødselsdag</li><li>Konfirmation</li><li>Mindestund</li><li>Firmafest</li></ul>
+  <p class="serverer">Tapasplatter, buffet, sliders, desserter i glas og hjemmebagt brød. Fortæl os dato og antal, så finder vi menuen sammen.</p>
+  <div class="kontakt-linje"><a class="knap or" href="../#booking">Book jeres fest</a><a class="tlf" href="tel:+4593995858">eller ring 93 99 58 58</a></div>
+  <p class="google">Vores gæster giver os 5 stjerner på Google.</p>
+ </div>
+ <div class="mosaik"><div class="stor" style="background-image:url(assets/v2/selskab-1.webp)"></div><div style="background-image:url(assets/v2/tapas-1.webp)"></div><div style="background-image:url(assets/v2/selskab-2.webp)"></div><div style="background-image:url(assets/v2/selskab-3.webp)"></div><div style="background-image:url(assets/v2/selskab-4.webp)"></div></div>
+</div></section>
+
+<section class="om" id="om">
+ <a class="om-billede om-stor" href="historie.html" aria-label="Læs historien om Janni og Martin"><div class="om-lag" data-par="-0.08"><img src="assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen" loading="lazy"></div><span>Janni og Martin · baren i Kiffen</span></a>
+ <div class="om-tekst">
+  <h2><span>Historien</span> <span>bag Spiis.</span></h2>
+  <p class="lede">Det startede med en drøm. Janni er uddannet sygeplejerske, men hun ville lave mad med passion og give folk lidt mere plads i hverdagen.</p>
+  <ol class="rejse">
+   <li><img src="assets/v2/raeveholm.webp" alt="Det første Spiis i Ræveholmcentret" loading="lazy"><b>Ræveholmcentret</b><span>Her åbnede Janni Spiis, og folk tog godt imod maden fra første dag.</span></li>
+   <li><img src="assets/v2/kiffen-bar-kvadrat.webp" alt="Baren i Kiffen" loading="lazy"><b>Kiffen</b><span>Spiis rykkede til Karlslunde Idrætsforening. Martin sagde sit job op og gik med i køkkenet.</span></li>
+   <li><img src="assets/v2/kiffen-fest-kvadrat.webp" alt="Festsalen i Kiffen dækket op til 60-års fødselsdag" loading="lazy"><b>I dag</b><span>Janni, Martin og et hold af dygtige kollegaer, der laver det hele fra bunden.</span></li>
+  </ol>
+  <a class="knap" href="historie.html">Læs hele historien</a>
+ </div>
+</section>
+
+<section class="band find" id="find" data-tone="moerk"><div class="ind g">
+ <div>
+  <h2><span>Kongens Enge 42.</span> <span>Parkér lige</span> <span>uden for døren.</span></h2>
+  <p class="lede">Spiis er cafeteriet i Karlslunde Idrætsforening, 2690 Karlslunde. Indgangen ligger ved parkeringspladsen ud mod Kongens Enge.</p>
+  <div class="kontakt"><a href="tel:+4593995858">93 99 58 58</a><a href="mailto:spiis.bestilling@gmail.com">spiis.bestilling@gmail.com</a></div>
+  <div class="find-links"><a class="knap or" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kongens+Enge+42,+2690+Karlslunde">Rute i Google Maps</a><a class="knap or" href="https://maps.apple.com/?daddr=Kongens+Enge+42,+2690+Karlslunde">Apple Kort</a></div>
+  <div id="tider"></div>
+ </div>
+ <a class="kort-boks" href="https://www.google.com/maps/search/?api=1&amp;query=Kongens+Enge+42,+2690+Karlslunde" aria-label="Åbn kortet i Google Maps"><img src="assets/v2/kort.webp" alt="Kort over Kongens Enge 42 i Karlslunde, hvor Spiis ligger i Karlslunde Idrætsforening" loading="lazy" width="860" height="860"><b class="kort-navn" aria-hidden="true">Spiis</b><span class="kort-maerke" aria-hidden="true"><i></i></span><span class="kort-kilde">Kort: Google</span><span class="kort-knap">Åbn kort</span></a>
+</div></section>
+
+
+
+
+
+<footer class="fod">
+ <div class="fod-g">
+  <div class="fod-brand"><a href="#top" class="ord" aria-label="Spiis"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></a>
+   <p>Café, take away og catering i Kiffen, cafeteriet i Karlslunde Idrætsforening. Dagens ret, burgere, bowls og tapas, lavet fra bunden.</p></div>
+  <div><h4>Kontakt</h4><address>Spiis<br>Karlslunde Idrætsforening<br>Kongens Enge 42<br>2690 Karlslunde</address><p><a href="tel:+4593995858">93 99 58 58</a><br><a href="mailto:spiis.bestilling@gmail.com">spiis.bestilling@gmail.com</a></p></div>
+  <div><h4>Åbningstider</h4><ul class="fod-tider" id="fodtider"></ul></div>
+  <div><h4>Genveje</h4><ul class="fod-links"><li><a href="#tavle">Dagens ret</a></li><li><a href="#menu">Menukort</a></li><li><a href="../#bestil">Bestil mad</a></li><li><a href="../#tapas">Tapas</a></li><li><a href="../#booking">Book et selskab</a></li><li><a href="#selskab">Selskaber og catering</a></li><li><a href="historie.html">Vores historie</a></li><li><a href="#find">Find os</a></li></ul></div>
+ </div>
+ <div class="fod-bund"><span>© 2026 Spiis · Karlslunde</span><span><a href="../admin.html" rel="nofollow">Personale</a> · <a href="https://lesreg.com">Hjemmeside af Lesreg</a></span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config.js?v=__V__"></script>
+<script src="../js/store.js?v=__V__"></script>
+<script src="../js/forside.js?v=__V__"></script>
+</body>
 </html>
