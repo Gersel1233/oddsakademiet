@@ -13,7 +13,7 @@
   const DAGE = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
   const t = (s) => String(s || '').replace(':00', '').replace(':', '.');
   const kr = (n) => Number(n).toLocaleString('da-DK') + ' kr.';
-  const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const roligt = false;
   const BESTIL = document.documentElement.dataset.bestil || 'bestil.html';
   const bestilLink = (ret, kat) => (ret || kat)
     ? `${BESTIL}?ret=${encodeURIComponent(ret || '')}&kat=${encodeURIComponent(kat || '')}#bestil`

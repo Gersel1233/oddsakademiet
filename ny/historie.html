@@ -8,7 +8,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-96.png" type="image/png" sizes="96x96">
 <meta name="description" content="Historien om Spiis: fra en drøm i Ræveholmcentret til køkkenet i Kiffen, Karlslunde Idrætsforening. Janni, Martin og et hold, der laver maden fra bunden.">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("anim")</script>
+<script>document.documentElement.classList.add("anim")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Host+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +20,7 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .ord{font:800 1em/1 "Bricolage Grotesque";letter-spacing:-.035em;display:inline-flex}
 .ord span{position:relative}
-.ord .i::after{content:"";position:absolute;left:50%;top:.03em;width:.17em;height:.17em;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
+.ord .i::after{content:"";position:absolute;left:calc(50% + .0175em);top:.03em;width:.17em;height:.17em;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
 .mini{font:400 13px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase}
 .knap{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:1px solid currentColor;font:400 15px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
 .knap:hover{background:var(--orange);border-color:var(--orange);color:#fff}
