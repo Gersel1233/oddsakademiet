@@ -125,6 +125,7 @@
       { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
       { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: `${BESTIL}#booking`, etiket: 'Book jeres fest' },
     ].filter((k) => !k.menu || r(k.menu));
+    const foer = el._loopW ? (((el.scrollLeft - el._loopW) % el._loopW) + el._loopW) % el._loopW : 0;
     el.innerHTML = L.map((k, i) => {
       const m = k.menu ? r(k.menu) : null, ud = m && m.soldout;
       const tal = k.tal || `<div class="tal"><img src="${IMG + k.img}" alt="${esc(k.alt)}" loading="lazy"></div>`;
@@ -135,6 +136,33 @@
       else bund = `<b>${m.price != null ? kr(m.price) : ''}</b><a class="plus" href="${bestilLink(m.name, m.kat)}" aria-label="Bestil ${esc(k.navn)}">+</a>`;
       return `<article class="${ud ? 'ud' : ''}" data-rev style="--i:${i}">${ud ? '<span class="maerke">Udsolgt i dag</span>' : ''}${tal}<h3>${esc(k.navn)}</h3><p>${k.tekst}</p><div class="bund">${bund}</div></article>`;
     }).join('');
+    loopKort(el, foer);
+  };
+
+  /* uendelig række: kortene ligger tre gange efter hinanden; når man har swipet forbi den
+     sidste, flyttes man usynligt tilbage til samme sted i midterste sæt, så den aldrig slutter */
+  const loopKort = (el, foer) => {
+    const orig = [...el.children];
+    if (orig.length < 3) { el._loopW = 0; return; }
+    const kloner = () => orig.map((a) => { const k = a.cloneNode(true); k.classList.add('klon', 'inde'); k.removeAttribute('data-rev'); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a,button').forEach((x) => { x.tabIndex = -1; }); return k; });
+    el.prepend(...kloner()); el.append(...kloner());
+    const maal = () => { el._loopW = orig[0].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left; };
+    maal(); el.scrollLeft = el._loopW + (foer || 0);
+    if (!el._loopKoer) {
+      el._loopKoer = true;
+      const ret = () => {
+        const w = el._loopW; if (!w) return;
+        if (el.scrollLeft < w * 0.5 || el.scrollLeft > w * 1.5) {
+          const snap = el.style.scrollSnapType; el.style.scrollSnapType = 'none';
+          el.scrollLeft += el.scrollLeft < w * 0.5 ? w : -w;
+          el.style.scrollSnapType = snap;
+        }
+      };
+      let t = 0;
+      if ('onscrollend' in window) el.addEventListener('scrollend', ret);
+      el.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(ret, 160); }, { passive: true });
+      addEventListener('resize', () => { const x = el._loopW ? (((el.scrollLeft - el._loopW) % el._loopW) + el._loopW) % el._loopW : 0; maal(); el.scrollLeft = el._loopW + x; });
+    }
   };
 
   /* ---------- ugens tavle ---------- */
@@ -310,7 +338,11 @@
   ['#kort', '#nytliste'].forEach((sel) => {
     const r = $(sel); if (!r) return;
     const st = document.createElement('div'); st.className = 'swipe-streg'; st.innerHTML = '<i></i>'; r.after(st);
-    const opd = () => { const max = r.scrollWidth - r.clientWidth, vis = r.clientWidth / Math.max(1, r.scrollWidth); st.style.visibility = max < 4 ? 'hidden' : ''; st.style.setProperty('--p', Math.min(1, vis + (max > 0 ? r.scrollLeft / max : 0) * (1 - vis)).toFixed(4)); };
+    const opd = () => {
+      const lw = r._loopW;
+      if (lw) { const x = (((r.scrollLeft - lw) % lw) + lw) % lw, vis = Math.min(1, r.clientWidth / lw); st.style.visibility = ''; st.style.setProperty('--p', Math.min(1, vis + (x / lw) * (1 - vis)).toFixed(4)); return; }
+      const max = r.scrollWidth - r.clientWidth, vis = r.clientWidth / Math.max(1, r.scrollWidth); st.style.visibility = max < 4 ? 'hidden' : ''; st.style.setProperty('--p', Math.min(1, vis + (max > 0 ? r.scrollLeft / max : 0) * (1 - vis)).toFixed(4));
+    };
     r.addEventListener('scroll', opd, { passive: true }); addEventListener('resize', opd); new MutationObserver(opd).observe(r, { childList: true }); opd();
   });
   document.querySelectorAll('.pil').forEach((k) => k.addEventListener('click', () => { const r = $('#kort'), a = r.querySelector('article'); if (a) r.scrollBy({ left: Number(k.dataset.v) * (a.offsetWidth + 22), behavior: 'smooth' }); }));
