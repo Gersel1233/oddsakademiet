@@ -1,0 +1,298 @@
+/* ============================================================
+   Spiis – den nye forside (index.html)
+   Al indhold hentes LIVE gennem SpiisStore (js/store.js) – det samme
+   datalag som admin skriver i: dagens ret, menukort, udsolgt,
+   åbningstider, nyheder, "Styr dagen"-beskeder og ferie.
+   Selve bestillingen sker på bestil.html (den gamle, gennemprøvede
+   forside), så ingen regler eller ordrer går tabt.
+   ============================================================ */
+(() => {
+  const S = window.SpiisStore || (typeof SpiisStore !== 'undefined' ? SpiisStore : null);
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DAGE = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
+  const t = (s) => String(s || '').replace(':00', '').replace(':', '.');
+  const kr = (n) => Number(n).toLocaleString('da-DK') + ' kr.';
+  const roligt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BESTIL = 'bestil.html';
+  const bestilLink = (ret, kat) => (ret || kat)
+    ? `${BESTIL}?ret=${encodeURIComponent(ret || '')}&kat=${encodeURIComponent(kat || '')}#bestil`
+    : `${BESTIL}#bestil`;
+
+  /* ---------- intro: bogstaverne falder på plads, når skrifterne er klar ---------- */
+  document.querySelectorAll('.hero-ind .lille').forEach((p) => {
+    let n = 0;
+    [...p.childNodes].forEach((nd) => {
+      if (nd.nodeType !== 3) return;
+      const f = document.createDocumentFragment();
+      nd.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { f.append(w); return; }
+        const sp = document.createElement('span'); sp.className = 'ordet'; sp.style.setProperty('--n', n++); sp.textContent = w; f.append(sp);
+      });
+      nd.replaceWith(f);
+    });
+  });
+  document.querySelectorAll('.hero-ind .ord>span').forEach((sp, i) => sp.style.setProperty('--n', i));
+  {
+    let startet = false;
+    const start = () => { if (startet) return; startet = true; requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('klar'))); };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"', 'spıs'), document.fonts.load('500 20px "Host Grotesk"'), document.fonts.load('400 15px "Tenor Sans"')]).then(start, start);
+    } else start();
+    setTimeout(start, 2000);
+  }
+
+  /* ---------- data fra admin ---------- */
+  const idagISO = () => S.todayISO();
+  const ugedag = (iso) => S.weekdayIndex(iso);
+  const retter = (iso) => S.getSiteDishes(iso).filter((d) => d && d.title);
+  const timer = () => S.getHours();
+  const menu = () => ((S.getMenu() || {}).categories || []).filter((k) => k && (k.items || []).length);
+  const findRet = (navn) => {
+    for (const k of menu()) for (const r of k.items) if (String(r.name).trim().toLowerCase() === String(navn).trim().toLowerCase()) return { ...r, kat: k.name };
+    return null;
+  };
+  const dagensPris = (iso) => {
+    const l = retter(iso); const p = l.find((d) => d.price != null && d.price !== '');
+    if (p) return Number(p.price);
+    for (let i = 0; i < 14; i++) { const d = retter(S.addDays(iso, i)).find((x) => x.price != null && x.price !== ''); if (d) return Number(d.price); }
+    return null;
+  };
+  const kanBestilleDag = (iso) => !S.isOrderingClosed(iso) && !(S.getSettings() || {}).ordersPaused;
+  const restFor = (iso, titel) => S.getRemainingFor(iso, titel);
+
+  /* ---------- "Åbner i dag kl. 16" i toppen ---------- */
+  const tegnStatus = () => {
+    const el = $('#aabentnu'); if (!el) return;
+    const iso = idagISO(), h = S.hoursFor(iso), nu = new Date();
+    const min = (x) => { const [a, b] = String(x || '0:0').split(':').map(Number); return a * 60 + b; };
+    const nuMin = nu.getHours() * 60 + nu.getMinutes();
+    const naeste = () => {
+      for (let i = 1; i <= 14; i++) {
+        const d = S.addDays(iso, i), x = S.hoursFor(d);
+        if (!x.closed && !S.isInClosure?.(d)) return (i === 1 ? 'i morgen' : DAGE[ugedag(d)].toLowerCase()) + ' kl. ' + t(x.open);
+      }
+      return '';
+    };
+    let tekst;
+    if (S.isClosureNow()) { const c = S.getClosure(); tekst = `<b>Lukket</b><span class="lang">${c.reopen ? ' · åbner ' + esc(S.formatDate(c.reopen, true).toLowerCase()) : ''}</span>`; }
+    else if (h.closed) tekst = `<b>Lukket i dag</b><span class="lang"> · åbner ${naeste()}</span>`;
+    else if (nuMin < min(h.open)) tekst = `<b>Åbner i dag kl. ${t(h.open)}</b><span class="lang"> · til ${t(h.close)}</span>`;
+    else if (nuMin < min(h.close)) tekst = `<b>Åbent nu</b><span class="lang"> · til ${t(h.close)}</span>`;
+    else tekst = `<b>Lukket for i dag</b><span class="lang"> · åbner ${naeste()}</span>`;
+    el.innerHTML = tekst; el.hidden = false;
+  };
+
+  /* ---------- toppen af forsiden: dagens ret + besked fra køkkenet ---------- */
+  const tegnIdag = () => {
+    const el = $('#idaglinje'), besked = $('#dagbesked'); const iso = idagISO();
+    const msg = S.getDayMsg(iso), c = S.getClosure();
+    const ferie = S.isClosureNow() ? (c.message || 'Vi holder lukket i en periode.') : '';
+    if (besked) {
+      const tekst = ferie || msg;
+      besked.hidden = !tekst; besked.textContent = tekst || '';
+    }
+    if (!el) return;
+    const l = retter(iso);
+    if (!l.length || S.hoursFor(iso).closed || S.isClosureNow()) { el.hidden = true; return; }
+    const pris = dagensPris(iso);
+    const alleUde = l.every((d) => d.soldout || restFor(iso, d.title) === 0);
+    el.href = bestilLink(l.length === 1 ? l[0].title : '', 'dagens');
+    el.innerHTML = `<span>I dag</span><b>${l.map((d) => esc(d.title)).join(' eller ')}</b>${alleUde ? '<em>Udsolgt</em>' : pris ? `<em>${kr(pris)}</em>` : ''}`;
+    el.hidden = false;
+  };
+
+  /* ---------- kortene "Det, folk kommer tilbage efter" ---------- */
+  const IMG = 'ny/assets/v2/';
+  const tegnKort = () => {
+    const el = $('#kort'); if (!el) return;
+    const iso = idagISO(), l = retter(iso), nu = new Date();
+    const bestilIdag = l.length && kanBestilleDag(iso) && !S.hoursFor(iso).closed;
+    const pris = dagensPris(iso);
+    const r = (n) => findRet(n);
+    const sb = r('Smash-burger som menu');
+    const L = [
+      { navn: 'Dagens ret', tal: `<div class="tal tekst or"><div><span>${DAGE[ugedag(iso)]}</span><b>${nu.getDate()}/${nu.getMonth() + 1}</b><small>${l.length ? 'Ny ret i dag' : 'Se ugens tavle'}</small></div></div>`,
+        tekst: l.length ? esc(l.map((d) => d.title).join(' eller ')) + '.' : 'Ny hjemmelavet ret hver dag. Se ugens tavle.',
+        prisTekst: pris ? kr(pris) : '',
+        knap: bestilIdag ? `<a class="plus" href="${bestilLink(l.length === 1 ? l[0].title : '', 'dagens')}" aria-label="Bestil dagens ret">+</a>` : '<a class="plus" href="#tavle" aria-label="Se ugens retter">→</a>' },
+      { navn: 'Smash-burger', img: 'smash-burger.webp', alt: 'Smash-burger med pommes og dip', tekst: sb ? esc(`Som menu med pommes, dip og sodavand: ${sb.price} kr.`) : '', menu: 'Smash-burger' },
+      { navn: 'Poke bowl', img: 'bowls.webp', alt: 'Poke bowls', tekst: esc(((r('Poke bowl') || {}).desc || '').replace(/\.$/, '')) + '.', menu: 'Poke bowl' },
+      { navn: 'Nachos', img: 'nachos.webp', alt: 'Nachos med kylling, ost, salsa og creme fraiche', tekst: esc((r('Nachos') || {}).desc || ''), menu: 'Nachos' },
+      { navn: 'Spiis-brød', img: 'brod.webp', alt: 'Hjemmebagt Spiis-brød', tekst: 'Hjemmebagt.', menu: 'Spiis-brød' },
+      { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Bestil til dagen efter.', link: `${BESTIL}#tapas`, etiket: 'Bestil tapas' },
+      { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
+      { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: `${BESTIL}#booking`, etiket: 'Book jeres fest' },
+    ].filter((k) => !k.menu || r(k.menu));
+    el.innerHTML = L.map((k, i) => {
+      const m = k.menu ? r(k.menu) : null, ud = m && m.soldout;
+      const tal = k.tal || `<div class="tal"><img src="${IMG + k.img}" alt="${esc(k.alt)}" loading="lazy"></div>`;
+      let bund;
+      if (k.knap) bund = `<b>${k.prisTekst}</b>${k.knap}`;
+      else if (k.link) bund = `<span class="ude">${esc(k.etiket)}</span><a class="plus" href="${k.link}" aria-label="${esc(k.etiket)}">→</a>`;
+      else if (ud) bund = `<b>${m.price != null ? kr(m.price) : ''}</b><span class="ude">Udsolgt</span>`;
+      else bund = `<b>${m.price != null ? kr(m.price) : ''}</b><a class="plus" href="${bestilLink(m.name, m.kat)}" aria-label="Bestil ${esc(k.navn)}">+</a>`;
+      return `<article class="${ud ? 'ud' : ''}" data-rev style="--i:${i}">${ud ? '<span class="maerke">Udsolgt i dag</span>' : ''}${tal}<h3>${esc(k.navn)}</h3><p>${k.tekst}</p><div class="bund">${bund}</div></article>`;
+    }).join('');
+  };
+
+  /* ---------- ugens tavle ---------- */
+  const tegnUge = () => {
+    const el = $('#uge'); if (!el) return;
+    const iso = idagISO(), mandag = S.addDays(iso, -ugedag(iso)), h = timer();
+    const pris = dagensPris(iso), prisEl = $('#tavlepris');
+    if (prisEl) { prisEl.hidden = !pris; if (pris) prisEl.innerHTML = `${pris}<small>kr.</small>`; }
+    const tavleKnap = $('#tavleknap');
+    if (tavleKnap) { const l = retter(iso); tavleKnap.href = bestilLink(l.length === 1 ? l[0].title : '', 'dagens'); }
+    el.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const d = S.addDays(mandag, i), l = retter(d), dag = h[i], idag = d === iso;
+      const lukket = dag.closed || S.isInClosure?.(d);
+      const ingen = S.harIngenRet(d);
+      const kanBestil = idag && l.length && kanBestilleDag(d) && !lukket;
+      let tekst;
+      if (lukket) tekst = 'Lukket';
+      else if (l.length) tekst = l.map((x) => {
+        const ude = x.soldout || restFor(d, x.title) === 0;
+        return esc(x.title) + (ude && d >= iso ? ' <em class="ude-tag">Udsolgt</em>' : '')
+          + (kanBestil && !ude ? `<a class="knap lille" href="${bestilLink(x.title, 'dagens')}">Bestil</a>` : '');
+      }).join('<i>eller</i>');
+      else tekst = ingen ? esc(S.ingenRetTekst()) : 'Ingen dagens ret';
+      const [, m, dd] = d.split('-').map(Number);
+      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}"><span class="d">${idag ? 'I dag' : DAGE[i].slice(0, 3)}<br>${dd}/${m}</span><span class="t">${tekst}</span></div>`;
+    }).join('');
+  };
+
+  /* ---------- menukort ---------- */
+  const katId = (n) => 'kat-' + String(n).toLowerCase().replace(/[^a-z0-9æøå]+/g, '-');
+  const tegnMenu = () => {
+    const el = $('#menukort'), nav = $('#katnav'); if (!el) return;
+    const M = menu();
+    if (nav) nav.innerHTML = M.map((k) => `<a href="#${katId(k.name)}">${esc(k.name)}</a>`).join('');
+    el.innerHTML = M.map((k) => `<div class="kat" id="${katId(k.name)}"><h3>${esc(k.name)}</h3>${k.items.map((r) => {
+      const harPris = r.price != null && r.price !== '';
+      const ud = !!r.soldout;
+      const faa = !ud && r.left != null && r.left !== '' ? `<span class="i-kurv">Kun ${Number(r.left)} tilbage</span>` : '';
+      return `<div class="ret ${ud ? 'ud' : ''}"><div><b>${esc(r.name)}${faa}</b>${r.desc ? `<i>${esc(r.desc)}</i>` : ''}</div>${ud ? '<span class="ud-tag">Udsolgt</span>' : ''}<em>${harPris ? kr(r.price) : 'Spørg i baren'}</em>${harPris && !ud ? `<a class="plus" href="${bestilLink(r.name, k.name)}" aria-label="Bestil ${esc(r.name)}">+</a>` : '<span class="plus-tom"></span>'}</div>`;
+    }).join('')}</div>`).join('');
+  };
+
+  /* ---------- nyheder fra admin ---------- */
+  let nytListe = [];
+  const tegnNyt = () => {
+    const sek = $('#nyt'), liste = $('#nytliste'); if (!sek || !liste) return;
+    nytListe = S.getNews().filter((n) => S.newsVisibleNow(n) && (n.image || n.title));
+    if (!nytListe.length) { sek.hidden = true; return; }
+    const dato = (x) => { if (!x) return ''; const d = new Date(x); return isNaN(d) ? '' : 'Lagt op ' + d.getDate() + '/' + (d.getMonth() + 1); };
+    liste.innerHTML = nytListe.map((n, i) => `<div class="nyhed" data-rev style="--i:${i}"><button type="button" class="ram" data-nyhed="${i}" aria-label="Se opslaget ${esc(n.title)}">${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ''}</button><span class="dato">${dato(n.createdAt)}</span><h3>${esc(n.title)}</h3>${n.price ? `<span class="pris">${kr(n.price)}</span>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}<div class="nyhed-knapper"><button type="button" class="se" data-nyhed="${i}">Se opslaget</button>${(n.orderable || n.cta) ? `<a class="se or" href="${BESTIL}#nyheder">Bestil</a>` : ''}</div></div>`).join('');
+    sek.hidden = false;
+  };
+  {
+    const dlg = $('#opslag');
+    document.addEventListener('click', (e) => {
+      const k = e.target.closest('[data-nyhed]'); if (!k || !dlg) return;
+      const n = nytListe[+k.dataset.nyhed]; if (!n) return;
+      $('#opslagbill').src = n.image || ''; $('#opslagbill').alt = n.title || '';
+      $('#opslagbill').hidden = !n.image;
+      $('#opslagtitel').textContent = n.title || '';
+      $('#opslagtekst').textContent = n.text || '';
+      const b = $('#opslagbestil'); if (b) b.hidden = !(n.orderable || n.cta);
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+    if (dlg) {
+      $('#opslagluk').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
+  }
+
+  /* ---------- åbningstider ---------- */
+  const tegnTider = () => {
+    const h = timer(), wd = ugedag(idagISO());
+    const fod = $('#fodtider'), tid = $('#tider');
+    if (fod) fod.innerHTML = h.map((x, i) => `<li><span>${DAGE[i]}</span><span>${x.closed ? 'Lukket' : t(x.open) + '–' + t(x.close)}</span></li>`).join('');
+    if (tid) tid.innerHTML = h.map((x, i) => `<div class="tid ${i === wd ? 'nu' : ''}"><span>${DAGE[i]}</span><span>${x.closed ? 'Lukket' : t(x.open) + ' – ' + t(x.close)}</span></div>`).join('');
+  };
+
+  /* ---------- alt tegnes, når de rigtige data er hentet ---------- */
+  let tegnet = false;
+  const tegnAlt = () => {
+    try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMenu(); tegnNyt(); tegnTider(); } catch (e) { console.error(e); }
+    document.documentElement.classList.add('data-klar');
+    if (!tegnet) { tegnet = true; startRev(); }
+    else markerNye();
+  };
+  const fejlVisning = () => {
+    if (tegnet) return;
+    const msg = '<p class="henter">Vi kan ikke hente menuen lige nu. Ring på <a href="tel:+4593995858">93 99 58 58</a>, eller <a href="bestil.html#bestil">prøv bestillingen</a>.</p>';
+    ['#uge', '#menukort', '#kort'].forEach((s) => { const el = $(s); if (el) el.innerHTML = msg; });
+  };
+  if (!S) { fejlVisning(); }
+  else {
+    S.subscribe(() => { if (S.isCloud() || !S.isCloudConfigured()) tegnAlt(); });
+    if (S.isCloud() || !S.isCloudConfigured()) tegnAlt();
+    setTimeout(() => { if (!tegnet) { if (S.isCloudDown && S.isCloudDown()) fejlVisning(); } }, 8000);
+    setInterval(() => { if (tegnet) tegnStatus(); }, 60000);
+  }
+
+  /* ---------- bevægelse: dukker blødt op ved scroll ---------- */
+  let io = null;
+  function marker(el, type, i) {
+    if (!el.hasAttribute('data-rev')) el.setAttribute('data-rev', type || '');
+    if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', i % 6);
+    if (io) io.observe(el);
+  }
+  function markerNye() {
+    if (!io) return;
+    document.querySelectorAll('[data-rev]:not(.inde)').forEach((el) => io.observe(el));
+    ['#uge .dag', '.menu .kat', '#tider .tid'].forEach((s) => document.querySelectorAll(s).forEach((el, i) => { if (!el.hasAttribute('data-rev')) marker(el, '', i); }));
+  }
+  function startRev() {
+    if (roligt || !('IntersectionObserver' in window)) return;
+    io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); io.unobserve(x.target); } }), { threshold: 0.12 });
+    const v = (sel, type) => document.querySelectorAll(sel).forEach((el, i) => marker(el, type, i));
+    v('section:not(.hero) h2, section .lede');
+    v('#uge .dag'); v('.menu .kat'); v('.anledning li'); v('.rejse li'); v('#tider .tid'); v('.fod-g > div');
+    v('.selskab .mosaik > *', 'billede'); v('.kort-boks', 'billede');
+    document.querySelectorAll('[data-rev]').forEach((el) => io.observe(el));
+    document.documentElement.classList.add('rev');
+    startBev();
+  }
+  function startBev() {
+    document.querySelectorAll('section:not(.hero) h2').forEach((h) => {
+      if (!h.querySelector('span')) h.innerHTML = '<span>' + h.innerHTML + '</span>';
+      [...h.children].forEach((c, i) => { if (c.tagName === 'SPAN' && !c.querySelector(':scope > b')) { c.innerHTML = '<b>' + c.innerHTML + '</b>'; c.style.setProperty('--l', i); } });
+      h.classList.add('maske');
+    });
+    const par = [...document.querySelectorAll('[data-par]')], heroInd = $('.hero-ind');
+    let koer = false;
+    const tegn = () => {
+      koer = false; const vh = innerHeight;
+      par.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; el.style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par)).toFixed(1) + 'px'; });
+      if (heroInd && scrollY < vh) { heroInd.style.translate = '0 ' + (scrollY * 0.25).toFixed(1) + 'px'; heroInd.style.opacity = Math.max(0, 1 - scrollY / (vh * 0.75)).toFixed(3); }
+    };
+    addEventListener('scroll', () => { if (!koer) { koer = true; requestAnimationFrame(tegn); } }, { passive: true });
+    addEventListener('resize', tegn); tegn();
+  }
+
+  /* ---------- topbar + telefon-menu ---------- */
+  const bar = $('#topbar'), hero = $('#top');
+  const toner = [...document.querySelectorAll('[data-tone="moerk"]')];
+  const links = [...document.querySelectorAll('.links > li:not(.menu-ekstra) > a')].filter((a) => (a.getAttribute('href') || '').startsWith('#'));
+  const opdater = () => {
+    bar.classList.toggle('fast', hero.getBoundingClientRect().bottom < 90);
+    bar.classList.toggle('moerk', toner.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
+    const midt = innerHeight * 0.45; let aktiv = null;
+    links.forEach((a) => { const m = document.querySelector(a.getAttribute('href')); if (m) { const r = m.getBoundingClientRect(); if (r.top <= midt && r.bottom > midt) aktiv = a; } });
+    links.forEach((a) => a.classList.toggle('aktiv', a === aktiv));
+  };
+  let venter = false;
+  addEventListener('scroll', () => { if (!venter) { venter = true; requestAnimationFrame(() => { venter = false; opdater(); }); } }, { passive: true });
+  addEventListener('resize', opdater); opdater();
+  const knap = $('#menuknap');
+  document.querySelectorAll('#links > li:not(.menu-ekstra) > a').forEach((a, i) => a.style.setProperty('--n', i));
+  const saetMenu = (a) => { bar.classList.toggle('aaben', a); knap.setAttribute('aria-expanded', a); knap.textContent = a ? 'Luk' : 'Menu'; document.documentElement.style.overflow = a ? 'hidden' : ''; };
+  knap.addEventListener('click', () => saetMenu(!bar.classList.contains('aaben')));
+  document.querySelectorAll('#links a').forEach((a) => a.addEventListener('click', () => saetMenu(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('aaben')) saetMenu(false); });
+  document.querySelectorAll('.pil').forEach((k) => k.addEventListener('click', () => { const r = $('#kort'), a = r.querySelector('article'); if (a) r.scrollBy({ left: Number(k.dataset.v) * (a.offsetWidth + 22), behavior: 'smooth' }); }));
+})();

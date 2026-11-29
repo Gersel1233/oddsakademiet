@@ -1,0 +1,421 @@
+
+/* VOICE occasion – et lokalt køkken, varmt og ligefremt
+   IDEA Kiffens tavle: dagens ret og menukortet skrevet med store, fede bogstaver
+   PICTURE Janni, Martin og hunden bag disken (animeret), fuld bredde i toppen
+   COLOUR creme-papir, kaffebrun tekst, Spiis-orange som accent, mørk kaffe i Find os
+   TYPE Bricolage Grotesque (valgt af Spiis) + Host Grotesk
+   LAYOUT laptop: billede fuld bredde, logo på væggen til venstre; telefon: billede øverst, logo og knapper under */
+:root{color-scheme:light;--papir:#FBF5EC;--creme:#F4E7D6;--kaffe:#2B1F18;--kaffe2:#6B5547;--orange:#D9662A;--streg:rgba(43,31,24,.14)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--papir);color:var(--kaffe);font:16px/1.55 "Host Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ind{max-width:1240px;margin:0 auto}
+h1,h2,h3,.br{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em}
+h2{font-weight:800;font-size:clamp(38px,6vw,76px);line-height:.98;max-width:14ch}
+.lede{font:500 clamp(17px,1.6vw,20px)/1.5 "Host Grotesk";color:var(--kaffe2);max-width:46ch;margin-top:18px}
+.knap{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 "Bricolage Grotesque";text-decoration:none;border:2px solid var(--kaffe);white-space:nowrap}
+.knap.fyld{background:var(--kaffe);color:var(--papir)}
+.knap.or{background:var(--orange);border-color:var(--orange);color:#fff}
+.knap{transition:transform .2s,background .2s}.knap:hover{transform:translateY(-1px)}.knap.or:hover{background:#C2561F;border-color:#C2561F}
+.hero-knap{margin-top:30px}
+.find-links,.kontakt-linje{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+/* logo */
+.logo{display:inline-flex;flex-direction:column;align-items:center;gap:.4em}
+.ord{font:800 1em/1 "Bricolage Grotesque";letter-spacing:-.035em;display:flex}
+.ord span{position:relative}
+.ord .i::after{content:"";position:absolute;left:50%;top:.03em;width:.17em;height:.17em;border-radius:50%;background:var(--orange);transform:translateX(-50%)}
+.logo .lin{width:1.15em;height:2px;background:var(--orange)}
+.logo .sub{font:600 .13em/1 "Host Grotesk";letter-spacing:.32em;margin-right:-.32em;color:var(--kaffe2)}
+/* top */
+/* hero: fuldskærm som 11 Bar – billedet, en langsom stribe af rigtige madbilleder, logoet fast i midten, én tynd knap */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#2B1F18 url(../ny/assets/v2/hero.webp) 62% 40%/cover no-repeat;color:var(--papir)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,16,10,.38),rgba(26,16,10,.5) 55%,rgba(26,16,10,.72))}
+.strimmel{position:absolute;left:0;top:50%;transform:translateY(-58%);display:flex;gap:clamp(18px,2.6vw,40px);width:max-content;animation:glid 70s linear infinite}
+.strimmel img{height:clamp(190px,30vh,300px);aspect-ratio:3/4;object-fit:cover;display:block;filter:saturate(.95) brightness(.92)}
+@keyframes glid{to{transform:translate(-50%,-58%)}}
+.hero .tynd:hover{background:var(--papir);color:var(--kaffe)}
+
+/* i dag */
+.idag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--kaffe);background:var(--papir)}
+.idag>div{padding:26px max(2.5vw,16px);border-right:1px solid var(--streg)}
+.idag>div:last-child{border-right:0}
+.idag b{display:block;font:800 clamp(22px,2.2vw,28px)/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.idag span{display:block;color:var(--kaffe2);margin-top:6px;font-weight:500}
+.status{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:10px;vertical-align:2px;background:#3E9B5A}
+.status.luk{background:#C4432B}
+/* foto-stribe */
+.stribe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:44px}
+.stribe img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;display:block}
+.stribe img:nth-child(even){margin-top:36px}
+/* topbar: minimal – tekstlinks oppe til højre hele tiden; lille logo + blød toning først efter headeren */
+.topbar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:flex-end;align-items:center;gap:28px;padding:calc(env(safe-area-inset-top,0px) + 22px) max(4vw,16px,env(safe-area-inset-right,0px)) 16px max(4vw,16px,env(safe-area-inset-left,0px));pointer-events:none;--fg:var(--kaffe);--tb:#FBF5EC}
+.topbar.moerk{--fg:var(--papir);--tb:#2B1F18}
+.topbar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--tb);opacity:0;transition:opacity .35s}
+.topbar.fast::before{opacity:1}
+.topbar > *{pointer-events:auto}
+.topbar .mini{margin-right:auto;font-size:30px;text-decoration:none;color:var(--fg);opacity:0;pointer-events:none;transition:opacity .35s,color .3s}
+.topbar.fast .mini{opacity:1;pointer-events:auto}
+.topbar:not(.fast) .mini{position:absolute}
+.topbar .mini{margin-right:0}
+.status-top{margin-right:auto;margin-left:18px;font:500 15px/1 "Host Grotesk";color:var(--fg);opacity:.85;text-decoration:none;white-space:nowrap;transition:color .3s,opacity .3s}
+.topbar:not(.fast) .status-top{margin-left:0}
+.status-top b{font-weight:600;color:var(--orange)}
+.topbar.moerk .status-top b{color:#F2A26A}
+.status-top:hover{opacity:1}
+@media(max-width:900px){.status-top{font-size:13px;margin-left:12px}.topbar.aaben .status-top{opacity:0}}
+@media(max-width:520px){.status-top .lang{display:none}}
+.links{display:flex;gap:clamp(32px,3.6vw,60px);list-style:none;align-items:center}
+.links a{display:block;padding:6px 0;font:400 19px/1 "Host Grotesk";letter-spacing:0;text-decoration:none;color:var(--fg);transition:color .25s}
+.links a:hover,.links a.aktiv{color:var(--orange)}
+.topbar.moerk .links a:hover,.topbar.moerk .links a.aktiv{color:#F2A26A}
+.menuknap{display:none;padding:6px 0;border:0;background:transparent;color:var(--fg);font:400 19px/1 "Host Grotesk";cursor:pointer}
+@media(max-width:900px){
+ .topbar{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+ .menuknap{display:block}
+ .menuknap{position:relative;z-index:2;transition:color .4s}
+ .topbar .mini{position:relative;z-index:2}
+ .links{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:calc(env(safe-area-inset-top,0px) + 110px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);background:var(--kaffe);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .75s cubic-bezier(.76,0,.24,1),visibility 0s linear .75s;pointer-events:none}
+ .topbar.aaben .links{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .75s cubic-bezier(.76,0,.24,1),visibility 0s;pointer-events:auto}
+ .links li{overflow:hidden;border-bottom:1px solid rgba(251,245,236,.14)}
+ .links li:first-child{border-top:1px solid rgba(251,245,236,.14)}
+ .links a,.topbar.moerk .links a{color:var(--papir);padding:20px 0;font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.035em;transform:translate3d(0,105%,0);transition:transform .7s cubic-bezier(.22,1,.36,1),color .25s}
+ .topbar.aaben .links a{transform:none;transition-delay:calc(.28s + var(--n,0) * 70ms),0s}
+ .links a.aktiv,.topbar.moerk .links a.aktiv,.links a:hover{color:#F2A26A}
+ .links .menu-ekstra{margin-top:auto;border:0;overflow:visible;opacity:0;transform:translate3d(0,16px,0);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+ .topbar.aaben .links .menu-ekstra{opacity:1;transform:none;transition-delay:.6s}
+ .topbar .links .menu-ekstra .knap{display:flex;justify-content:center;width:100%;min-height:58px;padding:0 20px;color:var(--papir);transform:none;font:400 15px/1 "Tenor Sans",serif!important;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(251,245,236,.8)}
+ .topbar .links .menu-ekstra .knap:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+ .menu-ekstra p{margin-top:18px;font:500 15px/1.5 "Host Grotesk";color:rgba(251,245,236,.66)}
+ .menu-ekstra p a,.topbar.moerk .menu-ekstra p a{display:inline;padding:0;font:inherit;color:var(--papir);transform:none}
+ .topbar.aaben .menuknap,.topbar.aaben .mini{color:var(--papir)!important;opacity:1!important;pointer-events:auto}
+ .topbar.aaben::before{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.topbar::before,.topbar .mini,.links,.links a,.links .menu-ekstra{transition:none!important}}
+@media(min-width:901px){.links .menu-ekstra{display:none}}
+/* mest bestilt: runde "tallerkener" med navn, pris og en bestil-knap (lært af Foody) */
+.mest-top{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.pile{display:flex;gap:10px;flex:none}
+.pil{width:52px;height:52px;border-radius:50%;border:2px solid var(--kaffe);background:transparent;color:var(--kaffe);font:700 20px/1 "Bricolage Grotesque";cursor:pointer}
+.pil:hover{background:var(--kaffe);color:var(--papir)}
+.kort{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:44px;padding:110px 4px 18px;scrollbar-width:none}
+.kort::-webkit-scrollbar{display:none}
+.kort article{position:relative;scroll-snap-align:start;background:var(--creme);border-radius:28px;padding:118px 24px 22px;display:flex;flex-direction:column}
+.tal{position:absolute;left:50%;top:-96px;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;overflow:hidden;border:8px solid var(--papir);box-shadow:0 24px 40px -22px rgba(43,31,24,.55)}
+.tal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.kort article:hover .tal img{transform:scale(1.06) rotate(-3deg)}
+.kort h3{font:800 24px/1.1 "Bricolage Grotesque";letter-spacing:-.02em;text-align:center}
+.kort p{font:500 14.5px/1.5 "Host Grotesk";color:var(--kaffe2);text-align:center;margin-top:8px;flex:1}
+.kort .bund{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--streg)}
+.kort .bund b{font:800 22px/1 "Bricolage Grotesque";white-space:nowrap}
+.plus{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--kaffe);color:var(--papir);text-decoration:none;font:700 24px/1 "Bricolage Grotesque";transition:background .2s,transform .2s}
+.plus:hover{background:var(--orange);transform:rotate(90deg)}
+.hero-ind{position:absolute;z-index:2;left:max(8vw,16px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--papir)}
+.hero-ind .logo{font-size:clamp(120px,12vw,190px);margin:0;align-items:flex-start}
+.hero-ind .logo .ord{color:var(--papir)}
+.idag-linje{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:22px;max-width:520px;padding-top:18px;border-top:1px solid rgba(251,245,236,.28);color:var(--papir);text-decoration:none;font:700 clamp(18px,1.5vw,21px)/1.3 "Bricolage Grotesque";letter-spacing:-.01em}
+.idag-linje span{font:400 13px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A26A}
+.idag-linje em{font-style:normal;font-weight:500;color:rgba(251,245,236,.75)}
+.idag-linje:hover b{color:#F2A26A}
+@media(max-width:700px){.idag-linje{gap:8px 10px}.idag-linje span{flex-basis:100%}}
+.intro .hero-ind .idag-linje{opacity:0}
+.intro.klar .hero-ind .idag-linje{animation:strom 1s cubic-bezier(.22,1,.36,1) 1.75s both}
+.hero-ind .lille{margin-top:22px;font:500 clamp(17px,1.4vw,20px)/1.5 "Host Grotesk";color:rgba(251,245,236,.88)}
+.hero-ind .pil{margin-top:30px;display:inline-flex;gap:12px;align-items:center;white-space:nowrap;font:700 22px/1 "Bricolage Grotesque";letter-spacing:-.01em;color:#fff;text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:9px}
+.hero-ind .pil span{transition:transform .25s}.hero-ind .pil:hover span{transform:translateX(6px)}
+@media(max-width:900px){.hero::before{background:linear-gradient(180deg,rgba(26,16,10,.2) 0%,rgba(26,16,10,.35) 40%,rgba(26,16,10,.82) 70%,rgba(26,16,10,.9) 100%)}.hero-ind{top:auto;bottom:max(6vh,40px);transform:none;left:20px;right:20px}.hero-ind .logo{font-size:96px}.hero-ind .lille{font-size:17px;margin-top:14px}.hero-ind .pil{margin-top:22px;font-size:20px}}
+/* tavle */
+.tavle{background:var(--kaffe);color:var(--papir)}
+.tavle .lede{color:rgba(251,245,236,.72)}
+.tavle .g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:start}
+.pris{font:800 clamp(64px,8vw,110px)/.9 "Bricolage Grotesque";letter-spacing:-.04em;color:#F2A26A;margin-top:28px}
+.pris small{font-size:.32em;letter-spacing:0;color:rgba(251,245,236,.7);margin-left:8px}
+.tavle h2 span{display:block}
+.dag{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid rgba(251,245,236,.16)}
+.dag .d{font:700 15px/1.4 "Bricolage Grotesque";color:rgba(251,245,236,.6)}
+.dag .t{font:700 clamp(20px,2vw,25px)/1.2 "Bricolage Grotesque";letter-spacing:-.015em}
+.dag .t i{display:block;font:500 14px/1.45 "Host Grotesk";font-style:normal;color:rgba(251,245,236,.62);margin-top:5px;letter-spacing:0}
+.dag.tom .t{color:rgba(251,245,236,.4)}
+.dag.nu{background:rgba(242,162,106,.14);margin:0 -16px;padding-inline:16px;border-radius:0;border-bottom-color:transparent}
+.dag.nu .d{color:#F2A26A}
+.dag .t .knap.lille{display:flex;width:max-content;min-height:42px;padding:0 18px;margin-top:14px;font-size:12px!important;color:var(--papir)}
+/* menukort */
+.menu-h{max-width:none}.menu-h span{display:block}
+.kat-nav{display:flex;gap:26px;overflow-x:auto;margin-top:34px;padding-bottom:6px;scrollbar-width:none}
+.kat-nav::-webkit-scrollbar{display:none}
+.kat-nav a{white-space:nowrap;font:400 18px/1 "Host Grotesk";text-decoration:none;color:var(--kaffe)}
+.kat-nav a:hover{color:var(--orange)}
+.kat-nav a{flex:none}
+@media(max-width:700px){.kat-nav{display:none}}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 64px;margin-top:40px}
+.kat{scroll-margin-top:90px;margin-bottom:28px}
+.kat h3{font:800 28px/1.1 "Bricolage Grotesque";letter-spacing:-.02em;padding-bottom:12px;border-bottom:2px solid var(--kaffe)}
+.ret{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid var(--streg)}
+.ret>div{flex:1}
+.ret b{display:block;font:700 18px/1.25 "Bricolage Grotesque";letter-spacing:-.01em}
+.ret i{display:block;font:500 14px/1.45 "Host Grotesk";font-style:normal;color:var(--kaffe2);margin-top:3px}
+.ret em{font:700 18px/1 "Bricolage Grotesque";font-style:normal;white-space:nowrap}
+.ret .plus{flex:none;width:42px;height:42px;font-size:22px;border:0;cursor:pointer}
+.ret .tom-plads{flex:none;width:42px}
+.ret.ud b,.ret.ud em{color:rgba(43,31,24,.38)}
+.ret .ud-tag{font:600 13px/1 "Host Grotesk";color:var(--orange);white-space:nowrap}
+.ret .i-kurv{font:600 13px/1 "Host Grotesk";color:var(--orange);margin-left:8px}
+button.plus{border:0;cursor:pointer}
+/* kurv */
+.kurvbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:18px;padding:16px 24px;border:0;border-radius:999px;background:var(--kaffe);color:var(--papir);font:500 16px/1 "Host Grotesk";cursor:pointer;box-shadow:0 18px 40px -16px rgba(20,14,10,.7);white-space:nowrap}
+.kurvbar b{font:800 18px/1 "Bricolage Grotesque"}
+.kurvbar .se{color:#F2A26A;font-weight:600}
+.skuffe-bag{position:fixed;inset:0;z-index:40;background:rgba(20,14,10,.45)}
+.skuffe{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(460px,100%);background:var(--papir);display:flex;flex-direction:column;box-shadow:-30px 0 60px -30px rgba(20,14,10,.6)}
+.sk-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 24px 18px;border-bottom:1px solid var(--streg)}
+.sk-top h3{font:800 26px/1 "Bricolage Grotesque";letter-spacing:-.02em}
+.luk{border:0;background:none;font:400 17px/1 "Host Grotesk";color:var(--kaffe2);cursor:pointer}
+#sk-indhold{flex:1;overflow:auto;padding:8px 24px calc(env(safe-area-inset-bottom,0px) + 24px)}
+.linje{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--streg)}
+.linje>div{flex:1}.linje b{display:block;font:700 17px/1.25 "Bricolage Grotesque"}.linje small{color:var(--kaffe2);font-size:14px}
+.antal{display:flex;align-items:center;gap:10px}
+.antal button{width:34px;height:34px;border-radius:50%;border:1px solid var(--streg);background:none;font:600 18px/1 "Host Grotesk";color:var(--kaffe);cursor:pointer}
+.antal span{min-width:18px;text-align:center;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 6px;font:800 24px/1 "Bricolage Grotesque"}
+.felt{display:block;margin-top:18px}
+.felt span{display:block;font:600 14px/1.4 "Host Grotesk";color:var(--kaffe2);margin-bottom:6px}
+.felt input,.felt textarea,.felt select{width:100%;font:500 16px/1.4 "Host Grotesk";color:var(--kaffe);padding:13px 14px;border:1px solid rgba(43,31,24,.25);border-radius:12px;background:#fff}
+.tider{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tider button{padding:12px 0;border:1px solid rgba(43,31,24,.25);border-radius:10px;background:#fff;font:600 15px/1 "Host Grotesk";color:var(--kaffe);cursor:pointer}
+.tider button.valgt{background:var(--kaffe);color:var(--papir);border-color:var(--kaffe)}
+.send{margin-top:24px;width:100%;padding:18px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:800 18px/1 "Bricolage Grotesque";cursor:pointer}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.fejl{margin-top:10px;color:#B23A1E;font-size:14px;min-height:1em}
+.test-note{margin-top:14px;font-size:13px;color:var(--kaffe2);text-align:center}
+.tak{padding:36px 0}.tak h4{font:800 34px/1.05 "Bricolage Grotesque";letter-spacing:-.03em}.tak p{margin-top:14px;color:var(--kaffe2)}
+/* selskaber */
+.selskab{background:var(--creme)}
+.selskab .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,90px);align-items:center}
+.mosaik{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:clamp(200px,20vw,280px) clamp(200px,20vw,280px);gap:12px}
+.mosaik div{border-radius:20px;background-size:cover;background-position:center}
+.mosaik .stor{grid-row:span 2}
+.selskab h2{max-width:none;font-size:clamp(38px,4.4vw,64px)}
+.selskab .g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+@media(max-width:900px){.selskab .g{grid-template-columns:minmax(0,1fr)!important}}
+.selskab h2 span{display:block}
+.anledning{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px}
+.anledning li{font:800 clamp(24px,2.4vw,34px)/1.15 "Bricolage Grotesque";letter-spacing:-.025em;color:var(--kaffe)}
+.anledning li:nth-child(even){color:var(--orange)}
+.serverer{margin-top:24px;font:500 17px/1.55 "Host Grotesk";color:var(--kaffe2);max-width:46ch}
+.kontakt-linje{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px;margin-top:34px}
+.pil-mork{display:inline-flex;gap:12px;align-items:center;white-space:nowrap;font:700 22px/1 "Bricolage Grotesque";letter-spacing:-.01em;color:var(--kaffe);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:9px}
+.pil-mork span{transition:transform .25s}.pil-mork:hover span{transform:translateX(6px)}
+.tlf{font:500 17px/1 "Host Grotesk";color:var(--kaffe2);text-decoration:none}
+.tlf:hover{color:var(--kaffe)}
+.google{margin-top:26px;font:500 14px/1.4 "Host Grotesk";color:var(--kaffe2)}
+/* om */
+.om{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:min(88vh,820px);background:var(--papir)}
+.om-billede{position:relative;display:block;overflow:hidden;min-height:420px;background:var(--kaffe);color:var(--papir);text-decoration:none}
+.om-billede img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.02);transform-origin:62% 30%;transition:transform .8s}
+.om-billede:hover img{transform:scale(1.05)}
+.om-billede::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,rgba(26,16,10,0),rgba(26,16,10,.55))}
+.om-billede span{position:absolute;z-index:1;left:max(4vw,20px);bottom:28px;font:400 14px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase}
+.om-tekst{align-self:center;padding:clamp(48px,7vw,110px) max(5vw,16px) clamp(48px,7vw,110px) clamp(32px,6vw,96px)}
+.om h2{max-width:none;font-size:clamp(40px,4.6vw,68px)}.om h2 span{display:block}
+.rejse{list-style:none;margin:34px 0 40px;padding:0;border-top:1px solid var(--streg)}
+.rejse li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--streg)}
+.rejse b{font:700 20px/1.3 "Bricolage Grotesque";letter-spacing:-.01em;color:var(--kaffe)}
+.rejse span{font:500 16px/1.55 "Host Grotesk";color:var(--kaffe2)}
+@media(max-width:700px){.rejse li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tal-raekke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:38px 0 40px;padding-top:28px;border-top:1px solid var(--streg)}
+.tal-raekke b{display:block;font:800 clamp(44px,4.4vw,64px)/1 "Bricolage Grotesque";letter-spacing:-.04em;color:var(--orange)}
+.tal-raekke span{display:block;margin-top:8px;font:500 15px/1.4 "Host Grotesk";color:var(--kaffe2);max-width:22ch}
+.citat{font:700 clamp(24px,2.6vw,34px)/1.2 "Bricolage Grotesque";letter-spacing:-.02em;margin-top:24px}
+/* find os */
+.find{background:var(--kaffe);color:var(--papir)}
+.find .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.find .lede{color:rgba(251,245,236,.72)}
+.tid{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(251,245,236,.16);font:600 17px/1.2 "Bricolage Grotesque"}
+.tid.nu{color:#F2A26A}
+.tid span:last-child{white-space:nowrap}
+.kontakt{display:grid;gap:6px;margin-top:28px;font:700 22px/1.3 "Bricolage Grotesque"}
+.kontakt a{text-decoration:none}
+.find h2 span{display:block}
+.pil-lys{display:inline-flex;gap:12px;align-items:center;white-space:nowrap;font:700 20px/1 "Bricolage Grotesque";letter-spacing:-.01em;color:var(--papir);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:8px}
+.pil-lys span{transition:transform .25s}.pil-lys:hover span{transform:translateX(6px)}
+.find-links{display:flex;flex-wrap:wrap;gap:14px 30px;margin:6px 0 34px}
+.find .kontakt{margin:26px 0 6px}
+.kort-boks{position:relative;display:block;border-radius:28px;overflow:hidden;aspect-ratio:1/1;align-self:start;background:#F2EFE9;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.kort-boks img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kort-maerke{position:absolute;left:52.8%;top:50.5%;transform:translate(-50%,-50%);display:flex;pointer-events:none}
+.kort-navn{position:absolute;right:50.2%;top:51.2%;transform:translateY(-50%);min-width:16%;min-height:8.5%;display:flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:12px;background:var(--kaffe);color:var(--papir);font:800 17px/1 "Bricolage Grotesque";letter-spacing:-.01em;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.kort-maerke i{width:22px;height:22px;border-radius:50%;background:var(--orange);border:4px solid #fff;box-shadow:0 0 0 8px rgba(217,102,42,.25)}
+.kort-kilde{position:absolute;left:14px;top:12px;font:500 11px/1 "Host Grotesk";color:rgba(43,31,24,.6)}
+.kort-knap{position:absolute;right:18px;bottom:18px;padding:14px 20px;border-radius:999px;background:var(--orange);color:#fff;font:700 15px/1 "Bricolage Grotesque";box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.kort-boks:hover .kort-knap{background:#C2561F}
+.fod{background:var(--papir);padding:clamp(56px,7vw,96px) max(5vw,16px) 28px;border-top:1px solid var(--streg)}
+.fod-g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
+.fod .ord{font-size:52px;text-decoration:none;color:var(--kaffe)}
+.fod-brand p{margin-top:18px;color:var(--kaffe2);max-width:36ch;font-size:15px}
+.fod h4{font:800 18px/1 "Bricolage Grotesque";margin-bottom:14px}
+.fod address,.fod p,.fod li{font-style:normal;font-size:15px;line-height:1.7;color:var(--kaffe2)}
+.fod a{text-decoration:none}.fod a:hover{color:var(--orange)}
+.fod ul{list-style:none}
+.fod-tider li{display:flex;justify-content:space-between;gap:12px}
+.fod-tider li span:last-child{white-space:nowrap}
+.fod-bund{max-width:1240px;margin:56px auto 0;padding-top:22px;border-top:1px solid var(--streg);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:var(--kaffe2)}
+@media(max-width:900px){
+ .hero{background-position:72% 20%}
+ .idag{grid-template-columns:minmax(0,1fr)}.idag>div{border-right:0;border-top:1px solid var(--streg)}
+ .stribe{grid-template-columns:repeat(3,minmax(0,1fr))}.stribe img:nth-child(even){margin-top:0}
+ .tavle .g,.selskab .g,.find .g{grid-template-columns:minmax(0,1fr)}
+
+ .fod-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fod-brand{grid-column:1/-1}
+ .om{grid-template-columns:minmax(0,1fr)}.om-billede{min-height:0;aspect-ratio:4/3.4}.om-tekst{padding:44px 20px 60px}
+ .menu{grid-template-columns:minmax(0,1fr)}
+ .skuffe{top:auto;height:min(88svh,760px);border-radius:24px 24px 0 0}
+ .tider{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mosaik{grid-template-rows:150px 150px}
+}
+@media(min-width:901px) and (max-width:1180px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Knapper: firkantede med tynd kant og versaler (som 11 Bar) – alle steder */
+.knap,.knap.or,.knap.fyld,.kort-knap,.send,.kurvbar{border-radius:0!important;box-shadow:none;font:400 15px/1 "Tenor Sans",serif!important;letter-spacing:.14em;text-transform:uppercase}
+.knap,.knap.or,.knap.fyld{min-height:56px;padding:0 30px;background:transparent;color:inherit;border:1px solid currentColor}
+.knap:hover,.knap.or:hover,.knap.fyld:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:none}
+.hero .knap,.tavle .knap,.find .knap{color:var(--papir)}
+.kort-knap{padding:14px 20px;background:rgba(43,31,24,.85);color:var(--papir);border:1px solid rgba(251,245,236,.8)}
+.kort-boks:hover .kort-knap{background:var(--orange);border-color:var(--orange)}
+.send{background:transparent;color:var(--kaffe);border:1px solid var(--kaffe);padding:20px}
+.send:not(:disabled):hover{background:var(--kaffe);color:var(--papir)}
+.kurvbar{border:1px solid rgba(251,245,236,.7);font-size:14px!important}
+.kurvbar b{font:400 15px/1 "Tenor Sans",serif;letter-spacing:.1em}
+.kurvbar .se{font-weight:400}
+.plus,.ret .plus,button.plus{border-radius:0;background:transparent;color:var(--kaffe);border:1px solid var(--kaffe);font:400 22px/1 "Tenor Sans",serif}
+.plus:hover{background:var(--kaffe);color:var(--papir);transform:none}
+.pil{border-radius:0;border-width:1px;font:400 20px/1 "Tenor Sans",serif}
+.antal button,.tider button{border-radius:0}
+/* intro: starter først når skrifterne er hentet (ellers skifter bogstaverne form midt i animationen og hakker) */
+.intro .hero::after{content:"";position:absolute;inset:0;z-index:1;background:#1A100A;pointer-events:none;will-change:opacity}
+.intro .hero-ind .ord>span,.intro .hero-ind .lille .ordet,.intro .hero-ind .hero-knap,.intro .topbar .links{opacity:0}
+.intro .hero-ind .ord .i::after{transform:translateX(-50%) scale(0)}
+.intro .hero-ind .ord>span,.intro .hero-ind .lille .ordet{display:inline-block;will-change:transform,opacity}
+.intro.klar .hero::after{animation:slor 1.2s cubic-bezier(.4,0,.2,1) both}
+.intro.klar .hero-ind .ord>span{animation:fald 1.15s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.2s + var(--n) * 80ms)}
+.intro.klar .hero-ind .ord .i::after{animation:prik .6s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(1.05s + var(--n) * 90ms)}
+.intro.klar .hero-ind .lille .ordet{animation:strom .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(1.35s + var(--n) * 40ms)}
+.intro.klar .hero-ind .hero-knap{animation:strom 1s cubic-bezier(.22,1,.36,1) 1.95s both}
+.intro.klar .topbar .links{animation:ind 1s ease 2s both}
+@keyframes slor{from{opacity:1}to{opacity:0}}
+@keyframes fald{from{opacity:0;transform:translate3d(0,-.32em,0)}40%{opacity:1}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes prik{from{transform:translateX(-50%) scale(0)}to{transform:translateX(-50%) scale(1)}}
+@keyframes strom{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ind{from{opacity:0}to{opacity:1}}
+/* historie: et lille fotoalbum med rigtige billeder i stedet for header-billedet */
+.album{background:var(--creme)!important;overflow:hidden}
+.album::after{display:none}
+.album{display:grid;place-items:center;padding:clamp(28px,5vw,64px)}
+.album-ind{position:relative;width:min(100%,640px,calc(100svh - 160px));aspect-ratio:1/1;container-type:inline-size}
+.album .foto{position:absolute;margin:0;padding:1.6cqw 1.6cqw 0;background:#fff;box-shadow:0 28px 50px -24px rgba(43,31,24,.45),0 2px 6px rgba(43,31,24,.08);transform:rotate(var(--r));transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s}
+.album .foto img{position:static;display:block;width:100%;height:auto;object-fit:cover;transform:none!important}
+.album .foto figcaption{position:static;padding:2cqw 1cqw 2.3cqw;white-space:nowrap;font:400 max(8px,2cqw)/1.2 "Tenor Sans",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--kaffe2);text-shadow:none}
+.album .f1{--r:-3deg;width:64%;left:0;top:27%;z-index:1}.album .f1 img{aspect-ratio:3/2}
+.album .f2{--r:4deg;width:40%;right:1%;top:1%;z-index:2}.album .f2 img{aspect-ratio:1}
+.album .f3{--r:-6deg;width:37%;right:5%;bottom:1%;z-index:3}.album .f3 img{aspect-ratio:1}
+.album:hover .foto{transform:rotate(calc(var(--r) * .4)) translateY(-4px);box-shadow:0 36px 60px -26px rgba(43,31,24,.5),0 2px 6px rgba(43,31,24,.08)}
+.album span{display:none}
+@media(max-width:900px){.om{min-height:0}.album{aspect-ratio:auto!important;padding:36px 20px}.album-ind{width:min(100%,520px)}}
+@media(prefers-reduced-motion:no-preference){
+ .anim-album .album .foto{opacity:0;transform:translate3d(0,-40px,0) rotate(calc(var(--r) * 3)) scale(1.04)}
+ .anim-album .album.set .foto{opacity:1;transform:rotate(var(--r));transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+ .anim-album .album.set .f2{transition-delay:.15s}.anim-album .album.set .f1{transition-delay:.3s}.anim-album .album.set .f3{transition-delay:.45s}
+}
+/* kort: tallerkener uden foto (når vi ikke har et rigtigt billede af retten) */
+.tal.tekst{display:grid;place-items:center;background:var(--kaffe);color:var(--papir);text-align:center}
+.tal.tekst.or{background:var(--orange)}
+.tal.tekst span{display:block;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.tal.tekst b{display:block;margin-top:8px;font:800 44px/.9 "Bricolage Grotesque";letter-spacing:-.04em}
+.tal.tekst small{display:block;margin-top:8px;font:500 14px/1 "Host Grotesk";opacity:.85}
+.kort .bund .lnk{display:inline-flex;align-items:center;height:46px;padding:0 16px;border:1px solid var(--kaffe);font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--kaffe);transition:background .2s,color .2s}
+.kort .bund .lnk:hover{background:var(--kaffe);color:var(--papir)}
+.kort .bund .ude{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe2);white-space:nowrap}
+.kort .bund a.plus{text-decoration:none}
+.kort article.ud .tal{filter:grayscale(.6);opacity:.75}
+.kort .maerke{position:absolute;top:14px;left:14px;z-index:2;padding:7px 10px;background:var(--kaffe);color:var(--papir);font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* bevægelse: dukker blødt op ved scroll – kun transform/opacity/clip-path, så siden ikke bliver tung */
+@media(prefers-reduced-motion:no-preference){
+ .rev [data-rev]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0) * 70ms)}
+ .rev [data-rev].inde{opacity:1;transform:none}
+ .rev [data-rev="billede"]{opacity:1;transform:none;position:relative}
+ .rev [data-rev="billede"]::after{content:"";position:absolute;inset:-1px;z-index:5;background:var(--dække,var(--papir));transform-origin:50% 0;transition:transform 1.1s cubic-bezier(.76,0,.24,1);transition-delay:calc(var(--i,0) * 90ms);pointer-events:none}
+ .rev [data-rev="billede"].inde::after{transform:scaleY(0)}
+ .selskab{--dække:var(--creme)}.find{--dække:var(--kaffe)}
+ .rev .kort article[data-rev] .tal{transform:translateX(-50%) rotate(-25deg) scale(.86);transition:transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0) * 70ms + .1s)}
+ .rev .kort article[data-rev].inde .tal{transform:translateX(-50%)}
+}
+.kort article{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.kort article:hover{transform:translateY(-6px)}
+/* overskrifter: linjerne glider op bag en maske */
+@media(prefers-reduced-motion:no-preference){
+ .rev h2.maske{opacity:1!important;transform:none!important}
+ .rev h2.maske > span{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+ .rev h2.maske > span > b{display:block;font:inherit;transform:translate3d(0,108%,0);transition:transform 1.1s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--l,0) * 110ms)}
+ .rev h2.maske.inde > span > b{transform:none}
+ [data-par]{will-change:transform}
+}
+/* albummet: fire billeder, fast firkant der passer i kolonnen */
+@media(min-width:901px){.album{container-type:size;padding:0}.album-ind{width:min(680px,calc(100cqw - 90px),calc(100cqh - 90px))}}
+.album .fA{--r:-3deg;width:45%;left:1%;top:4%;z-index:2}.album .fA img{aspect-ratio:4/5}
+.album .f2{--r:4deg;width:34%;right:4%;top:0;z-index:1}
+.album .f1{--r:3deg;width:50%;left:auto;right:0;top:41%;z-index:3}.album .f1 img{aspect-ratio:6/5}
+.album .f3{--r:-6deg;width:32%;left:6%;right:auto;bottom:0;z-index:4}
+.anim-album .album.set .fA{transition-delay:.25s}
+/* historie: stort billede i fuld højde + tidslinje med rigtige billeder */
+.om-stor{background:var(--kaffe)}
+.om-stor .om-lag{position:absolute;inset:-8% 0;will-change:transform}
+.om-stor .om-lag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:none!important}
+.om-stor::after{height:30%!important}
+.om-stor span{display:block!important}
+.rejse li{grid-template-columns:76px minmax(0,10em) minmax(0,1fr)!important;align-items:center}
+.rejse li img{width:76px;height:76px;object-fit:cover;grid-row:span 1;display:block}
+@media(max-width:1200px){.rejse li{grid-template-columns:64px minmax(0,1fr)!important;column-gap:16px!important}.rejse li img{width:64px;height:64px;grid-row:1 / span 2}.rejse li b{align-self:end}.rejse li span{align-self:start}}
+@media(max-width:900px){.om-stor{aspect-ratio:4/4.6!important}}
+/* nyheder fra admin */
+.nyt{overflow-x:clip}
+.nyt-top{display:flex;justify-content:space-between;align-items:end;gap:24px 60px;flex-wrap:wrap}
+.nyt-top .lede{max-width:34ch;margin:0}
+.nyt-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px;margin-top:44px}
+.nyhed{display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.nyhed .ram{position:relative;overflow:hidden;background:#fff;padding:10px;box-shadow:0 24px 44px -28px rgba(43,31,24,.45)}
+.nyhed .ram img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.nyhed:hover .ram img{transform:scale(1.04)}
+.nyhed .dato{margin-top:18px;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe2)}
+.nyhed h3{margin-top:8px;font:800 26px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.nyhed .se{margin-top:14px;align-self:flex-start;display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--kaffe);font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+.nyhed:hover .se{background:var(--kaffe);color:var(--papir)}
+.nyhed .pris{margin-top:6px;font:700 18px/1 "Bricolage Grotesque"}
+.opslag{margin:auto;border:0;padding:0;max-width:min(92vw,560px);max-height:92svh;background:var(--papir);color:var(--kaffe);overflow:auto}
+.opslag::backdrop{background:rgba(26,16,10,.72)}
+.opslag[open]{animation:opslagind .5s cubic-bezier(.22,1,.36,1)}
+@keyframes opslagind{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.opslag img{display:block;width:100%;height:auto}
+.opslag-tekst{padding:18px 22px 24px}.opslag-tekst h3{font:800 26px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}.opslag-tekst p{margin-top:6px;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe2)}
+.opslag-luk{position:sticky;top:0;float:right;z-index:2;margin:12px 12px -56px 0;height:44px;padding:0 18px;border:1px solid var(--kaffe);background:var(--papir);font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media(max-width:700px){.nyt-liste{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none}.nyt-liste::-webkit-scrollbar{display:none}.nyhed{scroll-snap-align:start}}
+
+/* live-data: tilføjelser */
+.henter{padding:26px 0;color:var(--kaffe2)}
+.tavle .henter{color:rgba(251,245,236,.7)}
+.henter a{color:inherit}
+.dag .ude-tag{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A26A;margin-left:10px;font-style:normal;vertical-align:middle}
+.dag .t a.knap.lille{text-decoration:none}
+.plus-tom{width:42px;flex:none}
+a.plus{text-decoration:none}
+.dagbesked{margin-top:18px;max-width:520px;padding:14px 16px;border:1px solid rgba(251,245,236,.35);font:500 15px/1.5 "Host Grotesk";color:var(--papir);background:rgba(26,16,10,.35)}
+.nyhed .ram{border:0;cursor:pointer;display:block;width:100%;text-align:left}
+.nyhed-knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.nyhed .nyhed-knapper .se{margin-top:0;background:none;color:var(--kaffe);cursor:pointer;text-decoration:none}
+.nyhed .nyhed-knapper .se:hover{background:var(--kaffe);color:var(--papir)}
+.nyhed .nyhed-knapper .se.or{background:var(--orange);border-color:var(--orange);color:#fff}
+.nyhed p{margin-top:8px;color:var(--kaffe2);font-size:15px}
+.opslag-tekst .tekst{margin-top:10px;font:500 15px/1.6 "Host Grotesk";color:var(--kaffe2);text-transform:none;letter-spacing:0}
+.opslag-tekst .knap{margin-top:16px;color:var(--kaffe)}
