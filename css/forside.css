@@ -481,3 +481,5 @@ html{overflow-x:clip}
  .kat .ret{padding:14px 0}
  .kat-retter .ret:last-child{border-bottom:0}
 }
+/* telefon: forsidebilledet i højformat, skåret ud af 4K-billedet, så det står knivskarpt på en iPhone */
+@media(max-width:700px) and (orientation:portrait){.hero{background-image:url(../ny/assets/v2/hero-mobil.webp);background-position:50% 0}}
