@@ -545,3 +545,5 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .fod-so a:hover{background:var(--kaffe);color:var(--papir)}
 @media(max-width:900px){.foelg-g{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:700px){.so-knap{padding:18px}}
+/* åben telefonmenu helt øverst på forsiden: logoet står til venstre, "Luk" til højre (før lå de oven i hinanden) */
+.topbar.aaben .mini{position:relative;margin-right:auto}
