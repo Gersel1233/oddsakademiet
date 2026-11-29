@@ -169,13 +169,23 @@
     const el = $('#menukort'), nav = $('#katnav'); if (!el) return;
     const M = menu();
     if (nav) nav.innerHTML = M.map((k) => `<a href="#${katId(k.name)}">${esc(k.name)}</a>`).join('');
-    el.innerHTML = M.map((k) => `<div class="kat" id="${katId(k.name)}"><h3>${esc(k.name)}</h3>${k.items.map((r) => {
+    if (!katAaben) katAaben = new Set(M.length ? [M[0].name] : []);
+    el.innerHTML = M.map((k) => `<div class="kat${katAaben.has(k.name) ? ' aaben' : ''}" id="${katId(k.name)}" data-kat="${esc(k.name)}"><h3><button type="button" class="kat-knap" aria-expanded="${katAaben.has(k.name)}">${esc(k.name)}<span class="kat-tal">${k.items.length}</span></button></h3><div class="kat-retter"><div>${k.items.map((r) => {
       const harPris = r.price != null && r.price !== '';
       const ud = !!r.soldout;
       const faa = !ud && r.left != null && r.left !== '' ? `<span class="i-kurv">Kun ${Number(r.left)} tilbage</span>` : '';
       return `<div class="ret ${ud ? 'ud' : ''}"><div><b>${esc(r.name)}${faa}</b>${r.desc ? `<i>${esc(r.desc)}</i>` : ''}</div>${ud ? '<span class="ud-tag">Udsolgt</span>' : ''}<em>${harPris ? kr(r.price) : 'Spørg i baren'}</em>${harPris && !ud ? `<a class="plus" href="${bestilLink(r.name, k.name)}" aria-label="Bestil ${esc(r.name)}">+</a>` : '<span class="plus-tom"></span>'}</div>`;
-    }).join('')}</div>`).join('');
+    }).join('')}</div></div></div>`).join('');
   };
+  let katAaben = null;
+  /* telefon: kategorierne i menukortet foldes ud og sammen */
+  document.addEventListener('click', (e) => {
+    const k = e.target.closest('.kat-knap'); if (!k) return;
+    const kat = k.closest('.kat'), navn = kat.dataset.kat, aaben = !kat.classList.contains('aaben');
+    kat.classList.toggle('aaben', aaben); k.setAttribute('aria-expanded', aaben);
+    if (aaben) katAaben.add(navn); else katAaben.delete(navn);
+    if (aaben && kat.getBoundingClientRect().top < 70) kat.scrollIntoView({ block: 'start' });
+  });
 
   /* ---------- nyheder fra admin ---------- */
   let nytListe = [];
@@ -248,7 +258,7 @@
   }
   function startRev() {
     if (roligt || !('IntersectionObserver' in window)) return;
-    io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); io.unobserve(x.target); } }), { threshold: 0.12 });
+    io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); io.unobserve(x.target); } }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     const v = (sel, type) => document.querySelectorAll(sel).forEach((el, i) => marker(el, type, i));
     v('section:not(.hero) h2, section .lede');
     v('#uge .dag'); v('.menu .kat'); v('.anledning li'); v('.rejse li'); v('#tider .tid'); v('.fod-g > div');
@@ -263,6 +273,8 @@
       [...h.children].forEach((c, i) => { if (c.tagName === 'SPAN' && !c.querySelector(':scope > b')) { c.innerHTML = '<b>' + c.innerHTML + '</b>'; c.style.setProperty('--l', i); } });
       h.classList.add('maske');
     });
+    // på telefonen kører scroll-effekter, der flytter ting mens man scroller, ikke: de hakker på iPhone og føles tunge
+    if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) return;
     const par = [...document.querySelectorAll('[data-par]')], heroInd = $('.hero-ind');
     let koer = false;
     const tegn = () => {

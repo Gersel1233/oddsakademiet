@@ -113,6 +113,36 @@ footer a{text-decoration:none}
  .scene{min-height:88svh}
  .tal .g{grid-template-columns:minmax(0,1fr);gap:46px}
 }
+/* telefon: billedet først i fuld bredde, teksten under – intet der flytter sig mens man scroller */
+@media(max-width:860px){
+ html{overflow-x:clip}
+ .top{mix-blend-mode:normal;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 14px;transition:background .35s,backdrop-filter .35s}
+ .top.fast{background:rgba(26,16,10,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .top .ord{font-size:28px}
+ .top .ord .i::after{background:var(--orange)}
+ .aabning .ind{padding-bottom:56px}
+ .aabning .ned{display:none}
+ .scene,.scene.gammel{display:block;min-height:0;overflow:visible}
+ .scene:not(.gammel)::before{display:none}
+ .scene .bg{position:relative;inset:auto;aspect-ratio:4/5;overflow:hidden;translate:none!important}
+ .scene .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,16,10,.35) 0%,rgba(26,16,10,0) 22%,rgba(26,16,10,0) 52%,var(--sort) 100%)}
+ .scene .ind,.scene.hoejre .ind{display:block;position:relative;z-index:2;margin-top:-120px;padding:0 20px 84px}
+ .scene.gammel .ind{margin-top:0;padding:110px 20px 84px;display:grid;gap:48px}
+ .scene.gammel .foto{translate:none!important;max-width:340px;justify-self:center}
+ .scene .mini{margin-bottom:16px}
+ h2{font-size:clamp(40px,11.5vw,56px)}
+ .scene p{margin-top:18px;font-size:17px}
+ .anim .scene h2 .lin > span{transition-duration:.9s}
+ .anim .scene .mini,.anim .scene p{transition-duration:.8s;transition-delay:.15s}
+ .udsagn{padding:96px 20px}
+ .udsagn p{font-size:clamp(34px,9.6vw,48px)}
+ .tal{padding:84px 20px}
+ .finale{min-height:88svh}
+ .finale .bg{inset:0;transform:none!important}
+ .finale .ind{padding-bottom:64px}
+ .finale .knapper{width:100%;flex-direction:column}
+ .finale .knap{width:100%}
+}
 
 </style>
 </head>
@@ -187,7 +217,12 @@ footer a{text-decoration:none}
  const ord = [...u.querySelectorAll('.w')];
  if (!anim) { kap.forEach((k) => k.classList.add('inde')); return; }
  // kapitler: tekst glider ind
- const io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); } }), { threshold: 0.25 });
+ const telefon = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+ // topbaren får baggrund, når man har scrollet (på telefon står den ellers oven i teksten)
+ const top = document.querySelector('.top');
+ const topTjek = () => top.classList.toggle('fast', scrollY > innerHeight * 0.6);
+ addEventListener('scroll', topTjek, { passive: true }); topTjek();
+ const io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); io.unobserve(x.target); } }), { threshold: telefon ? 0.15 : 0.25 });
  kap.forEach((k) => io.observe(k));
  const finaleH = document.querySelector('.finale h2');
  finaleH.querySelectorAll('.lin > span').forEach((s, i) => { s.style.transform = 'translate3d(0,110%,0)'; s.style.transitionDelay = (i * .1) + 's'; });
@@ -201,10 +236,10 @@ footer a{text-decoration:none}
  let koer = false;
  const tegn = () => {
   koer = false; const vh = innerHeight;
-  par.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; el.style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par)).toFixed(1) + 'px'; });
+  if (!telefon) par.forEach((el) => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; el.style.translate = '0 ' + ((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par)).toFixed(1) + 'px'; });
   const r = u.getBoundingClientRect(), p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
   const n = Math.round(p * ord.length); ord.forEach((w, i) => w.classList.toggle('lys', i < n));
-  const f = fbg.parentElement.getBoundingClientRect(); if (f.top < vh && f.bottom > 0) fbg.style.transform = 'translate3d(0,' + (f.top * -0.12).toFixed(1) + 'px,0)';
+  const f = fbg.parentElement.getBoundingClientRect(); if (!telefon && f.top < vh && f.bottom > 0) fbg.style.transform = 'translate3d(0,' + (f.top * -0.12).toFixed(1) + 'px,0)';
  };
  addEventListener('scroll', () => { if (!koer) { koer = true; requestAnimationFrame(tegn); } }, { passive: true });
  addEventListener('resize', tegn); tegn();
