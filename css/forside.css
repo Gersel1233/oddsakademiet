@@ -479,4 +479,13 @@ html{overflow-x:clip}
  .kat-retter .ret:last-child{border-bottom:0}
 }
 /* telefon: forsidebilledet i højformat, skåret ud af 4K-billedet, så det står knivskarpt på en iPhone */
-@media(max-width:700px) and (orientation:portrait){.hero{background-image:url(../ny/assets/v2/hero-mobil.webp);background-position:50% 30%}}
+@media(max-width:700px) and (orientation:portrait){
+ .hero{background-image:url(../ny/assets/v2/hero-tlf.webp);background-position:50% 100%}
+ /* samme opbygning som på computeren: logo og tekst på den lyse væg, parret og hunden nedenunder */
+ .hero::before{background:linear-gradient(180deg,rgba(26,16,10,.62) 0%,rgba(26,16,10,.5) 30%,rgba(26,16,10,.18) 52%,rgba(26,16,10,0) 70%,rgba(26,16,10,.28) 100%)}
+ .hero-ind{top:calc(env(safe-area-inset-top,0px) + 84px);bottom:auto}
+ .hero-ind .logo{font-size:84px}
+ .hero-ind .lille{margin-top:10px;font-size:16px}
+ .hero-ind .hero-knap{margin-top:20px;min-height:50px}
+}
+@media(max-width:700px) and (orientation:portrait) and (max-height:700px){.hero-ind{top:calc(env(safe-area-inset-top,0px) + 70px)}.hero-ind .logo{font-size:70px}.hero-ind .hero-knap{margin-top:14px}}
