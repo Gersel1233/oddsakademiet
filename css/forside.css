@@ -516,3 +516,12 @@ html{overflow-x:clip}
  .hero-ind{top:calc(env(safe-area-inset-top,0px) + 12svh)}
 }
 /* ingen scroll-styret bevægelse på forsidebilledet: på iPhone hakkede den, når man scrollede væk og tilbage */
+
+/* Google-stjerner i selskabssektionen, med link til anmeldelserne */
+a.google{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:26px;text-decoration:none;color:var(--kaffe2)}
+.stjerner{display:inline-flex;gap:3px;color:var(--orange)}
+.stjerner svg{width:20px;height:20px;fill:currentColor}
+.g-tekst{font:500 14px/1.4 "Host Grotesk"}
+.g-tekst em{font-style:normal;margin-left:6px;color:var(--kaffe);border-bottom:1px solid var(--orange);padding-bottom:1px;white-space:nowrap}
+a.google:hover .g-tekst em{color:var(--orange)}
+@media(max-width:700px){a.google{margin-top:22px}.g-tekst em{display:inline-block;margin:6px 0 0}}
