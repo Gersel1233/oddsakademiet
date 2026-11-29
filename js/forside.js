@@ -15,9 +15,13 @@
   const kr = (n) => Number(n).toLocaleString('da-DK') + ' kr.';
   const roligt = false;
   const BESTIL = document.documentElement.dataset.bestil || 'bestil.html';
-  const bestilLink = (ret, kat) => (ret || kat)
-    ? `${BESTIL}?ret=${encodeURIComponent(ret || '')}&kat=${encodeURIComponent(kat || '')}#bestil`
-    : `${BESTIL}#bestil`;
+  // dag: forudbestilling – bestil-siden vælger selv den dag i datolisten
+  const bestilLink = (ret, kat, dag) => {
+    const q = [];
+    if (dag) q.push('dag=' + encodeURIComponent(dag));
+    if (ret || kat) q.push('ret=' + encodeURIComponent(ret || ''), 'kat=' + encodeURIComponent(kat || ''));
+    return `${BESTIL}${q.length ? '?' + q.join('&') : ''}#bestil`;
+  };
 
   /* ---------- intro: bogstaverne falder på plads, når skrifterne er klar ---------- */
   document.querySelectorAll('.hero-ind .lille').forEach((p) => {
@@ -123,7 +127,7 @@
       { navn: 'Spiis-brød', img: 'brod.webp', alt: 'Hjemmebagt Spiis-brød', tekst: 'Hjemmebagt.', menu: 'Spiis-brød' },
       { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Bestil til dagen efter.', link: `${BESTIL}#tapas`, etiket: 'Bestil tapas' },
       { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
-      { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: `${BESTIL}#booking`, etiket: 'Book jeres fest' },
+      { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: '#selskab', etiket: 'Book jeres fest' },
     ].filter((k) => !k.menu || r(k.menu));
     const foer = el._loopW ? (((el.scrollLeft - el._loopW) % el._loopW) + el._loopW) % el._loopW : 0;
     el.innerHTML = L.map((k, i) => {
@@ -174,20 +178,21 @@
     const tavleKnap = $('#tavleknap');
     if (tavleKnap) { const l = retter(iso); tavleKnap.href = bestilLink(l.length === 1 ? l[0].title : '', 'dagens'); }
     el.innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => {
-      const d = S.addDays(mandag, i), l = retter(d), dag = h[i], idag = d === iso;
+      // de næste 7 dage fra i dag (ikke mandag-søndag), så man altid kan forudbestille en uge frem
+      const d = S.addDays(iso, i), w = ugedag(d), l = retter(d), dag = S.hoursFor(d) || h[w] || {}, idag = d === iso;
       const lukket = dag.closed || S.isInClosure?.(d);
       const ingen = S.harIngenRet(d);
-      const kanBestil = idag && l.length && kanBestilleDag(d) && !lukket;
+      const kanBestil = d >= iso && l.length && kanBestilleDag(d) && !lukket;
       let tekst;
       if (lukket) tekst = 'Lukket';
       else if (l.length) tekst = l.map((x) => {
         const ude = x.soldout || restFor(d, x.title) === 0;
         return esc(x.title) + (ude && d >= iso ? ' <em class="ude-tag">Udsolgt</em>' : '')
-          + (kanBestil && !ude ? `<a class="knap lille" href="${bestilLink(x.title, 'dagens')}">Bestil</a>` : '');
+          + (kanBestil && !ude ? `<a class="knap lille" href="${bestilLink(x.title, 'dagens', d)}">${idag ? 'Bestil' : 'Forudbestil'}</a>` : '');
       }).join('<i>eller</i>');
       else tekst = ingen ? esc(S.ingenRetTekst()) : 'Ingen dagens ret';
       const [, m, dd] = d.split('-').map(Number);
-      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}"><span class="d">${idag ? 'I dag' : DAGE[i].slice(0, 3)}<br>${dd}/${m}</span><span class="t">${tekst}</span></div>`;
+      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}"><span class="d">${idag ? 'I dag' : DAGE[w].slice(0, 3)}<br>${dd}/${m}</span><span class="t">${tekst}</span></div>`;
     }).join('');
   };
 
@@ -313,6 +318,10 @@
     addEventListener('scroll', () => { if (!koer) { koer = true; requestAnimationFrame(tegn); } }, { passive: true });
     addEventListener('resize', tegn); tegn();
   }
+
+  /* selskaber: mailen går til den adresse, køkkenet har sat i admin, med en færdig skabelon */
+  const selskabMail = () => { const e = (S.getSettings() || {}).email; if (!e) return; const href = `mailto:${e}?subject=${encodeURIComponent('Selskab hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne holde et selskab hos jer 🎉\n\n')}`; document.querySelectorAll('[data-selskab-mail]').forEach((a) => { a.href = href; }); };
+  S.subscribe(selskabMail); selskabMail();
 
   /* ---------- topbar + telefon-menu ---------- */
   const bar = $('#topbar'), hero = $('#top');

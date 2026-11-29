@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bestil – Spiis i Karlslunde</title>
+<meta name="description" content="Bestil dagens ret, retter fra menukortet og tapas hos Spiis i Kiffen, Karlslunde. Vælg dag, tidspunkt og to-go eller spis her.">
+<meta name="theme-color" content="#24170F">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/favicon-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Host+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/forside.css?v=__V__">
+<link rel="stylesheet" href="motor.css?v=__V__">
+<link rel="stylesheet" href="../css/bestil-ny.css?v=__V__">
+</head>
+<body class="bestil-side">
+<!-- Bestillingen på det nye Spiis: præcis samme formularer, felter og js/main.js som den gamle
+     forside, så alt lander i køkkenets admin som det plejer, og alt man ændrer i admin
+     (dagens ret, menukort, udsolgt, tider, lukkedage, pause, nyheder) slår igennem her. Kun udseendet er nyt. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hue" viewBox="0 0 48 48"></symbol></svg>
+<nav class="topbar" id="topbar"><a class="mini" href="./" aria-label="Til toppen"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="status-top" id="aabentnu" href="./#find" hidden></a>
+ <button class="menuknap" id="menuknap" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul class="links" id="links"><li><a href="./#tavle">Dagens ret</a></li><li><a href="./#menu">Menukort</a></li><li><a href="./#selskab">Selskaber</a></li><li><a href="./#find">Find os</a></li><li><a href="#bestil">Bestil</a></li><li class="menu-ekstra"><a class="knap" href="#bestil">Bestil mad</a><p>Kongens Enge 42, Karlslunde · <a href="tel:+4593995858">93 99 58 58</a></p></li></ul></nav>
+
+<header class="bestil-top">
+ <div class="ind">
+  <span class="kicker">Bestil hos Spiis</span>
+  <h1>Vælg dag, ret<br>og tidspunkt.</h1>
+  <ol class="trin"><li><b>1</b><span>Vælg dagen. Du kan bestille op til 14 dage frem.</span></li><li><b>2</b><span>Vælg retter, og om I tager med eller spiser her.</span></li><li><b>3</b><span>Vælg tidspunkt, skriv navn og nummer, og send.</span></li></ol>
+  <nav class="hop" aria-label="Spring til"><a class="knap" href="#bestil">Mad og dagens ret</a><a class="knap" href="#tapas">Tapas</a><a class="knap" href="./#selskab">Selskaber</a></nav>
+ </div>
+</header>
+
+<div class="motor"><div id="closureBanner" class="closurebanner" hidden></div></div>
+
+<section class="sektion" id="bestil">
+  <div class="wrap">
+    <div class="hoved"><span class="kicker">Forudbestil op til 14 dage frem</span><h2>Bestil, så står<br>den klar.</h2></div>
+    <!-- Den rigtige bestilling: samme felter og samme js/main.js som før, så alt lander i
+         køkkenets admin præcis som det plejer. Kun udseendet er nyt. -->
+    <div class="motor bestil-motor">
+      <form class="card form" id="orderForm" novalidate>
+        <div class="form__grid">
+          <label class="field field--full">
+            <span>Dato</span>
+            <select id="orderDate" required></select>
+            <small class="field__hint" id="orderDishHint"></small>
+            <small class="field__hint field__hint--besked" id="dayMsgNote" hidden></small>
+          </label>
+          <div class="field field--full">
+            <span>Vælg jeres retter</span>
+            <div class="builder" id="builder"></div>
+            <div class="basketbar" id="basketBar" hidden></div>
+          </div>
+          <div class="field field--full">
+            <span>Hvordan vil I spise?</span>
+            <div class="segmented spisevalg" role="radiogroup" aria-label="Takeaway eller spis her">
+              <label><input type="radio" name="orderType" value="togo" checked><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 15h24l-2 27H14z" fill="#F2D2B6" stroke="#6B4A32" stroke-width="2" stroke-linejoin="round"/><path d="M18 15v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#6B4A32" stroke-width="2"/><use href="#hue" x="16" y="22" width="16" height="16"/></svg><b>To-go</b><small>Hent ved disken</small></span></label>
+              <label><input type="radio" name="orderType" value="spise"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="#fff" stroke="#6B4A32" stroke-width="2"/><circle cx="24" cy="26" r="8.5" fill="#F2D2B6" stroke="#6B4A32" stroke-width="1.4" opacity=".9"/><use href="#hue" x="17" y="19" width="14" height="14"/><path d="M4.5 11v6.5M7 11v6.5M9.5 11v6.5M4.5 17.5c0 2.2 1.1 3.3 2.5 3.3s2.5-1.1 2.5-3.3M7 20.8V41" fill="none" stroke="#6B4A32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.5 11c-2.8 2.4-3.6 7.6-3.6 12.2h3.6M42.5 11v30" fill="#F2D2B6" stroke="#6B4A32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Spis her</b><small>Ved bordene i Kiffen</small></span></label>
+            </div>
+            <small class="field__hint field__hint--lukket" id="typeLukketNote" hidden></small>
+            <small class="field__hint" id="packHint" hidden></small>
+            <label class="reuse" id="reuseWrap" hidden>
+              <input type="checkbox" id="reuseBox">
+              <span><strong>Vi tager vores tidligere emballage med til dagens ret</strong><br>
+              <em>Så er emballagen til dagens ret gratis – tak fordi I er med på den grønne omstilling!</em></span>
+            </label>
+          </div>
+          <label class="field">
+            <span>Tidspunkt</span>
+            <select id="orderTime" required></select>
+          </label>
+          <label class="field" id="personsField">
+            <span>Antal personer <em>(så vi kan dække bord)</em></span>
+            <input type="number" id="orderPersons" min="0" max="100" value="0">
+            <small class="field__hint" id="personsHint"></small>
+          </label>
+          <label class="field">
+            <span>Navn</span>
+            <input type="text" id="orderName" placeholder="Dit fulde navn" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Telefonnummer</span>
+            <input type="tel" id="orderPhone" placeholder="12 34 56 78" autocomplete="tel" required>
+          </label>
+          <label class="field field--full">
+            <span>Besked <em>(valgfrit)</em></span>
+            <input type="text" id="orderNote" placeholder="Fx allergier eller særlige ønsker">
+          </label>
+        </div>
+        <p class="form__error" id="orderError" hidden></p>
+        <p class="form__error" id="orderOffline" hidden></p>
+        <div class="noed" id="orderNoedudgang" hidden></div>
+        <p class="pausenote" id="orderPausedNote" hidden></p>
+        <button type="submit" class="knap knap--orange form__submit">Send bestilling</button>
+        <p class="form__note form__note--allergi">Allergi? Spørg personalet ift. allergener – vi hjælper gerne.</p>
+      </form>
+
+      <div class="card success" id="orderSuccess" hidden>
+        <div class="success__check" aria-hidden="true">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg>
+        </div>
+        <h3>Tak for din bestilling!</h3>
+        <p id="orderSuccessText"></p>
+        <button class="knap knap--lys" id="orderAgainBtn" type="button">Lav en ny bestilling</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sektion tapas" id="tapas">
+  <div class="wrap">
+    <div class="hoved"><span class="kicker">Bestilles <span data-tapas-forud>dagen før</span></span><h2>Spiis tapas.</h2></div>
+    <div class="tapas-grid">
+      <figure class="tapas-foto"><img src="assets/foto/tapas-640.webp" alt="Tapasfade med pølser, oste, oliven og dip"><figcaption>alt anrettes i hånden på dagen</figcaption></figure>
+      <div class="priskort">
+        <div class="linje"><b id="tapasPriceLabel">199 kr.</b><span>pr. person</span></div>
+        <div class="linje"><b id="tapasDuoLabel">548 kr.</b><span>for 2 personer inkl. en flaske Cava Brut Nature – anbefalet af vores vinmand</span></div>
+        <h3 class="tapas-faar">Det får I</h3>
+        <div class="motor"><ul class="tapas__items" id="tapasItems"></ul></div>
+        <ul><li>Skal bestilles senest <span data-tapas-forud>dagen før</span></li><li>Kan anrettes på porcelænsfade, klar til servering</li></ul>
+        <a class="knap" href="#tapasForm">Bestil tapas</a>
+      </div>
+    </div>
+    <div class="motor tapas-motor">
+      <form class="card form tapas__form" id="tapasForm" novalidate>
+        <h3>Bestil tapas</h3>
+        <div class="form__grid">
+          <label class="field"><span>Dato <em>(tidligst i morgen)</em></span>
+            <select id="tapasDate"></select></label>
+          <label class="field"><span>Tidspunkt</span>
+            <select id="tapasTime"></select></label>
+          <label class="field"><span>Antal personer</span>
+            <input type="number" id="tapasPersons" min="0" max="60" value="0"></label>
+          <label class="field"><span>Hvordan?</span>
+            <select id="tapasType"><option value="togo">To-go</option><option value="spise">Spis her</option></select></label>
+          <small class="field__hint field__hint--lukket field--full" id="tapasTypeNote" hidden></small>
+          <div class="tapas__cavacard field--full" id="tapasCavaCard">
+            <span class="tapas__cavatxt"><strong>Cava Brut Nature</strong><em>Anbefalet af vores vinmand · <b id="tapasCavaPrice">150 kr.</b> pr. flaske</em></span>
+            <span class="tapas__cavaqty">
+              <button type="button" class="cavabtn" data-cava="-1" aria-label="Én flaske mindre">−</button>
+              <input type="number" id="tapasCava" min="0" max="20" value="0" readonly aria-label="Antal flasker">
+              <button type="button" class="cavabtn" data-cava="1" aria-label="Én flaske mere">+</button>
+            </span>
+          </div>
+          <label class="field"><span>Navn</span>
+            <input type="text" id="tapasName" placeholder="Dit fulde navn" autocomplete="name"></label>
+          <label class="field"><span>Telefonnummer</span>
+            <input type="tel" id="tapasPhone" placeholder="12 34 56 78" autocomplete="tel"></label>
+          <label class="field field--full"><span>Besked <em>(valgfrit)</em></span>
+            <input type="text" id="tapasNote" placeholder="Fx allergier eller særlige ønsker"></label>
+        </div>
+        <div class="tapas__sum" id="tapasSum" aria-live="polite"></div>
+        <div class="tapasvilkaar">
+          <b class="tapasvilkaar__top">Ønsker I noget til eller fra fadet?</b>
+          <p>Ring til os, <b>når bestillingen er sendt</b> – så finder vi den frem og skriver ønskerne på. Ellers får I det klassiske tapasbord.</p>
+          <a class="tapasvilkaar__tlf" href="tel:+4593995858" data-spiistel><span>93 99 58 58</span></a>
+        </div>
+        <p class="pausenote" id="tapasPausedNote" hidden></p>
+        <p class="form__error" id="tapasError" hidden></p>
+        <button type="submit" class="knap form__submit tapas-send">Bestil tapas</button>
+      </form>
+
+      <div class="card success tapas__success" id="tapasSuccess" hidden>
+        <div class="success__check" aria-hidden="true">
+          <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="M14 27l8 8 16-17"/></svg>
+        </div>
+        <h3>Tak for jeres bestilling!</h3>
+        <p id="tapasSuccessText"></p>
+        <p class="tapas__ring">Ønsker I noget til eller fra fadet? Ring til os nu på
+          <a href="tel:+4593995858" data-spiistel><span>93 99 58 58</span></a> – så skriver vi det på jeres bestilling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+     og et opslag med pris kan bestilles direkte (vinduet nederst på siden). -->
+<section class="sektion" id="nyheder" hidden>
+  <div class="wrap">
+    <div class="hoved"><span class="kicker">Nyt fra køkkenet</span><h2>Bestil fra<br>vores opslag.</h2></div>
+    <div class="motor"><div class="newsgrid" id="newsGrid"></div></div>
+  </div>
+
+<footer class="bestil-fod"><a href="./" class="ord" aria-label="Til forsiden"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></a><p>Kongens Enge 42, 2690 Karlslunde · <a href="tel:+4593995858">93 99 58 58</a> · <span id="year"></span></p><p><a href="../admin.html" rel="nofollow">Personale</a> · <a href="https://lesreg.com">Hjemmeside af Lesreg</a></p></footer>
+
+
+<!-- vinduerne fra den rigtige forside: hele dagen, bestil fra en nyhed, og det sidste kig før afsendelse -->
+<div class="motor">
+  <div class="confirm" id="dayInfoWrap" hidden>
+    <div class="confirm__card daycard" role="dialog" aria-modal="true" aria-labelledby="dayInfoTitle">
+      <button type="button" class="confirm__x" id="dayInfoClose" aria-label="Luk">✕</button>
+      <p class="confirm__kicker" id="dayInfoKicker">Dagens ret</p>
+      <h3 class="confirm__title" id="dayInfoTitle">Dagen</h3>
+      <div id="dayInfoBody"></div>
+      <button type="button" class="knap knap--orange daycard__cta" id="dayInfoOrder" hidden>Bestil til denne dag</button>
+    </div>
+  </div>
+
+  <div class="confirm" id="newsOrderWrap" hidden>
+    <div class="confirm__card" role="dialog" aria-modal="true" aria-labelledby="newsOrderTitle">
+      <button type="button" class="confirm__x" id="newsOrderClose" aria-label="Luk">✕</button>
+      <p class="confirm__kicker">Bestil</p>
+      <h3 class="confirm__title" id="newsOrderTitle">Bestil</h3>
+      <p class="confirm__sub" id="newsOrderSub"></p>
+      <form id="newsOrderForm" novalidate>
+        <label class="nof">Hvornår vil du hente/modtage det?
+          <input type="date" id="newsOrderDate" required>
+        </label>
+        <label class="nof">Antal
+          <input type="number" id="newsOrderQty" min="1" max="100" value="1" required>
+        </label>
+        <label class="nof">Navn
+          <input type="text" id="newsOrderName" autocomplete="name" required>
+        </label>
+        <label class="nof">Telefon
+          <input type="tel" id="newsOrderPhone" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <p class="nof__total" id="newsOrderTotal"></p>
+        <p class="confirm__policy">Bestillingen er <b>bindende</b>. Kan du ikke komme, så ring og afbestil <b>senest 1 time før</b> – ellers opkræves beløbet, da maden allerede er forberedt.</p>
+        <p class="form__error" id="newsOrderError" hidden></p>
+        <button type="submit" class="knap knap--orange" id="newsOrderSend">Send bestilling</button>
+      </form>
+      <div class="nof__done" id="newsOrderDone" hidden>
+        <div class="nof__check">✓</div>
+        <h3>Tak for din bestilling!</h3>
+        <p id="newsOrderDoneText">Vi har modtaget din bestilling og glæder os til at lave den til dig.</p>
+        <button type="button" class="knap knap--lys" id="newsOrderDoneClose">Luk</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confirm" id="orderConfirmWrap" hidden>
+    <div class="confirm__card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <p class="confirm__kicker">Ét sidste kig</p>
+      <h3 class="confirm__title" id="confirmTitle">Tjek jeres bestilling</h3>
+      <div class="confirm__lines" id="confirmLines"></div>
+      <div class="confirm__meta" id="confirmMeta"></div>
+      <p class="confirm__policy" id="confirmPolicy">Bestillingen er <b>bindende</b>. Kan du ikke komme, så ring og afbestil <b>senest 1 time før</b> – ellers opkræves beløbet, da maden allerede er forberedt og gjort klar.</p>
+      <div class="confirm__btns">
+        <button type="button" class="knap knap--lys" id="confirmBack">← Ret noget</button>
+        <button type="button" class="knap knap--orange" id="confirmSend">Bekræft &amp; send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+     (dagens ret-kortet, tavlen og åbningstiderne tegnes af spiis-ny.js fra de samme data). -->
+<div class="motor" hidden aria-hidden="true">
+  <span id="todayLabel"></span><h3 id="todayDish"></h3><p id="todayDesc"></p><div id="todayRetter" hidden></div>
+  <span id="todayPrice"></span><span id="todayStock"></span><a href="#bestil" id="todayOrderBtn"></a>
+  <figure id="todayFoto" hidden><img id="todayFotoImg" alt=""></figure>
+  <div id="weekPlan"></div>
+  <table id="hoursTable"></table><p id="openStatus"></p>
+  <a id="contactEmail" href="mailto:spiis.bestilling@gmail.com"><span>spiis.bestilling@gmail.com</span></a>
+
+<!-- Ting som js/main.js også rører ved på den gamle forside (topmenu, video, priser m.m.).
+     Det nye design har sin egen udgave af dem, så her står de bare skjult, så motoren kører uændret. -->
+<div class="motor" hidden aria-hidden="true">
+  <header id="nav"></header><nav id="navLinks"></nav><button type="button" id="navBurger"></button>
+  <div class="hero"><video id="heroVideo" muted playsinline preload="none" src="data:,"></video></div>
+  <div class="marquee"></div><div class="today"></div>
+  <div id="awardBanner"></div><button type="button" id="awardClose"></button>
+  <div id="mobileCta"><a href="#bestil">Bestil</a></div>
+  <p id="kitchenNote"></p><p id="orderCutoff"></p><button type="button" id="noedIgen"></button>
+  <a id="contactPhone" href="tel:+4593995858"><span>93 99 58 58</span></a>
+  <a id="selskabMail" href="mailto:spiis.bestilling@gmail.com">Book</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../js/config.js?v=__V__"></script>
+<script src="../js/store.js?v=__V__"></script>
+<script src="../js/main.js?v=__V__"></script>
+<script src="til-bestil.js?v=__V__"></script>
+<script src="bestil-ny.js?v=__V__"></script>
+</body>
+</html>
