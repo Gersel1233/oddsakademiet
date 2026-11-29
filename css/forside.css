@@ -507,20 +507,12 @@ html{overflow-x:clip}
 }
 @media(max-width:700px) and (orientation:portrait) and (max-height:700px){.hero-ind{top:calc(env(safe-area-inset-top,0px) + 70px)}.hero-ind .logo{font-size:70px}.hero-ind .hero-knap{margin-top:14px}}
 
-/* forsidebilledet lever: langsom zoom ind ved åbning, og på telefonen glider det med, når man scroller
-   (scroll-animationen styres af browseren selv, ikke af JavaScript, så den hakker ikke) */
-.hero-bg{position:absolute;inset:0;z-index:0;background:inherit;will-change:scale,translate;animation:heroind 9s cubic-bezier(.2,.6,.2,1) both}
+/* forsidebilledet lever: langsom zoom ind ved åbning */
+.hero-bg{position:absolute;inset:0;z-index:0;background:inherit;animation:heroind 9s cubic-bezier(.2,.6,.2,1) both}
 .hero::before{z-index:1}
 @keyframes heroind{from{scale:1.14}to{scale:1}}
 @media(max-width:700px) and (orientation:portrait){
  .hero{height:100vh;height:100lvh;min-height:560px}
  .hero-ind{top:calc(env(safe-area-inset-top,0px) + 12svh)}
 }
-@supports (animation-timeline: scroll()){
- @media(max-width:900px){
-  .hero-bg{animation:heroind 9s cubic-bezier(.2,.6,.2,1) both,heropar linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100lvh}
-  .hero-ind{animation:heroud linear both;animation-timeline:scroll(root);animation-range:0 65lvh}
- }
-}
-@keyframes heropar{to{translate:0 18%}}
-@keyframes heroud{to{opacity:0;translate:0 -48px}}
+/* ingen scroll-styret bevægelse på forsidebilledet: på iPhone hakkede den, når man scrollede væk og tilbage */
