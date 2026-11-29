@@ -53,6 +53,9 @@ h1 .lin > span,h2 .lin > span{display:block}
 .ned{writing-mode:vertical-rl;color:var(--daemp)}
 .ned::after{content:"";display:block;width:1px;height:56px;margin:14px auto 0;background:linear-gradient(var(--papir),transparent)}
 
+.indled{margin-top:28px;max-width:46ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--daemp)}
+.anim .indled{opacity:0;animation:fade 1.2s ease 1.1s forwards}
+.scene p + p{margin-top:16px}
 /* scener: billede i fuld skærm, der glider med scroll, og tekst ovenpå */
 .scene{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--sort)}
 .scene .bg{position:absolute;inset:-14% 0;will-change:transform}
@@ -155,32 +158,32 @@ footer a{text-decoration:none}
 <header class="aabning">
  <div class="bg"><img src="assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen"></div>
  <div class="ind">
-  <div><span class="mini">Historien om Spiis</span><h1><span class="lin"><span>Fra en drøm</span></span><span class="lin"><span>til Kiffen.</span></span></h1></div>
+  <div><span class="mini">Historien om Spiis</span><h1><span class="lin"><span>Fra en drøm</span></span><span class="lin"><span>til Kiffen.</span></span></h1><p class="indled">Om en sygeplejerske med en drøm, en mand der sagde sit job op, og et køkken i Karlslunde, hvor maden bliver lavet fra bunden hver dag.</p></div>
   <span class="mini ned">Scroll</span>
  </div>
 </header>
 
 <section class="scene gammel" aria-label="Kapitel 1">
  <div class="ind">
-  <div class="tekst"><span class="mini">Kapitel 1 · Ræveholmcentret</span><h2><span class="lin"><span>Det startede</span></span><span class="lin"><span>med en drøm.</span></span></h2><p>Janni er uddannet sygeplejerske. Men hun drømte om noget andet: at lave mad med passion til de mennesker, der kom forbi. Så hun tog springet og åbnede Spiis i Ræveholmcentret.</p></div>
+  <div class="tekst"><span class="mini">Kapitel 1 · Ræveholmcentret</span><h2><span class="lin"><span>Det startede</span></span><span class="lin"><span>med en drøm.</span></span></h2><p>Janni er uddannet sygeplejerske og vant til at passe på andre mennesker. Men en drøm blev ved med at følge hende: at lave mad med passion til de mennesker, der kom forbi.</p><p>Så Janni og Martin besluttede at prøve. De åbnede Spiis i Ræveholmcentret med en enkel idé: god, hjemmelavet mad, og lidt mere plads i hverdagen til dem, der slipper for at stå med aftensmaden selv.</p></div>
   <figure class="foto" data-par="-0.06"><img src="assets/v2/hist-raeveholm.webp" alt="Det første Spiis i Ræveholmcentret" loading="lazy"><figcaption class="mini">Hvor det startede</figcaption></figure>
  </div>
 </section>
 <section class="scene" aria-label="Kapitel 2">
  <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-sal-m.webp"><img src="assets/v2/hist-sal.webp" alt="Salen i Kiffen" loading="lazy" decoding="async"></picture></div>
- <div class="ind"><div class="tekst"><span class="mini">Kapitel 2 · Kiffen</span><h2><span class="lin"><span>Folk tog</span></span><span class="lin"><span>godt imod det.</span></span></h2><p>Maden blev taget så godt imod, at Spiis voksede ud af centret. Næste skridt blev Karlslunde Idrætsforening, i cafeteriet som alle kalder Kiffen.</p></div></div>
+ <div class="ind"><div class="tekst"><span class="mini">Kapitel 2 · Kiffen</span><h2><span class="lin"><span>Folk tog</span></span><span class="lin"><span>godt imod det.</span></span></h2><p>Og folk kom. Maden blev taget så godt imod, at Spiis hurtigt voksede ud af de små rammer i centret.</p><p>Næste skridt blev Karlslunde Hallen og cafeteriet i Karlslunde Idrætsforening, som alle kalder Kiffen. Et rigtigt køkken, en sal og plads til at gøre mere af det, folk var kommet efter.</p></div></div>
 </section>
 <section class="scene hoejre" aria-label="Kapitel 3">
  <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-bar-m.webp"><img src="assets/v2/hist-bar.webp" alt="Baren i Kiffen" loading="lazy" decoding="async"></picture></div>
- <div class="ind"><div class="tekst"><span class="mini">Kapitel 3 · Martin</span><h2><span class="lin"><span>Martin</span></span><span class="lin"><span>sprang ud i det.</span></span></h2><p>Med flytningen til Kiffen traf Martin også et valg. Han sagde sit job op og gik i køkkenet sammen med Janni. Siden har de stået der side om side, som det gode team, der bærer Spiis.</p></div></div>
+ <div class="ind"><div class="tekst"><span class="mini">Kapitel 3 · Martin</span><h2><span class="lin"><span>Martin</span></span><span class="lin"><span>sprang ud i det.</span></span></h2><p>Flytningen til Kiffen krævede mere end én i køkkenet. Martin tog ansvaret på sig: han sagde sit daværende job op og satsede fuldt ud sammen med Janni.</p><p>Siden har de stået side om side ved gryderne. To mennesker, der fungerer som et rigtig godt team, og som sammen bærer Spiis hver eneste dag.</p></div></div>
 </section>
 <section class="scene" aria-label="Kapitel 4">
  <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-koekken-m.webp"><img src="assets/v2/hist-koekken.webp" alt="Køkkenet i Kiffen" loading="lazy" decoding="async"></picture></div>
- <div class="ind"><div class="tekst"><span class="mini">Kapitel 4 · Holdet</span><h2><span class="lin"><span>Et hold, der</span></span><span class="lin"><span>kan sit håndværk.</span></span></h2><p>I dag står Janni og Martin ikke alene. De har fået dygtige kollegaer, og sammen laver de dagens ret, burgere, bowls og brød fra bunden.</p></div></div>
+ <div class="ind"><div class="tekst"><span class="mini">Kapitel 4 · Holdet</span><h2><span class="lin"><span>Et hold, der</span></span><span class="lin"><span>kan sit håndværk.</span></span></h2><p>I dag står Janni og Martin heldigvis ikke alene. De har fået super dygtige kollegaer i køkkenet, som brænder for maden på samme måde.</p><p>Sammen laver de det hele fra bunden: en ny dagens ret på tavlen hver dag, smash-burgere, bowls, nachos og det hjemmebagte Spiis-brød.</p></div></div>
 </section>
 <section class="scene hoejre" aria-label="Kapitel 5">
  <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-fest-m.webp"><img src="assets/v2/hist-fest.webp" alt="Festsalen dækket op til 60-års fødselsdag" loading="lazy" decoding="async"></picture></div>
- <div class="ind"><div class="tekst"><span class="mini">Kapitel 5 · Festerne</span><h2><span class="lin"><span>Og så holder</span></span><span class="lin"><span>vi fest.</span></span></h2><p>Fødselsdage, konfirmationer, mindestunder og firmafester. Spiis sørger for maden og opdækningen, så værterne kan være sammen med deres gæster.</p></div></div>
+ <div class="ind"><div class="tekst"><span class="mini">Kapitel 5 · Festerne</span><h2><span class="lin"><span>Og så holder</span></span><span class="lin"><span>vi fest.</span></span></h2><p>Kiffen er også rammen om livets store dage. Fødselsdage, konfirmationer, mindestunder og firmafester.</p><p>Spiis sørger for maden og opdækningen, fra tapasplatter og buffet til sliders og desserter i glas, så værterne kan bruge dagen på det vigtigste: at være sammen med deres gæster.</p></div></div>
 </section>
 
 <section class="udsagn" aria-label="Det, Spiis står for">
