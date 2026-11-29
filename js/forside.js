@@ -306,5 +306,12 @@
   knap.addEventListener('click', () => saetMenu(!bar.classList.contains('aaben')));
   document.querySelectorAll('#links a').forEach((a) => a.addEventListener('click', () => saetMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('aaben')) saetMenu(false); });
+  /* swipe-rækker: en tynd streg viser hvor langt man er */
+  ['#kort', '#nytliste'].forEach((sel) => {
+    const r = $(sel); if (!r) return;
+    const st = document.createElement('div'); st.className = 'swipe-streg'; st.innerHTML = '<i></i>'; r.after(st);
+    const opd = () => { const max = r.scrollWidth - r.clientWidth, vis = r.clientWidth / Math.max(1, r.scrollWidth); st.style.visibility = max < 4 ? 'hidden' : ''; st.style.setProperty('--p', Math.min(1, vis + (max > 0 ? r.scrollLeft / max : 0) * (1 - vis)).toFixed(4)); };
+    r.addEventListener('scroll', opd, { passive: true }); addEventListener('resize', opd); new MutationObserver(opd).observe(r, { childList: true }); opd();
+  });
   document.querySelectorAll('.pil').forEach((k) => k.addEventListener('click', () => { const r = $('#kort'), a = r.querySelector('article'); if (a) r.scrollBy({ left: Number(k.dataset.v) * (a.offsetWidth + 22), behavior: 'smooth' }); }));
 })();

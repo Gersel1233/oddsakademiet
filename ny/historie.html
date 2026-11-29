@@ -56,6 +56,7 @@ h1 .lin > span,h2 .lin > span{display:block}
 /* scener: billede i fuld skærm, der glider med scroll, og tekst ovenpå */
 .scene{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--sort)}
 .scene .bg{position:absolute;inset:-14% 0;will-change:transform}
+.scene .bg picture,.finale .bg picture{display:block;width:100%;height:100%}
 .scene .bg img{width:100%;height:100%;object-fit:cover}
 .scene:not(.gammel)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(26,16,10,.55) 0%,rgba(26,16,10,0) 28%,rgba(26,16,10,.15) 55%,rgba(26,16,10,.92) 100%)}
 .scene .ind{position:relative;z-index:2;width:100%;padding:0 max(6vw,20px) clamp(70px,12vh,130px)}
@@ -139,6 +140,7 @@ footer a{text-decoration:none}
  .tal{padding:84px 20px}
  .finale{min-height:88svh}
  .finale .bg{inset:0;transform:none!important}
+ body::after{display:none}
  .finale .ind{padding-bottom:64px}
  .finale .knapper{width:100%;flex-direction:column}
  .finale .knap{width:100%}
@@ -165,19 +167,19 @@ footer a{text-decoration:none}
  </div>
 </section>
 <section class="scene" aria-label="Kapitel 2">
- <div class="bg" data-par="0.12"><img src="assets/v2/hist-sal.webp" alt="Salen i Kiffen" loading="lazy"></div>
+ <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-sal-m.webp"><img src="assets/v2/hist-sal.webp" alt="Salen i Kiffen" loading="lazy" decoding="async"></picture></div>
  <div class="ind"><div class="tekst"><span class="mini">Kapitel 2 · Kiffen</span><h2><span class="lin"><span>Folk tog</span></span><span class="lin"><span>godt imod det.</span></span></h2><p>Maden blev taget så godt imod, at Spiis voksede ud af centret. Næste skridt blev Karlslunde Idrætsforening, i cafeteriet som alle kalder Kiffen.</p></div></div>
 </section>
 <section class="scene hoejre" aria-label="Kapitel 3">
- <div class="bg" data-par="0.12"><img src="assets/v2/hist-bar.webp" alt="Baren i Kiffen" loading="lazy"></div>
+ <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-bar-m.webp"><img src="assets/v2/hist-bar.webp" alt="Baren i Kiffen" loading="lazy" decoding="async"></picture></div>
  <div class="ind"><div class="tekst"><span class="mini">Kapitel 3 · Martin</span><h2><span class="lin"><span>Martin</span></span><span class="lin"><span>sprang ud i det.</span></span></h2><p>Med flytningen til Kiffen traf Martin også et valg. Han sagde sit job op og gik i køkkenet sammen med Janni. Siden har de stået der side om side, som det gode team, der bærer Spiis.</p></div></div>
 </section>
 <section class="scene" aria-label="Kapitel 4">
- <div class="bg" data-par="0.12"><img src="assets/v2/hist-koekken.webp" alt="Køkkenet i Kiffen" loading="lazy"></div>
+ <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-koekken-m.webp"><img src="assets/v2/hist-koekken.webp" alt="Køkkenet i Kiffen" loading="lazy" decoding="async"></picture></div>
  <div class="ind"><div class="tekst"><span class="mini">Kapitel 4 · Holdet</span><h2><span class="lin"><span>Et hold, der</span></span><span class="lin"><span>kan sit håndværk.</span></span></h2><p>I dag står Janni og Martin ikke alene. De har fået dygtige kollegaer, og sammen laver de dagens ret, burgere, bowls og brød fra bunden.</p></div></div>
 </section>
 <section class="scene hoejre" aria-label="Kapitel 5">
- <div class="bg" data-par="0.12"><img src="assets/v2/hist-fest.webp" alt="Festsalen dækket op til 60-års fødselsdag" loading="lazy"></div>
+ <div class="bg" data-par="0.12"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-fest-m.webp"><img src="assets/v2/hist-fest.webp" alt="Festsalen dækket op til 60-års fødselsdag" loading="lazy" decoding="async"></picture></div>
  <div class="ind"><div class="tekst"><span class="mini">Kapitel 5 · Festerne</span><h2><span class="lin"><span>Og så holder</span></span><span class="lin"><span>vi fest.</span></span></h2><p>Fødselsdage, konfirmationer, mindestunder og firmafester. Spiis sørger for maden og opdækningen, så værterne kan være sammen med deres gæster.</p></div></div>
 </section>
 
@@ -194,7 +196,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="finale">
- <div class="bg" id="finalebg"><img src="assets/v2/hist-sal.webp" alt="" loading="lazy"></div>
+ <div class="bg" id="finalebg"><picture><source media="(max-width: 860px)" srcset="assets/v2/hist-sal-hoej.webp"><img src="assets/v2/hist-sal.webp" alt="" loading="lazy" decoding="async"></picture></div>
  <div class="ind">
   <h2><span class="lin"><span>Kom forbi</span></span><span class="lin"><span>og smag selv.</span></span></h2>
   <div class="knapper"><a class="knap" href="../#bestil">Bestil dagens ret</a><a class="knap" href="../#booking">Book et selskab</a></div>
