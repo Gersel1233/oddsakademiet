@@ -547,3 +547,18 @@ a.google:hover .g-tekst em{color:var(--orange)}
 @media(max-width:700px){.so-knap{padding:18px}}
 /* åben telefonmenu helt øverst på forsiden: logoet står til venstre, "Luk" til højre (før lå de oven i hinanden) */
 .topbar.aaben .mini{position:relative;margin-right:auto}
+
+/* Bestil-knap: altid synlig i toppen – på computer er menupunktet en knap, på telefon står den ved siden af Menu */
+.links a.links-bestil{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:1px solid var(--fg);font:400 13px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.links a.links-bestil:hover,.links a.links-bestil.aktiv{background:var(--orange);border-color:var(--orange);color:#fff}
+.top-bestil{display:none}
+@media(max-width:900px){
+ .links a.links-bestil{display:block;height:auto;padding:20px 0;border:0;font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.035em;text-transform:none}
+ .links a.links-bestil:hover{background:none;color:#F2A26A}
+ .top-bestil{display:inline-flex;align-items:center;height:38px;padding:0 14px;margin-left:auto;margin-right:16px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:2;transition:opacity .3s,color .4s,border-color .4s,background .2s}
+ .top-bestil:active{background:var(--orange);border-color:var(--orange);color:#fff}
+ .topbar.aaben .top-bestil{opacity:0;pointer-events:none}
+ .topbar:not(.fast) .top-bestil{margin-left:auto}
+}
+@media(max-width:360px){.status-top{display:none}}
+.bestil-side .top-bestil{display:none!important}

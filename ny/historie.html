@@ -31,6 +31,10 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opa
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,18px) 18px;color:var(--papir);mix-blend-mode:difference}
 .top a{text-decoration:none}
 .top .ord{font-size:30px}
+.top-h{display:flex;align-items:center;gap:22px}
+.top-bestil{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid currentColor;transition:background .2s,color .2s}
+.top-bestil:hover{background:var(--papir);color:var(--sort)}
+@media(max-width:520px){.top-h > a:first-child{display:none}}
 .top .ord .i::after{background:var(--papir)}
 
 /* åbning */
@@ -153,7 +157,7 @@ footer a{text-decoration:none}
 </head>
 <body>
 
-<nav class="top"><a href="./" aria-label="Til forsiden"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="mini" href="./">Til forsiden</a></nav>
+<nav class="top"><a href="./" aria-label="Til forsiden"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><span class="top-h"><a class="mini" href="./">Til forsiden</a><a class="mini top-bestil" href="bestil.html#bestil">Bestil</a></span></nav>
 
 <header class="aabning">
  <div class="bg"><img src="assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen"></div>
