@@ -548,17 +548,14 @@ a.google:hover .g-tekst em{color:var(--orange)}
 /* åben telefonmenu helt øverst på forsiden: logoet står til venstre, "Luk" til højre (før lå de oven i hinanden) */
 .topbar.aaben .mini{position:relative;margin-right:auto}
 
-/* Bestil-knap: altid synlig i toppen – på computer er menupunktet en knap, på telefon står den ved siden af Menu */
-.links a.links-bestil{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:1px solid var(--fg);font:400 13px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
-.links a.links-bestil:hover,.links a.links-bestil.aktiv{background:var(--orange);border-color:var(--orange);color:#fff}
-.top-bestil{display:none}
+/* Bestil-knap kun på telefon: en firkantet knap nederst på skærmen, lige under tommelfingeren.
+   Den glider op, når man har scrollet forbi forsidebilledet, og væk igen ved bunden af siden. */
+.tlf-bestil{display:none}
 @media(max-width:900px){
- .links a.links-bestil{display:block;height:auto;padding:20px 0;border:0;font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.035em;text-transform:none}
- .links a.links-bestil:hover{background:none;color:#F2A26A}
- .top-bestil{display:inline-flex;align-items:center;height:38px;padding:0 14px;margin-left:auto;margin-right:16px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:2;transition:opacity .3s,color .4s,border-color .4s,background .2s}
- .top-bestil:active{background:var(--orange);border-color:var(--orange);color:#fff}
- .topbar.aaben .top-bestil{opacity:0;pointer-events:none}
- .topbar:not(.fast) .top-bestil{margin-left:auto}
+ .tlf-bestil{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--kaffe);color:var(--papir);border:1px solid rgba(251,245,236,.35);text-decoration:none;font:400 14px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 34px -14px rgba(20,14,10,.6);transform:translate3d(0,calc(100% + 30px),0);transition:transform .45s cubic-bezier(.22,1,.36,1),background .2s;-webkit-tap-highlight-color:transparent}
+ .tlf-bestil.vis{transform:none}
+ .tlf-bestil:active{background:var(--orange);border-color:var(--orange)}
+ .topbar.aaben ~ .tlf-bestil,.menu-aaben .tlf-bestil{transform:translate3d(0,calc(100% + 30px),0)}
+ .fod{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
 }
 @media(max-width:360px){.status-top{display:none}}
-.bestil-side .top-bestil{display:none!important}

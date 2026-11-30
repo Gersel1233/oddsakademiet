@@ -31,10 +31,8 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opa
 .top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) max(4vw,18px) 18px;color:var(--papir);mix-blend-mode:difference}
 .top a{text-decoration:none}
 .top .ord{font-size:30px}
-.top-h{display:flex;align-items:center;gap:22px}
-.top-bestil{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid currentColor;transition:background .2s,color .2s}
-.top-bestil:hover{background:var(--papir);color:var(--sort)}
-@media(max-width:520px){.top-h > a:first-child{display:none}}
+.tlf-bestil{display:none}
+@media(max-width:860px){.tlf-bestil{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:45;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--papir);color:var(--sort);text-decoration:none;font:400 14px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 34px -14px rgba(0,0,0,.7);transform:translate3d(0,calc(100% + 30px),0);transition:transform .45s cubic-bezier(.22,1,.36,1)}.tlf-bestil.vis{transform:none}footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}}
 .top .ord .i::after{background:var(--papir)}
 
 /* åbning */
@@ -157,7 +155,7 @@ footer a{text-decoration:none}
 </head>
 <body>
 
-<nav class="top"><a href="./" aria-label="Til forsiden"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><span class="top-h"><a class="mini" href="./">Til forsiden</a><a class="mini top-bestil" href="bestil.html#bestil">Bestil</a></span></nav>
+<nav class="top"><a href="./" aria-label="Til forsiden"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="mini" href="./">Til forsiden</a></nav>
 
 <header class="aabning">
  <div class="bg"><img src="assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen"></div>
@@ -210,11 +208,14 @@ footer a{text-decoration:none}
  </div>
 </section>
 
+<a class="tlf-bestil" id="tlfbestil" href="bestil.html#bestil">Bestil mad</a>
 <footer><a href="./" aria-label="Til forsiden"><span class="ord"><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><span>Kongens Enge 42, 2690 Karlslunde · 93 99 58 58</span></footer>
 
 <script>
 (() => {
  const anim = document.documentElement.classList.contains('anim');
+ // telefon: Bestil-knap nederst, når man er forbi åbningsbilledet og ikke ved slutningen
+ { const k = document.getElementById('tlfbestil'), a = document.querySelector('.aabning'), f = document.querySelector('.finale'); let forbi = false, ved = false; const s = () => k.classList.toggle('vis', forbi && !ved); new IntersectionObserver(([x]) => { forbi = !x.isIntersecting; s(); }, { rootMargin: '0px 0px -35% 0px' }).observe(a); new IntersectionObserver(([x]) => { ved = x.isIntersecting; s(); }).observe(f); }
  const kap = [...document.querySelectorAll('.scene')], par = [...document.querySelectorAll('[data-par]')];
  // udsagnet deles op i ord
  const u = document.getElementById('udsagn');

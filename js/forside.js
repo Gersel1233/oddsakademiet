@@ -323,6 +323,17 @@
   const selskabMail = () => { const e = (S.getSettings() || {}).email; if (!e) return; const href = `mailto:${e}?subject=${encodeURIComponent('Selskab hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne holde et selskab hos jer 🎉\n\n')}`; document.querySelectorAll('[data-selskab-mail]').forEach((a) => { a.href = href; }); };
   S.subscribe(selskabMail); selskabMail();
 
+  /* telefon: firkantet Bestil-knap nederst – vises efter forsidebilledet, skjules ved bunden */
+  {
+    const k = $('#tlfbestil'), top = $('#top'), bund = $('.fod');
+    if (k && top && 'IntersectionObserver' in window) {
+      let forbi = false, ved = false;
+      const saet = () => k.classList.toggle('vis', forbi && !ved);
+      new IntersectionObserver(([x]) => { forbi = !x.isIntersecting; saet(); }, { rootMargin: '0px 0px -35% 0px' }).observe(top);
+      if (bund) new IntersectionObserver(([x]) => { ved = x.isIntersecting; saet(); }).observe(bund);
+    }
+  }
+
   /* ---------- topbar + telefon-menu ---------- */
   const bar = $('#topbar'), hero = $('#top');
   const toner = [...document.querySelectorAll('[data-tone="moerk"]')];
@@ -339,7 +350,7 @@
   addEventListener('resize', opdater); opdater();
   const knap = $('#menuknap');
   document.querySelectorAll('#links > li:not(.menu-ekstra) > a').forEach((a, i) => a.style.setProperty('--n', i));
-  const saetMenu = (a) => { bar.classList.toggle('aaben', a); knap.setAttribute('aria-expanded', a); knap.textContent = a ? 'Luk' : 'Menu'; document.documentElement.style.overflow = a ? 'hidden' : ''; };
+  const saetMenu = (a) => { bar.classList.toggle('aaben', a); document.documentElement.classList.toggle('menu-aaben', a); knap.setAttribute('aria-expanded', a); knap.textContent = a ? 'Luk' : 'Menu'; document.documentElement.style.overflow = a ? 'hidden' : ''; };
   knap.addEventListener('click', () => saetMenu(!bar.classList.contains('aaben')));
   document.querySelectorAll('#links a').forEach((a) => a.addEventListener('click', () => saetMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('aaben')) saetMenu(false); });
