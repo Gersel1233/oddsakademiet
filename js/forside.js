@@ -227,7 +227,7 @@
     nytListe = S.getNews().filter((n) => S.newsVisibleNow(n) && (n.image || n.title));
     if (!nytListe.length) { sek.hidden = true; return; }
     const dato = (x) => { if (!x) return ''; const d = new Date(x); return isNaN(d) ? '' : 'Lagt op ' + d.getDate() + '/' + (d.getMonth() + 1); };
-    liste.innerHTML = nytListe.map((n, i) => `<div class="nyhed" data-rev style="--i:${i}"><button type="button" class="ram" data-nyhed="${i}" aria-label="Se opslaget ${esc(n.title)}">${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ''}</button><span class="dato">${dato(n.createdAt)}</span><h3>${esc(n.title)}</h3>${n.price ? `<span class="pris">${kr(n.price)}</span>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}<div class="nyhed-knapper"><button type="button" class="se" data-nyhed="${i}">Se opslaget</button>${(n.orderable || n.cta) ? `<a class="se or" href="${BESTIL}#nyheder">Bestil</a>` : ''}</div></div>`).join('');
+    liste.innerHTML = nytListe.map((n, i) => `<div class="nyhed" data-rev style="--i:${i}"><button type="button" class="ram" data-nyhed="${i}" aria-label="Se opslaget ${esc(n.title)}">${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ''}</button><span class="dato">${dato(n.createdAt)}</span><h3>${esc(n.title)}</h3>${n.price ? `<span class="pris">${kr(n.price)}</span>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}<div class="nyhed-knapper"><button type="button" class="se" data-nyhed="${i}">Se opslaget</button>${(n.orderable && !(n.orderBy && S.todayISO() > n.orderBy)) ? `<a class="se or" href="${BESTIL}#nyheder">Bestil</a>` : (n.cta ? `<a class="se or" href="${BESTIL}#bestil">Bestil</a>` : '')}</div></div>`).join('');
     sek.hidden = false;
   };
   {

@@ -83,6 +83,20 @@
     sel.addEventListener('change', tegn); tegn();
   };
 
+  /* ---------- "Bestil fra vores opslag": kun opslag, der faktisk kan bestilles ----------
+     Motoren viser alle aktuelle opslag; her på bestil-siden står kun dem med en Bestil-knap,
+     og er der ingen, er hele afsnittet væk. */
+  const nyGrid = $('#newsGrid'), nySek = $('#nyheder');
+  if (nyGrid && nySek) {
+    const ryd = () => {
+      const alle = [...nyGrid.querySelectorAll('.news')];
+      let n = 0;
+      alle.forEach((a) => { const kan = !!a.querySelector('[data-news-order]'); a.hidden = !kan; a.classList.remove('news--big'); if (kan && !n++) a.classList.add('news--big'); });
+      nySek.classList.toggle('ingen-bestilbare', n === 0);
+    };
+    new MutationObserver(ryd).observe(nyGrid, { childList: true }); ryd();
+  }
+
   const dato = $('#orderDate');
   dagKnapper(dato, $('#dagvalg'));
   tidKnapper($('#orderTime'), $('#tidvalg'));
