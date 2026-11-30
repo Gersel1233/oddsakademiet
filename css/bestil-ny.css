@@ -206,3 +206,37 @@ html{overflow-x:clip}
 .bestil-side .motor .form__grid > label.field{margin-top:16px}
 .bestil-side .motor .form__grid > .trin-kun + label.field{margin-top:0}
 @media(max-width:700px){.bestil-side #bestil{padding-top:20px}}
+/* det valgte kort må ikke vokse (motoren gjorde det 2 % større, så det stak ud over kanten) */
+.bestil-side .motor .segmented input:checked + span{transform:none}
+.bestil-side .motor .segmented label:active{transform:none}
+.bestil-side .motor .segmented.spisevalg span{border-width:1px}
+
+/* tapas: samme trin og knapper som madbestillingen */
+.typevalg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.type-kort{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:96px;padding:20px 44px 20px 18px;border:1px solid rgba(43,31,24,.22);background:#FFFCF7;color:var(--kaffe);text-align:left;font:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.type-kort .valg-ikon{grid-row:1 / 3;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.type-kort b{font:800 20px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.type-kort i{font:500 14px/1.3 "Host Grotesk";font-style:normal;color:var(--kaffe2)}
+.type-kort .flueben{position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.type-kort:hover{border-color:var(--kaffe)}
+.type-kort.valgt{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir)}
+.type-kort.valgt i{color:rgba(251,245,236,.75)}
+.type-kort.valgt .flueben{opacity:1;transform:none}
+.type-kort:disabled{opacity:.4;cursor:not-allowed}
+.type-kort:disabled b{text-decoration:line-through}
+.dag-knap.uden-ret{min-height:84px}
+.bestil-side .tapas-motor{max-width:none}
+.bestil-side .motor .tapas__form{background:transparent;border:0;padding:0}
+.bestil-side .motor #tapasPersons{max-width:220px;font:700 20px/1 "Bricolage Grotesque"}
+.bestil-side .motor .tapas__cavacard{margin-top:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border:1px solid var(--streg);background:#FFFCF7}
+.bestil-side .motor .tapas__cavaqty{display:inline-flex;align-items:center;border:1px solid var(--kaffe);background:#fff}
+.bestil-side .motor .tapas__cavaqty .cavabtn{min-height:44px;width:44px;padding:0;border:0;font-size:20px!important;letter-spacing:0}
+.bestil-side .motor .tapas__cavaqty input{width:40px;min-height:44px;border:0;text-align:center;font:700 17px/1 "Bricolage Grotesque";background:transparent}
+.bestil-side .motor .tapas__sum{margin-top:24px;background:var(--kaffe);color:var(--papir);padding:16px 18px}
+.bestil-side .motor .tapasvilkaar{margin-top:16px;border:1px solid var(--streg);background:#FFFCF7;padding:16px 18px}
+@media(max-width:700px){
+  .typevalg{grid-template-columns:minmax(0,1fr)}
+  .type-kort{min-height:80px}
+  #tapasdagvalg{grid-auto-columns:34%}
+}
+.bestil-side .motor .trin-felt > span:first-child em{font:500 15px/1.3 "Host Grotesk";font-style:normal;letter-spacing:0;color:var(--kaffe2);align-self:flex-end;padding-bottom:4px}

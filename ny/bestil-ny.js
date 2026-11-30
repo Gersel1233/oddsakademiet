@@ -24,45 +24,71 @@
   const MD = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const vaelg = (sel, v) => { if (sel.value === v) return; sel.value = v; sel.dispatchEvent(new Event('change', { bubbles: true })); };
 
-  /* ---------- 1. dagene som kort ---------- */
-  const dato = $('#orderDate'), dagvalg = $('#dagvalg');
-  if (dato && dagvalg) {
-    const idag = S && S.todayISO ? S.todayISO() : '';
+  /* ---------- dage som kort (bruges af både mad og tapas) ---------- */
+  const idag = S && S.todayISO ? S.todayISO() : '';
+  const dagKnapper = (sel, boks) => {
+    if (!sel || !boks) return;
     const tegn = () => {
-      const opt = [...dato.options];
-      if (!opt.length || !opt[0].value) { dagvalg.innerHTML = `<p class="valg-tom">${esc(opt[0] ? opt[0].textContent : 'Henter dagene …')}</p>`; return; }
-      dagvalg.innerHTML = opt.map((o) => {
+      const opt = [...sel.options];
+      if (!opt.length || !opt[0].value) { boks.innerHTML = `<p class="valg-tom">${esc(opt[0] ? opt[0].textContent : 'Henter dagene …')}</p>`; return; }
+      boks.innerHTML = opt.map((o) => {
         const iso = o.value, [aa, mm, dd] = iso.split('-').map(Number), d = new Date(aa, mm - 1, dd);
         const ret = (o.textContent.split(' · ')[1] || '').replace(/\.$/, '');
         const navn = iso === idag ? 'I dag' : UGEDAG[d.getDay()];
-        const valgt = dato.value === iso;
-        return `<button type="button" class="dag-knap${valgt ? ' valgt' : ''}" role="radio" aria-checked="${valgt}" data-iso="${iso}"${o.disabled ? ' disabled' : ''}>`
-          + `<span class="dk-dag">${navn}</span><b>${dd}. ${MD[mm - 1]}</b><span class="dk-ret">${esc(ret === 'menukort' ? 'Menukortet' : ret)}</span></button>`;
+        const valgt = sel.value === iso;
+        return `<button type="button" class="dag-knap${valgt ? ' valgt' : ''}${ret ? '' : ' uden-ret'}" role="radio" aria-checked="${valgt}" data-iso="${iso}"${o.disabled ? ' disabled' : ''}>`
+          + `<span class="dk-dag">${navn}</span><b>${dd}. ${MD[mm - 1]}</b>${ret ? `<span class="dk-ret">${esc(ret === 'menukort' ? 'Menukortet' : ret)}</span>` : ''}</button>`;
       }).join('');
       // hold den valgte dag synlig i rækken (uden at flytte siden op eller ned)
-      const v = dagvalg.querySelector('.valgt');
-      if (v && dagvalg.scrollWidth > dagvalg.clientWidth) {
-        const r = v.getBoundingClientRect(), c = dagvalg.getBoundingClientRect();
-        if (r.left < c.left || r.right > c.right) dagvalg.scrollLeft += r.left - c.left - 20;
+      const v = boks.querySelector('.valgt');
+      if (v && boks.scrollWidth > boks.clientWidth) {
+        const r = v.getBoundingClientRect(), c = boks.getBoundingClientRect();
+        if (r.left < c.left || r.right > c.right) boks.scrollLeft += r.left - c.left - 20;
       }
     };
-    dagvalg.addEventListener('click', (e) => { const b = e.target.closest('.dag-knap'); if (b && !b.disabled) vaelg(dato, b.dataset.iso); });
-    new MutationObserver(tegn).observe(dato, { childList: true, subtree: true, characterData: true });
-    dato.addEventListener('change', tegn); tegn();
-  }
+    boks.addEventListener('click', (e) => { const k = e.target.closest('.dag-knap'); if (k && !k.disabled) vaelg(sel, k.dataset.iso); });
+    new MutationObserver(tegn).observe(sel, { childList: true, subtree: true, characterData: true });
+    sel.addEventListener('change', tegn); tegn();
+  };
 
-  /* ---------- 4. tidspunkterne som knapper ---------- */
-  const tid = $('#orderTime'), tidvalg = $('#tidvalg');
-  if (tid && tidvalg) {
+  /* ---------- tidspunkter som knapper ---------- */
+  const tidKnapper = (sel, boks) => {
+    if (!sel || !boks) return;
     const tegn = () => {
-      const opt = [...tid.options].filter((o) => o.value);
-      if (!opt.length) { const o = tid.options[0]; tidvalg.innerHTML = `<p class="valg-tom">${esc(o && o.textContent !== '–' ? o.textContent : 'Vælg først en dag.')}</p>`; return; }
-      tidvalg.innerHTML = opt.map((o) => `<button type="button" class="tid-knap${tid.value === o.value ? ' valgt' : ''}" role="radio" aria-checked="${tid.value === o.value}" data-v="${esc(o.value)}"${o.disabled ? ' disabled' : ''}>${esc(o.value)}</button>`).join('');
+      const opt = [...sel.options].filter((o) => o.value);
+      if (!opt.length) { const o = sel.options[0]; boks.innerHTML = `<p class="valg-tom">${esc(o && o.textContent !== '–' ? o.textContent : 'Vælg først en dag.')}</p>`; return; }
+      boks.innerHTML = opt.map((o) => `<button type="button" class="tid-knap${sel.value === o.value ? ' valgt' : ''}" role="radio" aria-checked="${sel.value === o.value}" data-v="${esc(o.value)}"${o.disabled ? ' disabled' : ''}>${esc(o.value)}</button>`).join('');
     };
-    tidvalg.addEventListener('click', (e) => { const b = e.target.closest('.tid-knap'); if (b && !b.disabled) { vaelg(tid, b.dataset.v); tegn(); } });
-    new MutationObserver(tegn).observe(tid, { childList: true, subtree: true });
-    tid.addEventListener('change', tegn); tegn();
-  }
+    boks.addEventListener('click', (e) => { const k = e.target.closest('.tid-knap'); if (k && !k.disabled) { vaelg(sel, k.dataset.v); tegn(); } });
+    new MutationObserver(tegn).observe(sel, { childList: true, subtree: true });
+    sel.addEventListener('change', tegn); tegn();
+  };
+
+  /* ---------- med hjem / spis her som to kort (tapas har en liste i motoren) ---------- */
+  const IKON = {
+    togo: '<svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l-1.6 16H9.6z"/><path d="M12 11V9a4 4 0 0 1 8 0v2"/></svg>',
+    spise: '<svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="8.5"/><circle cx="16" cy="17" r="4.5"/><path d="M4.5 7v7.5a2 2 0 0 0 2 2V27M4.5 7v5M7.5 7v5M27.5 7c-2 1.2-3 3.6-3 6.5v3h3V27"/></svg>',
+  };
+  const FLUEBEN = '<svg class="flueben" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+  const typeKort = (sel, boks) => {
+    if (!sel || !boks) return;
+    const tegn = () => {
+      boks.innerHTML = [...sel.options].map((o) => {
+        const togo = o.value === 'togo', valgt = sel.value === o.value;
+        return `<button type="button" class="type-kort${valgt ? ' valgt' : ''}" role="radio" aria-checked="${valgt}" data-v="${o.value}"${o.disabled ? ' disabled' : ''}>${IKON[o.value] || ''}<b>${togo ? 'Med hjem' : 'Spis her'}</b><i>${o.disabled ? 'Ikke muligt denne dag' : (togo ? 'Hent ved disken' : 'Ved bordene i Kiffen')}</i>${FLUEBEN}</button>`;
+      }).join('');
+    };
+    boks.addEventListener('click', (e) => { const k = e.target.closest('.type-kort'); if (k && !k.disabled) { vaelg(sel, k.dataset.v); tegn(); } });
+    new MutationObserver(tegn).observe(sel, { childList: true, subtree: true, characterData: true, attributes: true });
+    sel.addEventListener('change', tegn); tegn();
+  };
+
+  const dato = $('#orderDate');
+  dagKnapper(dato, $('#dagvalg'));
+  tidKnapper($('#orderTime'), $('#tidvalg'));
+  dagKnapper($('#tapasDate'), $('#tapasdagvalg'));
+  tidKnapper($('#tapasTime'), $('#tapastidvalg'));
+  typeKort($('#tapasType'), $('#tapastypevalg'));
 
   /* ---------- kommer fra forsiden: vælg dagen og læg retten i kurven ---------- */
   const q = new URLSearchParams(location.search);

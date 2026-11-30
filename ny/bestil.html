@@ -131,16 +131,18 @@
     </div>
     <div class="motor tapas-motor">
       <form class="card form tapas__form" id="tapasForm" novalidate>
-        <h3>Bestil tapas</h3>
         <div class="form__grid">
-          <label class="field"><span>Dato <em>(tidligst i morgen)</em></span>
-            <select id="tapasDate"></select></label>
-          <label class="field"><span>Tidspunkt</span>
-            <select id="tapasTime"></select></label>
-          <label class="field"><span>Antal personer</span>
-            <input type="number" id="tapasPersons" min="0" max="60" value="0"></label>
-          <label class="field"><span>Hvordan?</span>
-            <select id="tapasType"><option value="togo">To-go</option><option value="spise">Spis her</option></select></label>
+          <div class="field field--full trin-felt" data-trin="1"><span>Hvilken dag? <em>(tidligst <span data-tapas-forud>dagen før</span>)</em></span>
+            <select id="tapasDate" class="skjult-valg" aria-label="Dag"></select>
+            <div class="dagvalg" id="tapasdagvalg" role="radiogroup" aria-label="Vælg dag"></div></div>
+          <div class="field field--full trin-felt" data-trin="2"><span>Hvor mange er I?</span>
+            <input type="number" id="tapasPersons" min="0" max="60" value="0" inputmode="numeric"></div>
+          <div class="field field--full trin-felt" data-trin="3"><span>Med hjem eller spis her?</span>
+            <select id="tapasType" class="skjult-valg" aria-label="Med hjem eller spis her"><option value="togo">To-go</option><option value="spise">Spis her</option></select>
+            <div class="typevalg" id="tapastypevalg" role="radiogroup" aria-label="Med hjem eller spis her"></div></div>
+          <div class="field field--full trin-felt" data-trin="4"><span>Hvornår?</span>
+            <select id="tapasTime" class="skjult-valg" aria-label="Tidspunkt"></select>
+            <div class="tidvalg" id="tapastidvalg" role="radiogroup" aria-label="Vælg tidspunkt"></div></div>
           <small class="field__hint field__hint--lukket field--full" id="tapasTypeNote" hidden></small>
           <div class="tapas__cavacard field--full" id="tapasCavaCard">
             <span class="tapas__cavatxt"><strong>Cava Brut Nature</strong><em>Anbefalet af vores vinmand · <b id="tapasCavaPrice">150 kr.</b> pr. flaske</em></span>
@@ -150,6 +152,7 @@
               <button type="button" class="cavabtn" data-cava="1" aria-label="Én flaske mere">+</button>
             </span>
           </div>
+          <div class="field field--full trin-felt trin-kun" data-trin="5"><span>Hvem bestiller?</span></div>
           <label class="field"><span>Navn</span>
             <input type="text" id="tapasName" placeholder="Dit fulde navn" autocomplete="name"></label>
           <label class="field"><span>Telefonnummer</span>
