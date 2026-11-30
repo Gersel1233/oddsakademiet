@@ -3858,6 +3858,16 @@
         </div>`}
       </div>
 
+      <div class="acard" id="callsterKort">
+        <div class="acard__head"><h2>📞 Integrationer – Callster</h2><span class="sub">AI-telefonsvareren</span></div>
+        <p class="sub" style="color:var(--ink-soft);margin-bottom:14px;">
+          Callster kan tage telefonen, når nogen ringer for at bestille. Bestillingen lander her i admin præcis som en
+          bestilling fra hjemmesiden – med 📞 i beskeden. Callster skal bruge en <strong>nøgle</strong> for at komme ind.
+          Lav en nøgle her og giv den til Callster. Sletter du nøglen, er døren lukket med det samme.
+        </p>
+        <div id="callsterBoks"><p class="sub" style="color:var(--ink-soft);">Henter nøgler…</p></div>
+      </div>
+
       <div class="acard">
         <div class="acard__head"><h2>💾 Data</h2></div>
         <p class="sub" style="color:var(--ink-soft);margin-bottom:14px;">Download en sikkerhedskopi af alle bestillinger, bookinger og menuer${S.isCloud() ? '.' : ' – eller nulstil til demo-indholdet.'}</p>
@@ -3922,6 +3932,177 @@
       renderAll();
       toast('Alle data er nulstillet');
     });
+
+    /* Callster-panelet: klik håndteres ét sted (kortet laves nyt hver gang) */
+    $('#callsterKort')?.addEventListener('click', callsterKlik);
+    callsterVis();
+    callsterHent();
+  }
+
+  /* ============================================================
+     INTEGRATIONER – CALLSTER (AI-telefonsvareren)
+     Chefen laver og sletter nøgler her. Selve nøglen vises KUN én
+     gang – databasen gemmer kun et fingeraftryk af den.
+     Kræver supabase/callster.sql. Findes funktionerne ikke endnu,
+     siger panelet det pænt i stedet for at gå i stykker.
+     ============================================================ */
+  const callster = { status: 'henter', noegler: [], nyNoegle: null, travl: false };
+
+  /* Samme kald som datalaget (js/store.js → sbFetch): anon-nøgle +
+     chefens login-token fra samme sted i localStorage. */
+  async function callsterRpc(fn, body = {}) {
+    const C = window.SPIIS_CLOUD;
+    const send = () => {
+      let ses = null;
+      try { ses = JSON.parse(localStorage.getItem('spiis-sb-session') || 'null'); } catch { ses = null; }
+      const h = { apikey: C.anonKey, 'Content-Type': 'application/json' };
+      if (ses && ses.access_token) h.Authorization = `Bearer ${ses.access_token}`;
+      else if (C.anonKey.startsWith('eyJ')) h.Authorization = `Bearer ${C.anonKey}`;
+      return fetch(`${C.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: h, body: JSON.stringify(body) });
+    };
+    let res = await send();
+    /* udløbet login: lad datalaget forny det, og prøv én gang til */
+    if (res.status === 401) {
+      try { await S.refreshAdmin(); } catch { /* ignorér */ }
+      res = await send();
+    }
+    /* funktionen findes ikke endnu = callster.sql er ikke kørt */
+    if (res.status === 404) return { mangler: true };
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out) return { fejl: true };
+    return out;
+  }
+
+  async function callsterHent() {
+    if (!S.isCloud() || !window.SPIIS_CLOUD) { callster.status = 'lokal'; callsterVis(); return; }
+    let out;
+    try { out = await callsterRpc('admin_api_noegler'); } catch { out = { fejl: true }; }
+    if (out.mangler) callster.status = 'mangler';
+    else if (out.ok) { callster.status = 'klar'; callster.noegler = Array.isArray(out.noegler) ? out.noegler : []; }
+    else if (out.grund === 'ikke-adgang') callster.status = 'adgang';
+    else callster.status = 'fejl';
+    callsterVis();
+  }
+
+  const callsterTid = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleString('da-DK', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  };
+
+  function callsterVis() {
+    const boks = $('#callsterBoks');
+    if (!boks) return;
+    const tekst = (t) => `<p class="sub" style="color:var(--ink-soft);">${t}</p>`;
+    const igen = '<button type="button" class="abtn abtn--ghost" data-cs="igen" style="margin-top:12px;">↻ Prøv igen</button>';
+    if (callster.status === 'lokal') {
+      boks.innerHTML = tekst('Callster kræver forbindelse til den fælles database.');
+      return;
+    }
+    if (callster.status === 'henter') { boks.innerHTML = tekst('Henter nøgler…'); return; }
+    if (callster.status === 'mangler') {
+      boks.innerHTML = `${tekst('⚙️ <strong>Kør supabase/callster.sql i Supabase først</strong> (SQL Editor → indsæt hele filen → Run). Bagefter kan du lave nøglen her.')}${igen}`;
+      return;
+    }
+    if (callster.status === 'adgang') { boks.innerHTML = tekst('Kun chefens login kan lave nøgler til Callster.'); return; }
+    if (callster.status === 'fejl') { boks.innerHTML = `${tekst('Kunne ikke hente nøglerne lige nu – tjek nettet.')}${igen}`; return; }
+
+    const ny = callster.nyNoegle;
+    const nyBoks = ny ? `
+      <div style="border:2px solid var(--accent);background:var(--accent-soft);border-radius:14px;padding:14px;margin-bottom:16px;">
+        <p style="margin:0 0 8px;font-weight:600;">🔑 Ny nøgle til “${esc(ny.navn)}”</p>
+        <p class="sub" style="margin:0 0 10px;color:var(--ink);">⚠️ <strong>Kopiér den nu – den bliver kun vist denne ene gang.</strong>
+          Giv den til Callster. Mister du den, sletter du den bare og laver en ny.</p>
+        <input id="callsterNyNoegle" readonly value="${esc(ny.noegle)}" aria-label="Den nye nøgle"
+          style="width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.9rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;" />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="abtn abtn--accent" data-cs="kopier">📋 Kopiér nøglen</button>
+          <button type="button" class="abtn abtn--ghost" data-cs="gemt">✓ Jeg har gemt den</button>
+        </div>
+      </div>` : '';
+
+    const liste = callster.noegler.length
+      ? callster.noegler.map((k) => `
+        <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line);">
+          <div style="min-width:0;">
+            <strong>${esc(k.navn || 'Uden navn')}</strong>
+            <span style="font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--ink-soft);margin-left:6px;">${esc(k.prefix || '')}…</span>
+            <div class="sub" style="color:var(--ink-soft);font-size:0.85rem;">
+              Lavet ${esc(callsterTid(k.oprettet))} · Sidst brugt: ${k.sidst_brugt ? esc(callsterTid(k.sidst_brugt)) : 'aldrig'}${k.aktiv === false ? ' · <strong>slået fra</strong>' : ''}
+            </div>
+          </div>
+          <button type="button" class="abtn abtn--danger" data-cs="slet" data-id="${esc(k.id)}" data-navn="${esc(k.navn || '')}">Slet</button>
+        </div>`).join('')
+      : '<p class="sub" style="color:var(--ink-soft);padding:12px 0;border-top:1px solid var(--line);">Ingen nøgler endnu – Callster kan ikke komme ind.</p>';
+
+    boks.innerHTML = `
+      ${nyBoks}
+      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">
+        <label class="afield" style="flex:1;min-width:180px;"><span>Navn på nøglen</span>
+          <input id="callsterNavn" maxlength="80" value="Callster" /></label>
+        <button type="button" class="abtn abtn--green" data-cs="lav" ${callster.travl ? 'disabled' : ''}>＋ Lav ny nøgle</button>
+      </div>
+      ${liste}
+      <p class="sub" style="color:var(--ink-soft);font-size:0.85rem;margin-top:10px;">Vejledning til Callster: se filen supabase/CALLSTER.md.</p>`;
+  }
+
+  async function callsterKlik(e) {
+    const btn = e.target.closest('[data-cs]');
+    if (!btn || callster.travl) return;
+    const hvad = btn.dataset.cs;
+
+    if (hvad === 'igen') { callster.status = 'henter'; callsterVis(); callsterHent(); return; }
+
+    if (hvad === 'gemt') { callster.nyNoegle = null; callsterVis(); return; }
+
+    if (hvad === 'kopier') {
+      const felt = $('#callsterNyNoegle');
+      const v = callster.nyNoegle ? callster.nyNoegle.noegle : '';
+      try {
+        await navigator.clipboard.writeText(v);
+        toast('Nøglen er kopieret ✓');
+      } catch {
+        /* uden udklipsholder: markér teksten, så den kan kopieres med hånden */
+        if (felt) { felt.focus(); felt.select(); }
+        toast('Markér og kopiér nøglen med hånden');
+      }
+      return;
+    }
+
+    if (hvad === 'lav') {
+      const navn = (($('#callsterNavn') || {}).value || '').trim() || 'Callster';
+      callster.travl = true;
+      btn.disabled = true;
+      let out;
+      try { out = await callsterRpc('admin_opret_api_noegle', { p_navn: navn }); } catch { out = { fejl: true }; }
+      callster.travl = false;
+      if (out && out.ok && out.noegle) {
+        callster.nyNoegle = { noegle: out.noegle, navn: out.navn || navn };
+        toast('Nøglen er lavet – kopiér den nu');
+        await callsterHent();
+      } else if (out && out.mangler) {
+        callster.status = 'mangler';
+        callsterVis();
+      } else {
+        toast(out && out.grund === 'ikke-adgang' ? 'Kun chefens login kan lave nøgler' : 'Kunne ikke lave nøglen – prøv igen', true);
+        callsterVis();
+      }
+      return;
+    }
+
+    if (hvad === 'slet') {
+      const navn = btn.dataset.navn || 'nøglen';
+      if (!confirm(`Slet nøglen "${navn}"?\n\nCallster kan så ikke længere tage imod bestillinger eller slå dem op, før den får en ny nøgle.`)) return;
+      callster.travl = true;
+      btn.disabled = true;
+      let out;
+      try { out = await callsterRpc('admin_slet_api_noegle', { p_id: btn.dataset.id }); } catch { out = { fejl: true }; }
+      callster.travl = false;
+      if (out && out.ok) toast('Nøglen er slettet – den virker ikke længere');
+      else toast('Kunne ikke slette nøglen – prøv igen', true);
+      await callsterHent();
+    }
   }
 
   /* ============================================================
