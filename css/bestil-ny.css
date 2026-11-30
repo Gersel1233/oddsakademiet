@@ -271,3 +271,5 @@ html{overflow-x:clip}
   .bt-naeste{margin-top:20px}
 }
 @media(max-width:400px){.bestil-side .bt-knapper .knap{padding:0 12px}}
+/* motorens sorte kurv-boks skubbede siden ned ved hvert tryk på +; prisen står på Send-knappen i stedet */
+.bestil-side #basketBar{display:none!important}

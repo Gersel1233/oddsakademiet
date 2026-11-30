@@ -110,6 +110,18 @@
     new MutationObserver(tegnNaeste).observe(dSel, { childList: true }); tegnNaeste();
   }
 
+  /* kurven: motorens sorte boks vises ikke; antal og pris i alt står i stedet på Send-knappen */
+  const kurv = $('#basketBar'), sendKnap = $('#orderForm .form__submit');
+  if (kurv && sendKnap) {
+    const grund = sendKnap.textContent.trim();
+    const opd = () => {
+      const t = (kurv.querySelector('.basketbar__total') || {}).textContent || '';
+      const m = t.match(/(\d+)\s*ret.*?i alt\s*([\d.]+)\s*kr/);
+      sendKnap.textContent = (!kurv.hidden && m) ? `${grund} · ${m[2]} kr.` : grund;
+    };
+    new MutationObserver(opd).observe(kurv, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); opd();
+  }
+
   const dato = $('#orderDate');
   dagKnapper(dato, $('#dagvalg'));
   tidKnapper($('#orderTime'), $('#tidvalg'));
