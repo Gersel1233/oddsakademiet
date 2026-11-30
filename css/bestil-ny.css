@@ -353,3 +353,32 @@ html{overflow-x:clip}
 .bestil-side .motor .segmented.spisevalg input:checked + span .valg-mark::after,.type-kort.valgt .valg-mark::after{opacity:1;transform:rotate(45deg) scale(1)}
 .bestil-side .motor .segmented.spisevalg label.is-lukket .valg-foto,.type-kort:disabled .valg-foto{filter:grayscale(1)}
 @media(max-width:700px){.valg-foto{width:68px;height:68px}}
+
+/* ===== kvitteringen: en lille fejring, når bestillingen er sendt ===== */
+.kv-maerke{position:relative;width:76px;height:76px;margin-bottom:18px}
+.kv-maerke svg{position:relative;width:76px;height:76px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kv-maerke circle{stroke:var(--orange);stroke-width:3;stroke-dasharray:183;stroke-dashoffset:183;transform:rotate(-90deg);transform-origin:50% 50%}
+.kv-maerke path{stroke:var(--kaffe);stroke-width:4;stroke-dasharray:40;stroke-dashoffset:40}
+.kv-prikker{position:absolute;left:50%;top:50%;width:0;height:0}
+.kv-prikker span{position:absolute;left:calc(var(--s) / -2);top:calc(var(--s) / -2);width:var(--s);height:var(--s);border-radius:50%!important;background:var(--orange);opacity:0}
+.kv-prikker span:nth-child(3n+2){background:#F2A26A}
+.kv-kicker i{display:none}
+.kv-spil .kv-maerke{animation:kvFjeder .7s cubic-bezier(.34,1.56,.64,1) both}
+.kv-spil .kv-maerke circle{animation:kvTegn .7s cubic-bezier(.65,0,.35,1) .1s forwards}
+.kv-spil .kv-maerke path{animation:kvTegn .45s cubic-bezier(.65,0,.35,1) .6s forwards}
+.kv-spil .kv-prikker span{animation:kvPrik .9s cubic-bezier(.16,1,.3,1) calc(.55s + var(--d)) both}
+.kv-spil .kvittering > :not(.kv-maerke),.kv-spil #orderAgainBtn,.kv-spil .kv-forside{animation:kvOp .8s cubic-bezier(.16,1,.3,1) both}
+.kv-spil .kv-kicker{animation-delay:.55s!important}
+.kv-spil .kv-tak{animation-delay:.62s!important}
+.kv-spil .kv-lede{animation-delay:.7s!important}
+.kv-spil .kv-hvornaar{animation-delay:.8s!important}
+.kv-spil .kv-linjer{animation-delay:.9s!important}
+.kv-spil .kv-info{animation-delay:.98s!important}
+.kv-spil .kv-note{animation-delay:1.04s!important}
+.kv-spil #orderAgainBtn{animation-delay:1.1s!important}
+.kv-spil .kv-forside{animation-delay:1.16s!important}
+@keyframes kvFjeder{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes kvTegn{to{stroke-dashoffset:0}}
+@keyframes kvPrik{0%{opacity:0;transform:rotate(var(--v)) translateY(0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--v)) translateY(calc(var(--a) * -1)) scale(1)}}
+@keyframes kvOp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.bestil-side .motor .kv-prikker span{border-radius:50%!important}

@@ -140,7 +140,9 @@
       const hvordan = gemt.type === 'spise' ? `Bord til ${gemt.personer || ''} ${gemt.personer === 1 ? 'person' : 'personer'}`.replace('  ', ' ') : 'Afhentning ved disken';
       let k = succ.querySelector('.kvittering');
       if (!k) { k = document.createElement('div'); k.className = 'kvittering'; succ.prepend(k); }
-      k.innerHTML = `<span class="kv-kicker"><i></i>Bestilling modtaget</span>
+      const prikker = Array.from({ length: 12 }, (_, i) => `<span style="--v:${i * 30 + (i % 2 ? 12 : 0)}deg;--a:${46 + (i % 3) * 14}px;--s:${i % 3 === 0 ? 9 : 6}px;--d:${(i % 4) * 25}ms"></span>`).join('');
+      k.innerHTML = `<div class="kv-maerke" aria-hidden="true"><div class="kv-prikker">${prikker}</div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><path d="M19 33.5l9 9 17-19"/></svg></div>
+        <span class="kv-kicker">Bestilling modtaget</span>
         <h3 class="kv-tak">Tak${fornavn ? ', ' + esc(fornavn) : ''}.</h3>
         <p class="kv-lede">Køkkenet har fået din bestilling, og den står klar til dig.</p>
         <div class="kv-hvornaar"><span>${esc(hvordan)}</span><b>${esc(dag)}</b><b class="kv-kl">kl. ${esc(gemt.tid || '')}</b></div>
@@ -148,6 +150,9 @@
         <div class="kv-info"><p><b>Spiis i Kiffen</b><br>Kongens Enge 42, 2690 Karlslunde</p><a class="kv-rute" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kongens+Enge+42,+2690+Karlslunde" target="_blank" rel="noopener">Rute →</a></div>
         <p class="kv-note">Kan du ikke komme? Ring på <a href="tel:+4593995858">93 99 58 58</a> senest 1 time før.</p>`;
       succ.classList.add('har-kvittering');
+      // start animationen forfra hver gang (også ved "Lav en ny bestilling" og en bestilling mere)
+      succ.classList.remove('kv-spil'); void succ.offsetWidth; succ.classList.add('kv-spil');
+      try { if (navigator.vibrate) navigator.vibrate([18, 40, 26]); } catch (e) { /* ikke alle telefoner */ }
     };
     new MutationObserver(tegnKvit).observe(succ, { attributes: true, attributeFilter: ['hidden'] });
     const igen = $('#orderAgainBtn'); if (igen && !succ.querySelector('.kv-forside')) igen.insertAdjacentHTML('afterend', '<a class="knap kv-forside" href="./">Til forsiden</a>');
