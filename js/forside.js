@@ -19,7 +19,7 @@
   const bestilLink = (ret, kat, dag) => {
     const q = [];
     if (dag) q.push('dag=' + encodeURIComponent(dag));
-    if (ret || kat) q.push('ret=' + encodeURIComponent(ret || ''), 'kat=' + encodeURIComponent(kat || ''));
+    if (ret || kat) q.push('ret=' + encodeURIComponent(ret || ''), 'kat=' + encodeURIComponent(kat || ''), 'tilfoej=1');
     return `${BESTIL}${q.length ? '?' + q.join('&') : ''}#bestil`;
   };
 

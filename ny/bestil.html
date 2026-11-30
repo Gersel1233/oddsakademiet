@@ -29,9 +29,9 @@
 <header class="bestil-top">
  <div class="ind">
   <span class="kicker">Bestil hos Spiis</span>
-  <h1>Vælg dag, ret<br>og tidspunkt.</h1>
-  <ol class="trin"><li><b>1</b><span>Vælg dagen. Du kan bestille op til 14 dage frem.</span></li><li><b>2</b><span>Vælg retter, og om I tager med eller spiser her.</span></li><li><b>3</b><span>Vælg tidspunkt, skriv navn og nummer, og send.</span></li></ol>
-  <nav class="hop" aria-label="Spring til"><a class="knap" href="#bestil">Mad og dagens ret</a><a class="knap" href="#tapas">Tapas</a><a class="knap" href="./#selskab">Selskaber</a></nav>
+  <h1>Bestil.</h1>
+  <p class="bestil-lede">Vælg dag, retter og tidspunkt. Du kan forudbestille op til 14 dage frem, så står maden klar, når du kommer.</p>
+  <nav class="hop" aria-label="Spring til"><a href="#bestil">Mad og dagens ret</a><a href="#tapas">Tapas</a><a href="./#selskab">Selskaber</a></nav>
  </div>
 </header>
 
@@ -39,28 +39,29 @@
 
 <section class="sektion" id="bestil">
   <div class="wrap">
-    <div class="hoved"><span class="kicker">Forudbestil op til 14 dage frem</span><h2>Bestil, så står<br>den klar.</h2></div>
+    <div class="hoved skjult-hoved"><h2>Mad og dagens ret</h2></div>
     <!-- Den rigtige bestilling: samme felter og samme js/main.js som før, så alt lander i
          køkkenets admin præcis som det plejer. Kun udseendet er nyt. -->
     <div class="motor bestil-motor">
       <form class="card form" id="orderForm" novalidate>
         <div class="form__grid">
-          <label class="field field--full">
-            <span>Dato</span>
-            <select id="orderDate" required></select>
+          <div class="field field--full trin-felt" data-trin="1">
+            <span>Hvilken dag?</span>
+            <select id="orderDate" class="skjult-valg" required aria-label="Dag"></select>
+            <div class="dagvalg" id="dagvalg" role="radiogroup" aria-label="Vælg dag"></div>
             <small class="field__hint" id="orderDishHint"></small>
             <small class="field__hint field__hint--besked" id="dayMsgNote" hidden></small>
-          </label>
-          <div class="field field--full">
-            <span>Vælg jeres retter</span>
+          </div>
+          <div class="field field--full trin-felt" data-trin="2">
+            <span>Hvad skal I have?</span>
             <div class="builder" id="builder"></div>
             <div class="basketbar" id="basketBar" hidden></div>
           </div>
-          <div class="field field--full">
-            <span>Hvordan vil I spise?</span>
+          <div class="field field--full trin-felt" data-trin="3">
+            <span>Med hjem eller spis her?</span>
             <div class="segmented spisevalg" role="radiogroup" aria-label="Takeaway eller spis her">
-              <label><input type="radio" name="orderType" value="togo" checked><span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 15h24l-2 27H14z" fill="#F2D2B6" stroke="#6B4A32" stroke-width="2" stroke-linejoin="round"/><path d="M18 15v-3a6 6 0 0 1 12 0v3" fill="none" stroke="#6B4A32" stroke-width="2"/><use href="#hue" x="16" y="22" width="16" height="16"/></svg><b>To-go</b><small>Hent ved disken</small></span></label>
-              <label><input type="radio" name="orderType" value="spise"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="13" fill="#fff" stroke="#6B4A32" stroke-width="2"/><circle cx="24" cy="26" r="8.5" fill="#F2D2B6" stroke="#6B4A32" stroke-width="1.4" opacity=".9"/><use href="#hue" x="17" y="19" width="14" height="14"/><path d="M4.5 11v6.5M7 11v6.5M9.5 11v6.5M4.5 17.5c0 2.2 1.1 3.3 2.5 3.3s2.5-1.1 2.5-3.3M7 20.8V41" fill="none" stroke="#6B4A32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M42.5 11c-2.8 2.4-3.6 7.6-3.6 12.2h3.6M42.5 11v30" fill="#F2D2B6" stroke="#6B4A32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Spis her</b><small>Ved bordene i Kiffen</small></span></label>
+              <label><input type="radio" name="orderType" value="togo" checked><span><svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l-1.6 16H9.6z"/><path d="M12 11V9a4 4 0 0 1 8 0v2"/></svg><b>Med hjem</b><i>Hent ved disken</i><svg class="flueben" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></label>
+              <label><input type="radio" name="orderType" value="spise"><span><svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="8.5"/><circle cx="16" cy="17" r="4.5"/><path d="M4.5 7v7.5a2 2 0 0 0 2 2V27M4.5 7v5M7.5 7v5M27.5 7c-2 1.2-3 3.6-3 6.5v3h3V27"/></svg><b>Spis her</b><i>Ved bordene i Kiffen</i><svg class="flueben" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span></label>
             </div>
             <small class="field__hint field__hint--lukket" id="typeLukketNote" hidden></small>
             <small class="field__hint" id="packHint" hidden></small>
@@ -70,10 +71,12 @@
               <em>Så er emballagen til dagens ret gratis – tak fordi I er med på den grønne omstilling!</em></span>
             </label>
           </div>
-          <label class="field">
-            <span>Tidspunkt</span>
-            <select id="orderTime" required></select>
-          </label>
+          <div class="field field--full trin-felt" data-trin="4">
+            <span>Hvornår?</span>
+            <select id="orderTime" class="skjult-valg" required aria-label="Tidspunkt"></select>
+            <div class="tidvalg" id="tidvalg" role="radiogroup" aria-label="Vælg tidspunkt"></div>
+          </div>
+          <div class="field field--full trin-felt trin-kun" data-trin="5"><span>Hvem bestiller?</span></div>
           <label class="field" id="personsField">
             <span>Antal personer <em>(så vi kan dække bord)</em></span>
             <input type="number" id="orderPersons" min="0" max="100" value="0">
@@ -274,7 +277,7 @@
 <script src="../js/config.js?v=__V__"></script>
 <script src="../js/store.js?v=__V__"></script>
 <script src="../js/main.js?v=__V__"></script>
-<script src="til-bestil.js?v=__V__"></script>
 <script src="bestil-ny.js?v=__V__"></script>
+<script src="til-bestil.js?v=__V__"></script>
 </body>
 </html>

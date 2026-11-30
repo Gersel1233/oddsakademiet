@@ -104,3 +104,105 @@ html{overflow-x:clip}
 .bestil-side .motor .segmented label{position:relative}
 .bestil-side .motor .segmented input{left:0;top:0;width:1px;height:1px;min-height:0}
 .bestil-side .topbar .mini{margin-right:auto}
+
+/* ===== Bestil 2: fem klare trin ===== */
+.bestil-top{padding-bottom:clamp(36px,5vw,60px)}
+.bestil-top h1{font-size:clamp(56px,9vw,128px)}
+.bestil-lede{margin-top:16px;max-width:44ch;font:500 clamp(17px,1.5vw,20px)/1.5 "Host Grotesk";color:var(--kaffe2)}
+.hop{gap:8px 22px;margin-top:24px}
+.hop a{font:400 13px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--kaffe);padding-bottom:6px;border-bottom:1px solid var(--orange)}
+.hop a:hover{color:var(--orange)}
+.skjult-hoved{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bestil-side #bestil{padding-top:clamp(28px,4vw,48px)}
+.bestil-side .motor .card.form{background:transparent;border:0;padding:0}
+.bestil-side .motor .form__grid{row-gap:0}
+
+/* trin-overskrifter med nummer */
+.bestil-side .trin-felt{padding-top:clamp(28px,4vw,44px);margin-top:clamp(28px,4vw,44px);border-top:1px solid var(--streg)}
+.bestil-side .trin-felt[data-trin="1"]{margin-top:0;padding-top:0;border-top:0}
+.bestil-side .motor .trin-felt > span:first-child{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:800 clamp(26px,3vw,36px)/1.05 "Bricolage Grotesque";letter-spacing:-.03em;text-transform:none;color:var(--kaffe)}
+.bestil-side .motor .trin-felt > span:first-child::before{content:attr(data-n);counter-increment:none}
+.bestil-side .trin-felt > span:first-child::before{content:"";flex:none;width:34px;height:34px;display:grid;place-items:center}
+.bestil-side .trin-felt[data-trin="1"] > span:first-child::before{content:"1"}
+.bestil-side .trin-felt[data-trin="2"] > span:first-child::before{content:"2"}
+.bestil-side .trin-felt[data-trin="3"] > span:first-child::before{content:"3"}
+.bestil-side .trin-felt[data-trin="4"] > span:first-child::before{content:"4"}
+.bestil-side .trin-felt[data-trin="5"] > span:first-child::before{content:"5"}
+.bestil-side .trin-felt > span:first-child::before{border:1px solid var(--kaffe);font:400 15px/1 "Tenor Sans",serif;letter-spacing:0;color:var(--kaffe)}
+.bestil-side .trin-kun{margin-bottom:-4px}
+.skjult-valg{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
+
+/* 1. dage som kort – swipe på telefon */
+.dagvalg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}
+.dagvalg::-webkit-scrollbar{display:none}
+.dag-knap{scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:16px 16px 14px;border:1px solid rgba(43,31,24,.22);background:#FFFCF7;color:var(--kaffe);text-align:left;cursor:pointer;font:inherit;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.dag-knap .dk-dag{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.dag-knap b{font:800 24px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.dag-knap .dk-ret{font:500 13.5px/1.35 "Host Grotesk";color:var(--kaffe2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dag-knap:hover{border-color:var(--kaffe)}
+.dag-knap.valgt{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir)}
+.dag-knap.valgt .dk-dag{color:#F2A26A}
+.dag-knap.valgt .dk-ret{color:rgba(251,245,236,.75)}
+.dag-knap:disabled{opacity:.4;cursor:not-allowed}
+.valg-tom{padding:18px;border:1px dashed rgba(43,31,24,.3);color:var(--kaffe2)}
+.bestil-side .motor #orderDishHint{margin-top:12px}
+
+/* 2. retterne */
+.bestil-side .motor .builder__dagens{background:#FFFCF7;border:2px solid var(--kaffe);padding:18px}
+.bestil-side .motor .menuline__badge{background:var(--orange);color:#fff;font:400 10px/1 "Tenor Sans",serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 8px}
+.bestil-side .motor .bcat{border:0;border-bottom:1px solid var(--streg);background:transparent}
+.bestil-side .motor .bcat:first-of-type{border-top:1px solid var(--streg)}
+.bestil-side .motor .bcat > summary{padding:18px 4px;font-size:20px}
+.bestil-side .motor .bcat__hint{font:400 11px/1 "Tenor Sans",serif!important;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe2)}
+.bestil-side .motor .bitem{background:transparent;border:0;border-top:1px solid var(--streg);padding:14px 4px}
+.bestil-side .motor .bitem__info strong{font:700 17px/1.25 "Bricolage Grotesque";letter-spacing:-.01em}
+.bestil-side .motor .bitem__info em{font:700 16px/1 "Bricolage Grotesque";font-style:normal;color:var(--kaffe)}
+.bestil-side .motor .stepper{gap:0;border:1px solid var(--kaffe);background:#fff;padding:0}
+.bestil-side .motor .stepper button{width:44px;height:44px;border:0;background:transparent;color:var(--kaffe);font:400 22px/1 "Tenor Sans",serif}
+.bestil-side .motor .stepper button:hover:not(:disabled){background:var(--kaffe);color:var(--papir)}
+.bestil-side .motor .stepper b{min-width:30px;font:700 17px/1 "Bricolage Grotesque"}
+.bestil-side .motor .basketbar{background:var(--kaffe);color:var(--papir);padding:16px 18px}
+.bestil-side .motor .basketbar strong{color:#F2A26A}
+
+/* 3. med hjem eller spis her – to store, rolige valg */
+.bestil-side .motor .segmented.spisevalg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:transparent;border:0;padding:0}
+.bestil-side .motor .segmented.spisevalg label{display:block}
+.bestil-side .motor .segmented.spisevalg span{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center;min-height:96px;padding:20px 44px 20px 18px;border:1px solid rgba(43,31,24,.22);background:#FFFCF7;color:var(--kaffe);text-align:left;box-shadow:none;transition:background .2s,color .2s,border-color .2s}
+.bestil-side .motor .segmented.spisevalg .valg-ikon{grid-row:1 / 3;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bestil-side .motor .segmented.spisevalg b{font:800 20px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.bestil-side .motor .segmented.spisevalg i{font:500 14px/1.3 "Host Grotesk";font-style:normal;color:var(--kaffe2)}
+.bestil-side .motor .segmented.spisevalg .flueben{position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bestil-side .motor .segmented.spisevalg label:hover span{border-color:var(--kaffe)}
+.bestil-side .motor .segmented.spisevalg input:checked + span{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir)}
+.bestil-side .motor .segmented.spisevalg input:checked + span i{color:rgba(251,245,236,.75)}
+.bestil-side .motor .segmented.spisevalg input:checked + span .flueben{opacity:1;transform:none}
+.bestil-side .motor .segmented.spisevalg input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
+.bestil-side .motor .segmented.spisevalg label.is-lukket span{opacity:.4;text-decoration:none}
+.bestil-side .motor .segmented.spisevalg label.is-lukket b{text-decoration:line-through}
+.bestil-side .motor .reuse{margin-top:14px;border:1px solid var(--streg);background:#FFFCF7;padding:14px 16px}
+
+/* 4. tidspunkter som knapper */
+.tidvalg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tid-knap{min-height:52px;border:1px solid rgba(43,31,24,.22);background:#FFFCF7;color:var(--kaffe);font:700 17px/1 "Bricolage Grotesque";letter-spacing:-.01em;cursor:pointer;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.tid-knap:hover{border-color:var(--kaffe)}
+.tid-knap.valgt{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir)}
+.tid-knap:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+
+/* 5. navn og nummer */
+.bestil-side .motor .form__submit{margin-top:28px}
+
+/* "ligger i kurven" */
+.kurv-besked{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:60;width:min(92vw,440px);padding:16px 18px;background:var(--kaffe);color:var(--papir);font:500 15px/1.4 "Host Grotesk";transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;pointer-events:none;box-shadow:0 18px 40px -18px rgba(20,14,10,.7)}
+.kurv-besked b{font:800 17px/1.2 "Bricolage Grotesque";color:#F2A26A}
+.kurv-besked span{display:block;margin-top:4px;color:rgba(251,245,236,.72);font-size:13.5px}
+.kurv-besked.vis{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:700px){
+  .dagvalg{grid-auto-columns:42%;margin:0 -20px;padding:0 20px 4px;scroll-padding-inline:20px}
+  .bestil-side .motor .segmented.spisevalg{grid-template-columns:minmax(0,1fr)}
+  .bestil-side .motor .segmented.spisevalg span{min-height:80px}
+  .tidvalg{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.bestil-side .motor .form__grid > label.field{margin-top:16px}
+.bestil-side .motor .form__grid > .trin-kun + label.field{margin-top:0}
+@media(max-width:700px){.bestil-side #bestil{padding-top:20px}}
