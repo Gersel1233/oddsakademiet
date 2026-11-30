@@ -65,17 +65,15 @@
   };
 
   /* ---------- med hjem / spis her som to kort (tapas har en liste i motoren) ---------- */
-  const IKON = {
-    togo: '<svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l-1.6 16H9.6z"/><path d="M12 11V9a4 4 0 0 1 8 0v2"/></svg>',
-    spise: '<svg class="valg-ikon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="8.5"/><circle cx="16" cy="17" r="4.5"/><path d="M4.5 7v7.5a2 2 0 0 0 2 2V27M4.5 7v5M7.5 7v5M27.5 7c-2 1.2-3 3.6-3 6.5v3h3V27"/></svg>',
-  };
-  const FLUEBEN = '<svg class="flueben" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+  const FOTO = { togo: 'ny/assets/v2/disk-kvadrat.webp', spise: 'ny/assets/v2/sal-kvadrat.webp' };
+  const IKON = { togo: `<img class="valg-foto" src="${FOTO.togo}" alt="" decoding="async">`, spise: `<img class="valg-foto" src="${FOTO.spise}" alt="" decoding="async">` };
+  const FLUEBEN = '<span class="valg-mark" aria-hidden="true"></span>';
   const typeKort = (sel, boks) => {
     if (!sel || !boks) return;
     const tegn = () => {
       boks.innerHTML = [...sel.options].map((o) => {
         const togo = o.value === 'togo', valgt = sel.value === o.value;
-        return `<button type="button" class="type-kort${valgt ? ' valgt' : ''}" role="radio" aria-checked="${valgt}" data-v="${o.value}"${o.disabled ? ' disabled' : ''}>${IKON[o.value] || ''}<b>${togo ? 'Med hjem' : 'Spis her'}</b><i>${o.disabled ? 'Ikke muligt denne dag' : (togo ? 'Hent ved disken' : 'Ved bordene i Kiffen')}</i>${FLUEBEN}</button>`;
+        return `<button type="button" class="type-kort${valgt ? ' valgt' : ''}" role="radio" aria-checked="${valgt}" data-v="${o.value}"${o.disabled ? ' disabled' : ''}>${IKON[o.value] || ''}<b>${togo ? 'Med hjem' : 'Spis her'}</b><i>${o.disabled ? 'Ikke muligt denne dag' : (togo ? 'Hent ved disken i Kiffen' : 'Ved bordene i Kiffen')}</i>${FLUEBEN}</button>`;
       }).join('');
     };
     boks.addEventListener('click', (e) => { const k = e.target.closest('.type-kort'); if (k && !k.disabled) { vaelg(sel, k.dataset.v); tegn(); } });
