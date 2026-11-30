@@ -97,6 +97,19 @@
     new MutationObserver(ryd).observe(nyGrid, { childList: true }); ryd();
   }
 
+  /* toppen: næste dag man kan bestille til, og hvad der er på tavlen */
+  const naeste = $('#btnaeste'), dSel = $('#orderDate');
+  if (naeste && dSel) {
+    const tegnNaeste = () => {
+      const o = [...dSel.options].find((x) => x.value && !x.disabled);
+      if (!o) { naeste.hidden = true; return; }
+      const [dag, ret] = o.textContent.split(' · ');
+      naeste.innerHTML = `<i></i><span>${o.value === idag ? 'I dag' : 'Næste bestilling'}</span><b>${esc(dag.replace(/^I dag – /, '').replace(' d. ', ' '))}${ret && ret !== 'menukort' ? ' · ' + esc(ret.replace(/\.$/, '')) : ''}</b>`;
+      naeste.hidden = false;
+    };
+    new MutationObserver(tegnNaeste).observe(dSel, { childList: true }); tegnNaeste();
+  }
+
   const dato = $('#orderDate');
   dagKnapper(dato, $('#dagvalg'));
   tidKnapper($('#orderTime'), $('#tidvalg'));
