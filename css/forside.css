@@ -552,10 +552,13 @@ a.google:hover .g-tekst em{color:var(--orange)}
    Den glider op, når man har scrollet forbi forsidebilledet, og væk igen ved bunden af siden. */
 .tlf-bestil{display:none}
 @media(max-width:900px){
- .tlf-bestil{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--kaffe);color:var(--papir);border:1px solid rgba(251,245,236,.35);text-decoration:none;font:400 14px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 34px -14px rgba(20,14,10,.6);transform:translate3d(0,calc(100% + 30px),0);transition:transform .45s cubic-bezier(.22,1,.36,1),background .2s;-webkit-tap-highlight-color:transparent}
- .tlf-bestil.vis{transform:none}
+ .tlf-bestil{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:30;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--kaffe);color:var(--papir);border:1px solid rgba(251,245,236,.35);text-decoration:none;font:400 14px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 16px 34px -14px rgba(20,14,10,.6);
+  /* glider blødt op: kort vej, lang og rolig udtoning (kun transform og opacity, så det kører glat) */
+  opacity:0;transform:translate3d(0,28px,0) scale(.97);pointer-events:none;visibility:hidden;
+  transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),visibility 0s linear .8s,background .2s;-webkit-tap-highlight-color:transparent}
+ .tlf-bestil.vis{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),visibility 0s,background .2s}
  .tlf-bestil:active{background:var(--orange);border-color:var(--orange)}
- .topbar.aaben ~ .tlf-bestil,.menu-aaben .tlf-bestil{transform:translate3d(0,calc(100% + 30px),0)}
+ .menu-aaben .tlf-bestil{opacity:0;transform:translate3d(0,28px,0) scale(.97);pointer-events:none}
  .fod{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
 }
 @media(max-width:360px){.status-top{display:none}}
