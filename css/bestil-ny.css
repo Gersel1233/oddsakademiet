@@ -298,3 +298,37 @@ html{overflow-x:clip}
 .har-kvittering .kv-forside{margin-top:10px}
 .bestil-side .motor .har-kvittering #orderAgainBtn{background:var(--kaffe);color:var(--papir)}
 .kv-linjer .confirm__line{display:flex;justify-content:space-between;gap:16px;padding:6px 0}.kv-linjer .confirm__line > span:last-child{white-space:nowrap;flex:none}.kv-linjer .confirm__line--total{margin-top:6px;font-weight:700;color:var(--kaffe)}
+
+/* ===== tjek-vinduet før afsendelse ===== */
+.bestil-side .motor .confirm{background:rgba(26,16,10,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bestil-side .motor .confirm__card{background:var(--papir);border:0;padding:clamp(24px,4vw,40px);box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+.bestil-side .motor .confirm__title{font:800 clamp(30px,4vw,38px)/1 "Bricolage Grotesque";letter-spacing:-.035em;margin-top:8px}
+.bestil-side .motor .confirm__lines{margin-top:20px;padding:4px 0;border:0;border-top:1px solid var(--streg);border-bottom:1px solid var(--streg);background:none}
+.bestil-side .motor .confirm__line{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border:0;font:500 15.5px/1.4 "Host Grotesk";color:var(--kaffe)}
+.bestil-side .motor .confirm__line > span:last-child{white-space:nowrap;flex:none}
+.bestil-side .motor .confirm__line b{color:var(--orange);font-weight:600}
+.bestil-side .motor .confirm__line--total{margin-top:4px;padding-top:12px;border-top:1px solid var(--streg);font:800 18px/1 "Bricolage Grotesque";letter-spacing:-.01em}
+.bestil-side .motor .confirm__meta{margin-top:18px;display:block;padding:0;background:none;border:0}
+.cm-hvornaar{padding:18px 20px;background:var(--kaffe);color:var(--papir);display:flex;flex-direction:column;gap:6px}
+.cm-hvornaar span{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A}
+.cm-hvornaar b{font:800 21px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.cm-hvornaar .cm-kl{font-size:32px;letter-spacing:-.03em}
+.cm-hvem{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:16px}
+.cm-hvem dt{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe2)}
+.cm-hvem dd{margin-top:6px;font:700 16px/1.3 "Bricolage Grotesque";color:var(--kaffe);word-break:break-word}
+.cm-hvem .cm-besked{grid-column:1 / -1}
+.cm-hvem .cm-besked dd{font:500 15px/1.4 "Host Grotesk"}
+.bestil-side .motor .confirm__policy{margin-top:18px;padding:12px 0 12px 14px;background:none;border:0;border-left:2px solid var(--orange);font:500 14px/1.5 "Host Grotesk";color:var(--kaffe2)}
+.bestil-side .motor .confirm__policy b{color:var(--kaffe)}
+.bestil-side .motor .confirm__btns{display:flex;flex-direction:column-reverse;gap:8px;margin-top:22px}
+.bestil-side .motor .confirm__btns .knap{width:100%;min-height:58px}
+.bestil-side .motor #confirmBack{border:0;background:none;min-height:46px;color:var(--kaffe2);text-decoration:underline;text-underline-offset:5px}
+.bestil-side .motor #confirmBack::before,.bestil-side .motor #confirmBack::after,.bestil-side .motor #confirmSend::before,.bestil-side .motor #confirmSend::after{display:none}
+.bestil-side .motor #confirmSend{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir);padding:0 24px}
+.bestil-side .motor #confirmSend:hover{background:var(--orange);border-color:var(--orange)}
+/* telefon: vinduet glider op nedefra */
+@media(max-width:700px){
+  .bestil-side .motor .confirm{place-items:end center;padding:0}
+  .bestil-side .motor .confirm__card{width:100%;max-height:92svh;padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 18px);animation:arkOp .45s cubic-bezier(.16,1,.3,1)}
+  @keyframes arkOp{from{transform:translate3d(0,100%,0)}to{transform:none}}
+}

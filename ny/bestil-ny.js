@@ -155,6 +155,32 @@
     const igen = $('#orderAgainBtn'); if (igen && !succ.querySelector('.kv-forside')) igen.insertAdjacentHTML('afterend', '<a class="knap kv-forside" href="./">Til forsiden</a>');
   }
 
+  /* ---------- tjek-vinduet før afsendelse: samme rolige stil som kvitteringen ----------
+     Motoren skriver dag, måde, navn og besked med emojis; her stilles det op i stedet. */
+  const meta = $('#confirmMeta'), pol = $('#confirmPolicy');
+  const ren = (t) => String(t || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  if (meta) {
+    const omskriv = () => {
+      if (meta.dataset.omskrevet === '1') { meta.dataset.omskrevet = ''; return; }
+      const d = [...meta.children].map((x) => x.textContent);
+      if (!d.length) return;
+      const [dag, kl] = ren(d[0]).split(' · kl. ');
+      const maade = /takeaway/i.test(d[1] || '') ? 'Afhentning ved disken' : ('Bord til ' + (((d[1] || '').match(/(\d+)\s*person/) || [])[1] || '') + ' ' + (/\b1 person\b/.test(d[1] || '') ? 'person' : 'personer')).replace('  ', ' ');
+      const [navn, tlf] = String(d[2] || '').split(' · ').map(ren);
+      const besked = d[3] ? ren(d[3]) : '';
+      meta.dataset.omskrevet = '1';
+      meta.innerHTML = `<div class="cm-hvornaar"><span>${esc(maade)}</span><b>${esc((dag || '').replace(' d. ', ' '))}</b><b class="cm-kl">kl. ${esc(kl || '')}</b></div>
+        <dl class="cm-hvem"><div><dt>Navn</dt><dd>${esc(navn || '')}</dd></div><div><dt>Telefon</dt><dd>${esc(tlf || '')}</dd></div>${besked ? `<div class="cm-besked"><dt>Besked</dt><dd>${esc(besked)}</dd></div>` : ''}</dl>`;
+    };
+    new MutationObserver(omskriv).observe(meta, { childList: true });
+  }
+  if (pol) {
+    const rydPol = () => { const f = pol.firstChild; if (f && f.nodeType === 3 && /^[^\p{L}]/u.test(f.textContent)) f.textContent = f.textContent.replace(/^[^\p{L}]+/u, ''); };
+    new MutationObserver(rydPol).observe(pol, { childList: true });
+  }
+  const tilbage = $('#confirmBack'); if (tilbage) tilbage.textContent = 'Ret noget';
+  const sendOk = $('#confirmSend'); if (sendOk) sendOk.textContent = 'Bekræft og send';
+
   const dato = $('#orderDate');
   dagKnapper(dato, $('#dagvalg'));
   tidKnapper($('#orderTime'), $('#tidvalg'));
