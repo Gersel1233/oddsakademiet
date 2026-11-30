@@ -132,7 +132,7 @@
     const foer = el._loopW ? (((el.scrollLeft - el._loopW) % el._loopW) + el._loopW) % el._loopW : 0;
     el.innerHTML = L.map((k, i) => {
       const m = k.menu ? r(k.menu) : null, ud = m && m.soldout;
-      const tal = k.tal || `<div class="tal"><img src="${IMG + k.img}" alt="${esc(k.alt)}" loading="lazy"></div>`;
+      const tal = k.tal || `<div class="tal"><img src="${IMG + k.img}" alt="${esc(k.alt)}" loading="lazy" decoding="async"></div>`;
       let bund;
       if (k.knap) bund = `<b>${k.prisTekst}</b>${k.knap}`;
       else if (k.link) bund = `<span class="ude">${esc(k.etiket)}</span><a class="plus" href="${k.link}" aria-label="${esc(k.etiket)}">→</a>`;
@@ -227,7 +227,7 @@
     nytListe = S.getNews().filter((n) => S.newsVisibleNow(n) && (n.image || n.title));
     if (!nytListe.length) { sek.hidden = true; return; }
     const dato = (x) => { if (!x) return ''; const d = new Date(x); return isNaN(d) ? '' : 'Lagt op ' + d.getDate() + '/' + (d.getMonth() + 1); };
-    liste.innerHTML = nytListe.map((n, i) => `<div class="nyhed" data-rev style="--i:${i}"><button type="button" class="ram" data-nyhed="${i}" aria-label="Se opslaget ${esc(n.title)}">${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">` : ''}</button><span class="dato">${dato(n.createdAt)}</span><h3>${esc(n.title)}</h3>${n.price ? `<span class="pris">${kr(n.price)}</span>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}<div class="nyhed-knapper"><button type="button" class="se" data-nyhed="${i}">Se opslaget</button>${(n.orderable && !(n.orderBy && S.todayISO() > n.orderBy)) ? `<a class="se or" href="${BESTIL}#nyheder">Bestil</a>` : (n.cta ? `<a class="se or" href="${BESTIL}#bestil">Bestil</a>` : '')}</div></div>`).join('');
+    liste.innerHTML = nytListe.map((n, i) => `<div class="nyhed" data-rev style="--i:${i}"><button type="button" class="ram" data-nyhed="${i}" aria-label="Se opslaget ${esc(n.title)}">${n.image ? `<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy" decoding="async">` : ''}</button><span class="dato">${dato(n.createdAt)}</span><h3>${esc(n.title)}</h3>${n.price ? `<span class="pris">${kr(n.price)}</span>` : ''}${n.text ? `<p>${esc(n.text)}</p>` : ''}<div class="nyhed-knapper"><button type="button" class="se" data-nyhed="${i}">Se opslaget</button>${(n.orderable && !(n.orderBy && S.todayISO() > n.orderBy)) ? `<a class="se or" href="${BESTIL}#nyheder">Bestil</a>` : (n.cta ? `<a class="se or" href="${BESTIL}#bestil">Bestil</a>` : '')}</div></div>`).join('');
     sek.hidden = false;
   };
   {
@@ -295,7 +295,7 @@
     const v = (sel, type) => document.querySelectorAll(sel).forEach((el, i) => marker(el, type, i));
     v('section:not(.hero) h2, section .lede');
     v('#uge .dag'); v('.menu .kat'); v('.anledning li'); v('.rejse li'); v('#tider .tid'); v('.fod-g > div');
-    v('.selskab .mosaik > *', 'billede'); v('.kort-boks', 'billede');
+    v('.selskab .mosaik > *', 'foto'); v('.kort-boks', 'foto'); v('.om-billede', 'foto');
     document.querySelectorAll('[data-rev]').forEach((el) => io.observe(el));
     document.documentElement.classList.add('rev');
     startBev();
@@ -318,6 +318,19 @@
     addEventListener('scroll', () => { if (!koer) { koer = true; requestAnimationFrame(tegn); } }, { passive: true });
     addEventListener('resize', tegn); tegn();
   }
+
+  /* Google: åbningstiderne i de strukturerede data kommer fra admin, så de altid passer */
+  const seoTider = () => {
+    const el = document.querySelector('script[type="application/ld+json"]'); if (!el) return;
+    try {
+      const j = JSON.parse(el.textContent), node = (j['@graph'] || []).find((n) => [].concat(n['@type']).includes('Restaurant')); if (!node) return;
+      const navne = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      node.openingHoursSpecification = (S.getHours() || []).map((h, i) => (h && !h.closed && h.open && h.close)
+        ? { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/' + navne[i], opens: h.open, closes: h.close } : null).filter(Boolean);
+      el.textContent = JSON.stringify(j);
+    } catch (e) { /* uændret */ }
+  };
+  S.subscribe(seoTider); seoTider();
 
   /* selskaber: mailen går til den adresse, køkkenet har sat i admin, med en færdig skabelon */
   const selskabMail = () => { const e = (S.getSettings() || {}).email; if (!e) return; const href = `mailto:${e}?subject=${encodeURIComponent('Selskab hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne holde et selskab hos jer 🎉\n\n')}`; document.querySelectorAll('[data-selskab-mail]').forEach((a) => { a.href = href; }); };
