@@ -6,7 +6,7 @@
    - topbarens menuknap */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
-  const S = window.SpiisStore;
+  const S = window.SpiisStore || (typeof SpiisStore !== 'undefined' ? SpiisStore : null);
 
   /* ---------- topbar ---------- */
   const bar = $('#topbar'), knap = $('#menuknap');
@@ -120,6 +120,39 @@
       sendKnap.textContent = (!kurv.hidden && m) ? `${grund} · ${m[2]} kr.` : grund;
     };
     new MutationObserver(opd).observe(kurv, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); opd();
+  }
+
+  /* ---------- tak-skærmen: en rigtig kvittering i stedet for én lang sætning ----------
+     Lige før motoren sender, gemmes det, kunden har valgt (fra tjek-vinduet og formularen);
+     når motoren viser "Tak for din bestilling", tegnes kvitteringen ud fra det. */
+  const succ = $('#orderSuccess');
+  if (succ && $('#confirmSend')) {
+    let gemt = null;
+    $('#confirmSend').addEventListener('click', () => {
+      const iso = ($('#orderDate') || {}).value, type = (document.querySelector('input[name="orderType"]:checked') || {}).value;
+      gemt = {
+        iso, tid: ($('#orderTime') || {}).value, type, personer: +(($('#orderPersons') || {}).value || 0),
+        navn: (($('#orderName') || {}).value || '').trim(), linjer: ($('#confirmLines') || {}).innerHTML || '',
+      };
+    }, true);
+    const tegnKvit = () => {
+      if (succ.hidden || !gemt) return;
+      const dag = S && S.formatDate ? S.formatDate(gemt.iso) : gemt.iso;
+      const fornavn = gemt.navn.split(/\s+/)[0] || '';
+      const hvordan = gemt.type === 'spise' ? `Bord til ${gemt.personer || ''} ${gemt.personer === 1 ? 'person' : 'personer'}`.replace('  ', ' ') : 'Afhentning ved disken';
+      let k = succ.querySelector('.kvittering');
+      if (!k) { k = document.createElement('div'); k.className = 'kvittering'; succ.prepend(k); }
+      k.innerHTML = `<span class="kv-kicker"><i></i>Bestilling modtaget</span>
+        <h3 class="kv-tak">Tak${fornavn ? ', ' + esc(fornavn) : ''}.</h3>
+        <p class="kv-lede">Køkkenet har fået din bestilling, og den står klar til dig.</p>
+        <div class="kv-hvornaar"><span>${esc(hvordan)}</span><b>${esc(dag)}</b><b class="kv-kl">kl. ${esc(gemt.tid || '')}</b></div>
+        <div class="kv-linjer">${gemt.linjer}</div>
+        <div class="kv-info"><p><b>Spiis i Kiffen</b><br>Kongens Enge 42, 2690 Karlslunde</p><a class="kv-rute" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kongens+Enge+42,+2690+Karlslunde" target="_blank" rel="noopener">Rute →</a></div>
+        <p class="kv-note">Kan du ikke komme? Ring på <a href="tel:+4593995858">93 99 58 58</a> senest 1 time før.</p>`;
+      succ.classList.add('har-kvittering');
+    };
+    new MutationObserver(tegnKvit).observe(succ, { attributes: true, attributeFilter: ['hidden'] });
+    const igen = $('#orderAgainBtn'); if (igen && !succ.querySelector('.kv-forside')) igen.insertAdjacentHTML('afterend', '<a class="knap kv-forside" href="./">Til forsiden</a>');
   }
 
   const dato = $('#orderDate');

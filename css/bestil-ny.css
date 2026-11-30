@@ -273,3 +273,28 @@ html{overflow-x:clip}
 @media(max-width:400px){.bestil-side .bt-knapper .knap{padding:0 12px}}
 /* motorens sorte kurv-boks skubbede siden ned ved hvert tryk på +; prisen står på Send-knappen i stedet */
 .bestil-side #basketBar{display:none!important}
+
+/* ===== tak-skærmen: kvittering ===== */
+.bestil-side .motor .card.success.har-kvittering{background:#FFFCF7;border:1px solid var(--streg);padding:clamp(24px,4vw,44px);text-align:left;max-width:640px;margin:0 auto}
+.har-kvittering > .success__check,.har-kvittering > h3:not(.kv-tak),.har-kvittering > #orderSuccessText{display:none}
+.kv-kicker{display:flex;align-items:center;gap:10px;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.kv-kicker i{width:22px;height:22px;border-radius:50%!important;background:var(--orange);position:relative;flex:none}
+.kv-kicker i::after{content:"";position:absolute;left:7px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.bestil-side .motor .kv-tak{margin-top:16px;font:800 clamp(44px,7vw,64px)/.95 "Bricolage Grotesque";letter-spacing:-.04em;color:var(--kaffe)}
+.kv-lede{margin-top:12px;font:500 16px/1.5 "Host Grotesk";color:var(--kaffe2)}
+.kv-hvornaar{margin-top:26px;padding:20px;background:var(--kaffe);color:var(--papir);display:flex;flex-direction:column;gap:6px}
+.kv-hvornaar span{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A}
+.kv-hvornaar b{font:800 24px/1.1 "Bricolage Grotesque";letter-spacing:-.02em}
+.kv-hvornaar .kv-kl{font-size:40px;letter-spacing:-.03em}
+.kv-linjer{margin-top:18px}
+.bestil-side .motor .kv-linjer .confirm__lines,.bestil-side .motor .kv-linjer > *{border:0}
+.kv-linjer{border-top:1px solid var(--streg);padding-top:6px;font:500 15px/1.4 "Host Grotesk";color:var(--kaffe)}
+.kv-info{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding:16px 0;border-top:1px solid var(--streg);border-bottom:1px solid var(--streg);font:500 15px/1.45 "Host Grotesk";color:var(--kaffe2)}
+.kv-info b{color:var(--kaffe);font-family:"Bricolage Grotesque";font-weight:700}
+.kv-rute{flex:none;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--kaffe);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:5px}
+.kv-note{margin-top:14px;font:500 14px/1.5 "Host Grotesk";color:var(--kaffe2)}
+.kv-note a{color:var(--kaffe)}
+.har-kvittering #orderAgainBtn,.har-kvittering .kv-forside{margin-top:22px;width:100%}
+.har-kvittering .kv-forside{margin-top:10px}
+.bestil-side .motor .har-kvittering #orderAgainBtn{background:var(--kaffe);color:var(--papir)}
+.kv-linjer .confirm__line{display:flex;justify-content:space-between;gap:16px;padding:6px 0}.kv-linjer .confirm__line > span:last-child{white-space:nowrap;flex:none}.kv-linjer .confirm__line--total{margin-top:6px;font-weight:700;color:var(--kaffe)}
