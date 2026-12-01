@@ -583,3 +583,42 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .kort .kort-kicker{display:block;text-align:center;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
 .kort article.dagens-kort h3{font-size:26px;line-height:1.08;letter-spacing:-.025em}
 @media(max-width:700px){.kort article.dagens-kort h3{font-size:24px}}
+
+/* ===== ugens retter: tydelige dage, i dag fremhævet ===== */
+#uge{border-top:1px solid rgba(251,245,236,.22)}
+.dag{grid-template-columns:58px minmax(0,1fr);gap:20px;padding:22px 0;align-items:start}
+.dag .d{display:flex;flex-direction:column;align-items:flex-start;gap:2px;color:rgba(251,245,236,.62)}
+.dag .d small{font:400 11px/1.2 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase}
+.dag .d b{font:800 34px/1 "Bricolage Grotesque";letter-spacing:-.03em;color:var(--papir)}
+.dag .t{display:flex;flex-direction:column;align-items:flex-start;padding-top:14px}
+.dag .t .navn{font:700 clamp(20px,2vw,25px)/1.2 "Bricolage Grotesque";letter-spacing:-.015em}
+.dag .t i{margin:10px 0 4px}
+.dag .t .forud{margin-top:10px;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(242,162,106,.45);transition:border-color .2s,color .2s}
+.dag .t .forud span{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.dag .t .forud:hover{color:var(--papir);border-color:var(--papir)}.dag .t .forud:hover span{transform:translateX(4px)}}
+.dag.tom .d b{color:rgba(251,245,236,.4)}
+.dag.tom .t .navn{font-size:17px;color:rgba(251,245,236,.42)}
+.dag.tom{padding:16px 0}.dag.tom .t{padding-top:10px}
+.dag.nu{margin:0 -20px;padding:26px 20px 28px;background:rgba(242,162,106,.13);border-bottom:0;box-shadow:inset 3px 0 0 #F2A26A}
+.dag.nu .d small{color:#F2A26A}
+.dag.nu .d b{font-size:46px;color:#F2A26A}
+.dag.nu .t .navn{font-size:clamp(25px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em}
+.dag.nu .t .besk{margin-top:8px;font:500 15px/1.5 "Host Grotesk";color:rgba(251,245,236,.72);max-width:44ch}
+.dag.nu .t .knap.lille{margin-top:18px;background:#F2A26A;border-color:#F2A26A;color:var(--kaffe)!important}
+@media(hover:hover){.dag.nu .t .knap.lille:hover{background:var(--papir);border-color:var(--papir)}}
+@media(max-width:900px){
+ .dag{grid-template-columns:50px minmax(0,1fr);gap:16px}
+ .dag.nu{margin:0 -16px;padding-inline:16px}
+ .dag .d b{font-size:30px}.dag.nu .d b{font-size:40px}
+ .dag.nu .t .knap.lille{width:100%;justify-content:center;min-height:50px}
+}
+/* tomme og lukkede dage fylder kun én linje */
+.dag.tom{padding:14px 0;align-items:baseline}
+.dag.tom .d{flex-direction:row;align-items:baseline;gap:6px}
+.dag.tom .d b{font-size:17px;letter-spacing:-.01em}
+.dag.tom .d small:last-child{display:none}
+.dag.tom .t{padding-top:0}
+.dag.tom .t .navn{font:500 15px/1.3 "Host Grotesk";letter-spacing:0}
+.dag.tom .d{white-space:nowrap}
+#uge{border-top:0}
+@media(max-width:900px){.tavle-knap{display:none}}

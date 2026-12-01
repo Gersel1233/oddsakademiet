@@ -10,6 +10,7 @@
   const S = window.SpiisStore || (typeof SpiisStore !== 'undefined' ? SpiisStore : null);
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MDR = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const DAGE = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
   const t = (s) => String(s || '').replace(':00', '').replace(':', '.');
   const kr = (n) => Number(n).toLocaleString('da-DK') + ' kr.';
@@ -183,16 +184,21 @@
       const lukket = dag.closed || S.isInClosure?.(d);
       const ingen = S.harIngenRet(d);
       const kanBestil = d >= iso && l.length && kanBestilleDag(d) && !lukket;
+      const [, m, dd] = d.split('-').map(Number);
+      const dato = `<span class="d"><small>${idag ? 'I dag' : DAGE[w].slice(0, 3)}</small><b>${dd}</b><small>${MDR[m - 1]}</small></span>`;
       let tekst;
-      if (lukket) tekst = 'Lukket';
+      if (lukket) tekst = '<span class="navn">Lukket</span>';
       else if (l.length) tekst = l.map((x) => {
         const ude = x.soldout || restFor(d, x.title) === 0;
-        return esc(x.title) + (ude && d >= iso ? ' <em class="ude-tag">Udsolgt</em>' : '')
-          + (kanBestil && !ude ? `<a class="knap lille" href="${bestilLink(x.title, 'dagens', d)}">${idag ? 'Bestil' : 'Forudbestil'}</a>` : '');
+        const knap = kanBestil && !ude
+          ? (idag ? `<a class="knap lille" href="${bestilLink(x.title, 'dagens', d)}">Bestil</a>` : `<a class="forud" href="${bestilLink(x.title, 'dagens', d)}">Forudbestil <span aria-hidden="true">→</span></a>`)
+          : '';
+        const besk = idag && l.length === 1 ? String(x.desc || x.description || '').trim() : '';
+        return `<span class="navn">${esc(String(x.title).replace(/\.+$/, ''))}${ude && d >= iso ? ' <em class="ude-tag">Udsolgt</em>' : ''}</span>`
+          + (besk ? `<span class="besk">${esc(besk)}</span>` : '') + knap;
       }).join('<i>eller</i>');
-      else tekst = ingen ? esc(S.ingenRetTekst()) : 'Ingen dagens ret';
-      const [, m, dd] = d.split('-').map(Number);
-      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}"><span class="d">${idag ? 'I dag' : DAGE[w].slice(0, 3)}<br>${dd}/${m}</span><span class="t">${tekst}</span></div>`;
+      else tekst = `<span class="navn">${ingen ? esc(S.ingenRetTekst()) : 'Ingen dagens ret'}</span>`;
+      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}">${dato}<div class="t">${tekst}</div></div>`;
     }).join('');
   };
 
