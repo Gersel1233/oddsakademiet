@@ -65,7 +65,7 @@
   };
 
   /* ---------- med hjem / spis her som to kort (tapas har en liste i motoren) ---------- */
-  const FOTO = { togo: 'ny/assets/v2/disk-kvadrat.webp', spise: 'ny/assets/v2/sal-kvadrat.webp' };
+  const FOTO = { togo: 'ny/assets/v2/togo-boks.webp', spise: 'ny/assets/v2/sal-kvadrat.webp' };
   const IKON = { togo: `<img class="valg-foto" src="${FOTO.togo}" alt="" decoding="async">`, spise: `<img class="valg-foto" src="${FOTO.spise}" alt="" decoding="async">` };
   const FLUEBEN = '<span class="valg-mark" aria-hidden="true"></span>';
   const typeKort = (sel, boks) => {
