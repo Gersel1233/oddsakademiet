@@ -642,7 +642,7 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .jul-linje{margin-top:18px}
 .jul-linje b{font-size:17px;text-shadow:0 1px 12px rgba(26,16,10,.6)}
 /* bunden af skærmen: samme slags stribe, så Safaris værktøjslinje får forsidebilledets mørke farve med det samme */
-.statusfarve.bund{top:auto;bottom:0;background:#2B1F18;transition:none}
+
 .statusfarve{transition:none}
 /* topbjælkens creme baggrund findes først, når man har scrollet – så Safari ikke tager den lyse farve i toppen */
 .topbar:not(.fast)::before{background:transparent}

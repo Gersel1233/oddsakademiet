@@ -407,7 +407,7 @@
   const toner = [...document.querySelectorAll('[data-tone="moerk"]')];
   const links = [...document.querySelectorAll('.links > li:not(.menu-ekstra) > a')].filter((a) => (a.getAttribute('href') || '').startsWith('#'));
   const sfEl = $('#statusfarve'), sfMeta = document.querySelector('meta[name="theme-color"]'); let statusFarve = '';
-  const sfBund = $('#statusfarvebund'); let bundFarve = '';
+  let bundFarve = '';
   const opdater = () => {
     bar.classList.toggle('fast', hero.getBoundingClientRect().bottom < 90);
     bar.classList.toggle('moerk', toner.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
@@ -416,12 +416,13 @@
     const farve = !bar.classList.contains('fast') ? '#533722' : (bar.classList.contains('moerk') ? '#2B1F18' : '#FBF5EC');
     if (farve !== statusFarve) { statusFarve = farve; if (sfEl) sfEl.style.background = farve; if (sfMeta) sfMeta.setAttribute('content', farve); }
     // bunden: Safari farver værktøjslinjen efter det, der ligger fast i bunden – striben får farven af det indhold, der er lige der
-    if (sfBund) {
-      // faste ting (Bestil-knappen, topbaren) springes over – striben skal have farven fra selve siden
+    {
+      // Safari farver værktøjslinjen i bunden efter sidens baggrund – den får farven fra det indhold,
+      // der er lige over linjen (faste ting som Bestil-knappen springes over)
       let el = document.elementsFromPoint(innerWidth / 2, innerHeight - 4).find((x) => !x.closest('.tlf-bestil,.topbar,.statusfarve')), bf = '';
       while (el && el !== document.documentElement) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bf = c; break; } el = el.parentElement; }
       bf = bf || '#FBF5EC';
-      if (bf !== bundFarve) { bundFarve = bf; sfBund.style.background = bf; }
+      if (bf !== bundFarve) { bundFarve = bf; document.documentElement.style.backgroundColor = bf; }
     }
     const midt = innerHeight * 0.45; let aktiv = null;
     links.forEach((a) => { const m = document.querySelector(a.getAttribute('href')); if (m) { const r = m.getBoundingClientRect(); if (r.top <= midt && r.bottom > midt) aktiv = a; } });
