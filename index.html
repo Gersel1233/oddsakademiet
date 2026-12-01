@@ -127,20 +127,27 @@ gaa(h);addEventListener('hashchange',function(){gaa(location.hash);});})();</scr
 </header>
 
 
-<dialog class="jul" id="jul" aria-labelledby="jultitel" data-billeder="[{&quot;src&quot;: &quot;ny/assets/v2/jul-flaesk.webp&quot;, &quot;alt&quot;: &quot;Skiver af flæskesteg med sprøde svær&quot;, &quot;cap&quot;: &quot;Flæskesteg med surt&quot;}, {&quot;src&quot;: &quot;ny/assets/v2/jul-rejer.webp&quot;, &quot;alt&quot;: &quot;Æg og rejer på fad&quot;, &quot;cap&quot;: &quot;Æg og rejer&quot;}, {&quot;src&quot;: &quot;ny/assets/v2/jul-fisk.webp&quot;, &quot;alt&quot;: &quot;Paneret fiskefilet med citron&quot;, &quot;cap&quot;: &quot;Fiskefilet med remoulade&quot;}, {&quot;src&quot;: &quot;ny/assets/v2/jul-hoens.webp&quot;, &quot;alt&quot;: &quot;Hjemmelavet hønsesalat med sprød bacon&quot;, &quot;cap&quot;: &quot;Hjemmelavet hønsesalat&quot;}, {&quot;src&quot;: &quot;ny/assets/v2/jul-ris.webp&quot;, &quot;alt&quot;: &quot;Ris à la mande i glas&quot;, &quot;cap&quot;: &quot;Ris à la mande&quot;}]">
- <div class="jul-ark">
+<dialog class="jul" id="jul" aria-labelledby="jultitel">
+ <div class="jul-ark" id="julark" tabindex="-1">
   <button type="button" class="jul-tilbage" id="julluk"><span aria-hidden="true">←</span> Tilbage</button>
-  <div class="jul-foto">
-   <figure class="jul-stor"><img id="julstor" data-src="ny/assets/v2/jul-flaesk.webp" alt="Skiver af flæskesteg med sprøde svær"><figcaption id="julcap">Flæskesteg med surt</figcaption></figure>
-   <div class="jul-tommelr"><button type="button" class="jul-tommel nu" data-billede="0" aria-label="Vis Flæskesteg med surt"><img data-src="ny/assets/v2/jul-flaesk-lille.webp" alt=""></button><button type="button" class="jul-tommel" data-billede="1" aria-label="Vis Æg og rejer"><img data-src="ny/assets/v2/jul-rejer-lille.webp" alt=""></button><button type="button" class="jul-tommel" data-billede="2" aria-label="Vis Fiskefilet med remoulade"><img data-src="ny/assets/v2/jul-fisk-lille.webp" alt=""></button><button type="button" class="jul-tommel" data-billede="3" aria-label="Vis Hjemmelavet hønsesalat"><img data-src="ny/assets/v2/jul-hoens-lille.webp" alt=""></button><button type="button" class="jul-tommel" data-billede="4" aria-label="Vis Ris à la mande"><img data-src="ny/assets/v2/jul-ris-lille.webp" alt=""></button></div>
+  <div class="jul-info">
+   <div class="jul-info-ind">
+    <p class="jul-kicker">Juleplatte 2026 · Hos Spiis</p>
+    <h2 id="jultitel"><span>Årets</span> <span>juleplatte.</span></h2>
+    <p class="jul-pris">239<small>kr. pr. person</small></p>
+    <ul class="jul-retter"><li><span>01</span>Hjemmelavet karrysild</li><li><span>02</span>Hvide sild</li><li><span>03</span>Æg og rejer</li><li><span>04</span>Fiskefilet med remoulade</li><li><span>05</span>Frikadeller med surt</li><li><span>06</span>Hjemmelavet hønsesalat</li><li><span>07</span>Flæskesteg med surt</li></ul>
+    <p class="jul-under">Kan tilkøbes</p>
+    <ul class="jul-tilkoeb"><li><span>Ris à la mande med kirsebærsauce</span><b>45 kr.</b><small>pr. person</small></li><li><span>Hjemmebagt rugbrød eller langtidshævet brød</span><b>40 kr.</b><small>pr. stk.</small></li></ul>
+    <p class="jul-note">Bestilles senest dagen før på mail. Skriv dato, antal personer og evt. tilkøb.</p>
+   </div>
   </div>
-  <div class="jul-tekst">
-   <h2 id="jultitel"><span>Årets</span> <span>juleplatte.</span></h2>
-   <p class="jul-pris">239<small>kr. pr. person</small></p>
-   <ul class="jul-retter"><li><span>01</span>Hjemmelavet karrysild</li><li><span>02</span>Hvide sild</li><li><span>03</span>Æg og rejer</li><li><span>04</span>Fiskefilet med remoulade</li><li><span>05</span>Frikadeller med surt</li><li><span>06</span>Hjemmelavet hønsesalat</li><li><span>07</span>Flæskesteg med surt</li></ul>
-   <p class="jul-under">Kan tilkøbes</p>
-   <ul class="jul-tilkoeb"><li><span>Ris à la mande med kirsebærsauce</span><b>45 kr.</b><small>pr. person</small></li><li><span>Hjemmebagt rugbrød eller langtidshævet brød</span><b>40 kr.</b><small>pr. stk.</small></li></ul>
-   <p class="jul-note">Bestilles senest dagen før på mail. Skriv dato, antal personer og evt. tilkøb.</p>
+  <div class="jul-billeder">
+   <figure class="jul-billede jul-forside"><img data-src="ny/assets/v2/jul-flaesk.webp" alt="Skiver af flæskesteg med sprøde svær" width="1000" height="1315"><figcaption><span>01</span>Flæskesteg med surt</figcaption>
+    <div class="jul-forside-tekst" aria-hidden="true"><p class="jul-kicker">Juleplatte 2026 · Hos Spiis</p><p class="jul-forside-titel"><span>Årets</span> <span>juleplatte.</span></p><p class="jul-forside-pris">239 <small>kr. pr. person</small></p><p class="jul-rul">Scroll og se platten <i>↓</i></p></div></figure>
+   <figure class="jul-billede"><img data-src="ny/assets/v2/jul-rejer.webp" alt="Æg og rejer på fad" width="1000" height="1320"><figcaption><span>02</span>Æg og rejer</figcaption></figure>
+   <figure class="jul-billede"><img data-src="ny/assets/v2/jul-fisk.webp" alt="Paneret fiskefilet med citron" width="1000" height="1320"><figcaption><span>03</span>Fiskefilet med remoulade</figcaption></figure>
+   <figure class="jul-billede"><img data-src="ny/assets/v2/jul-hoens.webp" alt="Hjemmelavet hønsesalat med sprød bacon" width="1000" height="1320"><figcaption><span>04</span>Hjemmelavet hønsesalat</figcaption></figure>
+   <figure class="jul-billede"><img data-src="ny/assets/v2/jul-ris.webp" alt="Ris à la mande i glas" width="1000" height="1320"><figcaption><span>05</span>Ris à la mande</figcaption></figure>
   </div>
   <div class="jul-bund"><a class="jul-knap" id="julmail" href="mailto:spiis.bestilling@gmail.com?subject=Juleplatte">Bestil på mail <span aria-hidden="true">→</span></a><a class="jul-ring" href="tel:+4593995858">Ring 93 99 58 58</a></div>
  </div>

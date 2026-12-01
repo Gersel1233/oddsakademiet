@@ -267,17 +267,9 @@
     };
     S.subscribe(vis); vis();
     if (linje && dlg) {
-      const billeder = JSON.parse(dlg.dataset.billeder || '[]'), stor = $('#julstor'), cap = $('#julcap');
-      const tomler = [...dlg.querySelectorAll('[data-billede]')];
-      const visBillede = (i) => {
-        const x = billeder[i]; if (!x || !stor) return;
-        tomler.forEach((k, n) => k.classList.toggle('nu', n === i));
-        stor.classList.add('skift');
-        const ny = new Image(); ny.src = x.src;
-        const saet = () => { stor.src = x.src; stor.alt = x.alt; if (cap) cap.textContent = x.cap; requestAnimationFrame(() => stor.classList.remove('skift')); };
-        if (ny.complete) setTimeout(saet, 120); else ny.onload = () => setTimeout(saet, 60);
-      };
-      tomler.forEach((k) => k.addEventListener('click', () => visBillede(+k.dataset.billede)));
+      const ark = $('#julark');
+      // billederne glider ind, når man scroller ned til dem
+      const io = ('IntersectionObserver' in window) ? new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('inde'); io.unobserve(x.target); } }), { root: ark, threshold: 0.18 }) : null;
       let egenHistorik = false;
       const aabn = (medHistorik) => {
         if (dlg.open) return;
@@ -285,8 +277,8 @@
         dlg.classList.remove('luk');
         if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
         document.documentElement.classList.add('jul-aaben');
-        const ark = dlg.querySelector('.jul-ark'); if (ark) ark.scrollTop = 0;
-        billeder.forEach((x) => { const i = new Image(); i.src = x.src; });
+        if (ark) { ark.scrollTop = 0; ark.focus({ preventScroll: true }); }
+        dlg.querySelectorAll('.jul-billede').forEach((f, i) => { if (i === 0) f.classList.add('inde'); else { f.classList.remove('inde'); if (io) io.observe(f); else f.classList.add('inde'); } });
         // telefonens tilbage-knap / swipe tilbage lukker arket i stedet for at forlade siden
         if (medHistorik) { history.pushState({ jul: 1 }, '', '#juleplatte'); egenHistorik = true; }
       };
