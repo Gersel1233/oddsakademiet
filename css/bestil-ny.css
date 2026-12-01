@@ -403,3 +403,23 @@ html{overflow-x:clip}
 .bt-naeste span{display:block;font:400 12px/1.2 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A}
 .bt-naeste b{display:block;margin-top:10px;font:800 clamp(24px,2.4vw,30px)/1.1 "Bricolage Grotesque";letter-spacing:-.025em;color:var(--papir)}
 .bestil-top h1{margin-top:0}
+
+/* ===== opbygning af bestil-siden: ingen tomme huller, tapas som sit eget afsnit ===== */
+.bestil-side .motor{padding:0}
+.bestil-side #bestil{padding-bottom:clamp(56px,7vw,90px)}
+.bestil-side .sektion.tapas{background:var(--creme);border-top:0;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.bestil-side .sektion.tapas .hoved .kicker{color:var(--orange)}
+.bestil-side .priskort > a.knap{display:none}
+.bestil-side .priskort > ul{margin-bottom:0}
+.bestil-side .tapas-grid{margin-bottom:clamp(36px,5vw,56px)}
+.bestil-side .sektion.tapas .dag-knap,.bestil-side .sektion.tapas .tid-knap,.bestil-side .sektion.tapas .type-kort,.bestil-side .sektion.tapas .motor .tapas__cavacard,.bestil-side .sektion.tapas .motor .tapasvilkaar{background:#FFFCF7}
+.bestil-side .sektion.tapas .trin-felt{border-top-color:rgba(43,31,24,.16)}
+.bestil-side .motor .tapas__sum{background:transparent;color:var(--kaffe);border-top:2px solid var(--kaffe);border-bottom:1px solid var(--streg);padding:16px 0;font:700 17px/1.4 "Bricolage Grotesque"}
+.bestil-side .motor .tapasvilkaar{border:1px solid var(--streg)}
+.bestil-side .motor .tapasvilkaar__tlf{display:inline-block;margin-top:10px;padding:0 0 4px;background:none!important;border-bottom:1px solid var(--orange);color:var(--kaffe);font:700 18px/1 "Bricolage Grotesque";text-decoration:none}
+.bestil-side .motor .tapas-send{margin-top:22px}
+.bestil-fod{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+@media(max-width:700px){
+  .bestil-side #bestil{padding-bottom:48px}
+  .bestil-side .sektion.tapas{padding-top:52px;padding-bottom:52px}
+}
