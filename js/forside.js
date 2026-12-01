@@ -267,14 +267,17 @@
     };
     S.subscribe(vis); vis();
     if (linje && dlg) {
-      const r = $('#julbilleder'), prikker = [...document.querySelectorAll('#julprikker i')];
-      const fig = () => [...r.children];
-      const nu = () => { const f = fig(); const w = (f[1] ? f[1].offsetLeft - f[0].offsetLeft : r.clientWidth) || 1; return Math.max(0, Math.min(f.length - 1, Math.round(r.scrollLeft / w))); };
-      r.addEventListener('scroll', () => { const i = nu(); prikker.forEach((p, k) => p.classList.toggle('nu', k === i)); }, { passive: true });
-      dlg.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
-        const f = fig(), i = Math.max(0, Math.min(f.length - 1, nu() + +b.dataset.j));
-        r.scrollTo({ left: f[i].offsetLeft - f[0].offsetLeft, behavior: 'smooth' });
-      }));
+      const billeder = JSON.parse(dlg.dataset.billeder || '[]'), stor = $('#julstor'), cap = $('#julcap');
+      const tomler = [...dlg.querySelectorAll('[data-billede]')];
+      const visBillede = (i) => {
+        const x = billeder[i]; if (!x || !stor) return;
+        tomler.forEach((k, n) => k.classList.toggle('nu', n === i));
+        stor.classList.add('skift');
+        const ny = new Image(); ny.src = x.src;
+        const saet = () => { stor.src = x.src; stor.alt = x.alt; if (cap) cap.textContent = x.cap; requestAnimationFrame(() => stor.classList.remove('skift')); };
+        if (ny.complete) setTimeout(saet, 120); else ny.onload = () => setTimeout(saet, 60);
+      };
+      tomler.forEach((k) => k.addEventListener('click', () => visBillede(+k.dataset.billede)));
       let egenHistorik = false;
       const aabn = (medHistorik) => {
         if (dlg.open) return;
@@ -282,7 +285,8 @@
         dlg.classList.remove('luk');
         if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
         document.documentElement.classList.add('jul-aaben');
-        r.scrollLeft = 0; const ark = dlg.querySelector('.jul-ark'); if (ark) ark.scrollTop = 0;
+        const ark = dlg.querySelector('.jul-ark'); if (ark) ark.scrollTop = 0;
+        billeder.forEach((x) => { const i = new Image(); i.src = x.src; });
         // telefonens tilbage-knap / swipe tilbage lukker arket i stedet for at forlade siden
         if (medHistorik) { history.pushState({ jul: 1 }, '', '#juleplatte'); egenHistorik = true; }
       };
