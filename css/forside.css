@@ -579,3 +579,7 @@ a.google:hover .g-tekst em{color:var(--orange)}
 /* en tynd, fast stribe helt øverst: Safari bruger dens farve til området ved klokken,
    så forsidebilledet ser ud til at fortsætte op bag den (fuld skærm-følelse) */
 .statusfarve{position:fixed;top:0;left:0;right:0;height:2px;z-index:21;pointer-events:none;background:#533722;transition:background .3s}
+/* dagens ret-kortet: rettens navn er overskriften, "Dagens ret" en lille etiket over */
+.kort .kort-kicker{display:block;text-align:center;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.kort article.dagens-kort h3{font-size:26px;line-height:1.08;letter-spacing:-.025em}
+@media(max-width:700px){.kort article.dagens-kort h3{font-size:24px}}

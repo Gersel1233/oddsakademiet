@@ -117,8 +117,8 @@
     const r = (n) => findRet(n);
     const sb = r('Smash-burger som menu');
     const L = [
-      { navn: 'Dagens ret', tal: `<div class="tal tekst or"><div><span>${DAGE[ugedag(iso)]}</span><b>${nu.getDate()}/${nu.getMonth() + 1}</b><small>${l.length ? 'Ny ret i dag' : 'Se ugens tavle'}</small></div></div>`,
-        tekst: l.length ? esc(l.map((d) => d.title).join(' eller ')) + '.' : 'Ny hjemmelavet ret hver dag. Se ugens tavle.',
+      { navn: l.length ? l.map((d) => String(d.title).replace(/\.+$/, '')).join(' eller ') : 'Dagens ret', kicker: l.length ? 'Dagens ret' : '', dagens: true, tal: `<div class="tal tekst or"><div><span>${DAGE[ugedag(iso)]}</span><b>${nu.getDate()}/${nu.getMonth() + 1}</b><small>${l.length ? 'Ny ret i dag' : 'Se ugens tavle'}</small></div></div>`,
+        tekst: l.length ? esc(String(l[0].desc || l[0].description || 'Hjemmelavet fra bunden i dag.').replace(/\.+$/, '') + '.') : 'Ny hjemmelavet ret hver dag. Se ugens tavle.',
         prisTekst: pris ? kr(pris) : '',
         knap: bestilIdag ? `<a class="plus" href="${bestilLink(l.length === 1 ? l[0].title : '', 'dagens')}" aria-label="Bestil dagens ret">+</a>` : '<a class="plus" href="#tavle" aria-label="Se ugens retter">→</a>' },
       { navn: 'Smash-burger', img: 'smash-burger.webp', alt: 'Smash-burger med pommes og dip', tekst: sb ? esc(`Som menu med pommes, dip og sodavand: ${sb.price} kr.`) : '', menu: 'Smash-burger' },
@@ -138,7 +138,7 @@
       else if (k.link) bund = `<span class="ude">${esc(k.etiket)}</span><a class="plus" href="${k.link}" aria-label="${esc(k.etiket)}">→</a>`;
       else if (ud) bund = `<b>${m.price != null ? kr(m.price) : ''}</b><span class="ude">Udsolgt</span>`;
       else bund = `<b>${m.price != null ? kr(m.price) : ''}</b><a class="plus" href="${bestilLink(m.name, m.kat)}" aria-label="Bestil ${esc(k.navn)}">+</a>`;
-      return `<article class="${ud ? 'ud' : ''}" data-rev style="--i:${i}">${ud ? '<span class="maerke">Udsolgt i dag</span>' : ''}${tal}<h3>${esc(k.navn)}</h3><p>${k.tekst}</p><div class="bund">${bund}</div></article>`;
+      return `<article class="${ud ? 'ud' : ''}${k.dagens ? ' dagens-kort' : ''}" data-rev style="--i:${i}">${ud ? '<span class="maerke">Udsolgt i dag</span>' : ''}${tal}${k.kicker ? `<span class="kort-kicker">${esc(k.kicker)}</span>` : ''}<h3>${esc(k.navn)}</h3><p>${k.tekst}</p><div class="bund">${bund}</div></article>`;
     }).join('');
     loopKort(el, foer);
   };
