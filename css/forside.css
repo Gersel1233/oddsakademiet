@@ -579,7 +579,6 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* en tynd, fast stribe helt øverst: Safari bruger dens farve til området ved klokken,
    så forsidebilledet ser ud til at fortsætte op bag den (fuld skærm-følelse) */
-.statusfarve{position:fixed;top:0;left:0;right:0;height:2px;z-index:21;pointer-events:none;background:#533722;transition:background .3s}
 /* dagens ret-kortet: rettens navn er overskriften, "Dagens ret" en lille etiket over */
 .kort .kort-kicker{display:block;text-align:center;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
 .kort article.dagens-kort h3{font-size:26px;line-height:1.08;letter-spacing:-.025em}
@@ -643,12 +642,9 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .jul-linje b{font-size:17px;text-shadow:0 1px 12px rgba(26,16,10,.6)}
 /* bunden af skærmen: samme slags stribe, så Safaris værktøjslinje får forsidebilledets mørke farve med det samme */
 
-.statusfarve{transition:none}
 /* topbjælkens creme baggrund findes først, når man har scrollet – så Safari ikke tager den lyse farve i toppen */
 .topbar:not(.fast)::before{background:transparent}
 /* topbaren rører ikke længere skærmens øverste kant – så er det farvestriben, Safari læser */
-.topbar{inset:2px 0 auto}
-.statusfarve{height:3px}
 
 /* ===== juleplatte-arket: stort billede, menukort-opsætning, juleplakaternes bordeaux ===== */
 .jul{--jul:#8A1C1F;--jul2:#B8343A;border:0;padding:0;margin:auto;background:transparent;color:var(--kaffe);max-width:none;max-height:none;overflow:visible}

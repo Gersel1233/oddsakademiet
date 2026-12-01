@@ -406,24 +406,16 @@
   const bar = $('#topbar'), hero = $('#top');
   const toner = [...document.querySelectorAll('[data-tone="moerk"]')];
   const links = [...document.querySelectorAll('.links > li:not(.menu-ekstra) > a')].filter((a) => (a.getAttribute('href') || '').startsWith('#'));
-  const sfEl = $('#statusfarve'), sfMeta = document.querySelector('meta[name="theme-color"]'); let statusFarve = '';
-  let bundFarve = '';
+  const sfMeta = document.querySelector('meta[name="theme-color"]'); let statusFarve = '';
   const opdater = () => {
-    bar.classList.toggle('fast', hero.getBoundingClientRect().bottom < 90);
-    bar.classList.toggle('moerk', toner.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
-    // Safari farver striben ved klokken efter det, der ligger øverst: billedets farve over forsidebilledet,
-    // ellers topbarens farve – så siden føles som fuld skærm
+    const fast = hero.getBoundingClientRect().bottom < 90;
+    bar.classList.toggle('fast', fast);
+    // når den lyse topbar er kommet frem, tæller forsidebilledet ikke længere som mørkt (ellers blinker bjælken mørk-lys)
+    bar.classList.toggle('moerk', toner.some((el) => { if (fast && el === hero) return false; const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
+    // farven øverst: forsidebilledets egen farve (målt i toppen af billedet), ellers topbarens farve
     const farve = !bar.classList.contains('fast') ? '#533722' : (bar.classList.contains('moerk') ? '#2B1F18' : '#FBF5EC');
-    if (farve !== statusFarve) { statusFarve = farve; if (sfEl) sfEl.style.background = farve; if (sfMeta) sfMeta.setAttribute('content', farve); }
-    // bunden: Safari farver værktøjslinjen efter det, der ligger fast i bunden – striben får farven af det indhold, der er lige der
-    {
-      // Safari farver værktøjslinjen i bunden efter sidens baggrund – den får farven fra det indhold,
-      // der er lige over linjen (faste ting som Bestil-knappen springes over)
-      let el = document.elementsFromPoint(innerWidth / 2, innerHeight - 4).find((x) => !x.closest('.tlf-bestil,.topbar,.statusfarve')), bf = '';
-      while (el && el !== document.documentElement) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bf = c; break; } el = el.parentElement; }
-      bf = bf || '#FBF5EC';
-      if (bf !== bundFarve) { bundFarve = bf; document.documentElement.style.backgroundColor = bf; }
-    }
+    // Safari farver bjælken øverst (og nederst) efter sidens baggrund – den følger det, der står øverst på skærmen
+    if (farve !== statusFarve) { statusFarve = farve; document.documentElement.style.backgroundColor = farve; if (sfMeta) sfMeta.setAttribute('content', farve); }
     const midt = innerHeight * 0.45; let aktiv = null;
     links.forEach((a) => { const m = document.querySelector(a.getAttribute('href')); if (m) { const r = m.getBoundingClientRect(); if (r.top <= midt && r.bottom > midt) aktiv = a; } });
     links.forEach((a) => a.classList.toggle('aktiv', a === aktiv));
