@@ -351,9 +351,14 @@
   const bar = $('#topbar'), hero = $('#top');
   const toner = [...document.querySelectorAll('[data-tone="moerk"]')];
   const links = [...document.querySelectorAll('.links > li:not(.menu-ekstra) > a')].filter((a) => (a.getAttribute('href') || '').startsWith('#'));
+  const sfEl = $('#statusfarve'), sfMeta = document.querySelector('meta[name="theme-color"]'); let statusFarve = '';
   const opdater = () => {
     bar.classList.toggle('fast', hero.getBoundingClientRect().bottom < 90);
     bar.classList.toggle('moerk', toner.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
+    // Safari farver striben ved klokken efter det, der ligger øverst: billedets farve over forsidebilledet,
+    // ellers topbarens farve – så siden føles som fuld skærm
+    const farve = !bar.classList.contains('fast') ? '#533722' : (bar.classList.contains('moerk') ? '#2B1F18' : '#FBF5EC');
+    if (farve !== statusFarve) { statusFarve = farve; if (sfEl) sfEl.style.background = farve; if (sfMeta) sfMeta.setAttribute('content', farve); }
     const midt = innerHeight * 0.45; let aktiv = null;
     links.forEach((a) => { const m = document.querySelector(a.getAttribute('href')); if (m) { const r = m.getBoundingClientRect(); if (r.top <= midt && r.bottom > midt) aktiv = a; } });
     links.forEach((a) => a.classList.toggle('aktiv', a === aktiv));
