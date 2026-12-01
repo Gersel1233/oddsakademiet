@@ -102,7 +102,8 @@
       const o = [...dSel.options].find((x) => x.value && !x.disabled);
       if (!o) { naeste.hidden = true; return; }
       const [dag, ret] = o.textContent.split(' · ');
-      naeste.innerHTML = `<i></i><span>${o.value === idag ? 'I dag' : 'Næste bestilling'}</span><b>${esc(dag.replace(/^I dag – /, '').replace(' d. ', ' '))}${ret && ret !== 'menukort' ? ' · ' + esc(ret.replace(/\.$/, '')) : ''}</b>`;
+      const dagTxt = esc(dag.replace(/^I dag – /, '').replace(' d. ', ' '));
+      naeste.innerHTML = `<span>${o.value === idag ? 'I dag · ' + dagTxt : 'Næste dag · ' + dagTxt}</span><b>${ret && ret !== 'menukort' ? esc(ret.replace(/\.$/, '')) : 'Vælg frit fra menukortet'}</b>`;
       naeste.hidden = false;
     };
     new MutationObserver(tegnNaeste).observe(dSel, { childList: true }); tegnNaeste();

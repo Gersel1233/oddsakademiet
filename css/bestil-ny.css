@@ -397,3 +397,8 @@ html{overflow-x:clip}
   .bestil-side .motor .segmented.spisevalg input:checked + span{border-color:var(--kaffe)}
   .bestil-side .motor .tapas__cavaqty .cavabtn:hover{background:transparent;color:var(--kaffe)}
 }
+/* dagens ret i toppen: rolig linje som på forsiden – ingen boks, ingen prik */
+.bt-naeste{display:block;margin-top:26px;padding:18px 0 0;border:0;border-top:1px solid rgba(251,245,236,.28);background:none}
+.bt-naeste i{display:none}
+.bt-naeste span{display:block;font:400 12px/1.2 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A}
+.bt-naeste b{display:block;margin-top:10px;font:800 clamp(24px,2.4vw,30px)/1.1 "Bricolage Grotesque";letter-spacing:-.025em;color:var(--papir)}
