@@ -622,3 +622,62 @@ a.google:hover .g-tekst em{color:var(--orange)}
 .dag.tom .d{white-space:nowrap}
 #uge{border-top:0}
 @media(max-width:900px){.tavle-knap{display:none}}
+
+/* ===== juleplatte: én linje i toppen, resten i et ark ===== */
+.jul-linje{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px;padding:0;background:none;border:0;color:var(--papir);cursor:pointer;text-align:left}
+.jul-linje span{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:#F2A26A}
+.jul-linje b{font:700 18px/1.2 "Bricolage Grotesque";letter-spacing:-.01em;padding-bottom:5px;border-bottom:1px solid rgba(251,245,236,.4);transition:border-color .2s}
+.jul-linje i{font-style:normal;display:inline-block;margin-left:4px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.jul-linje:hover b{border-color:#F2A26A}.jul-linje:hover i{transform:translateX(5px)}}
+.intro .hero-ind .jul-linje{opacity:0}
+.intro.klar .hero-ind .jul-linje{animation:strom 1s cubic-bezier(.22,1,.36,1) 2.1s both}
+
+.jul{margin:auto;border:0;padding:0;width:min(94vw,960px);max-height:92svh;background:var(--papir);color:var(--kaffe);overflow:auto;overscroll-behavior:contain;display:none}
+.jul[open]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);animation:opslagind .5s cubic-bezier(.22,1,.36,1)}
+.jul::backdrop{background:rgba(26,16,10,.72)}
+.jul-luk{position:absolute;top:12px;right:12px;z-index:3;height:44px;padding:0 18px;border:1px solid var(--kaffe);background:var(--papir);color:var(--kaffe);font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.jul-billeder{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--kaffe);-webkit-overflow-scrolling:touch}
+.jul-billeder::-webkit-scrollbar{display:none}
+.jul-billeder figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;aspect-ratio:4/5}
+.jul-billeder img{display:block;width:100%;height:100%;object-fit:cover;background:#3a2a1f}
+.jul-billeder figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;background:linear-gradient(180deg,transparent,rgba(26,16,10,.75));color:var(--papir);font:400 11px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase}
+.jul-tekst{padding:clamp(28px,4vw,48px) clamp(22px,3.5vw,44px)}
+.jul-kicker{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.jul-tekst h2{margin-top:12px;font:800 clamp(34px,4vw,48px)/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.jul-retter{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--streg)}
+.jul-retter li{padding:9px 0;border-bottom:1px solid var(--streg);font:500 16px/1.35 "Host Grotesk"}
+.jul-pris{margin-top:22px;font:800 56px/1 "Bricolage Grotesque";letter-spacing:-.04em;color:var(--orange)}
+.jul-pris small{font:500 15px/1 "Host Grotesk";letter-spacing:0;color:var(--kaffe2);margin-left:6px}
+.jul-tilkoeb{list-style:none;margin:16px 0 0;padding:0}
+.jul-tilkoeb li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font:500 14px/1.4 "Host Grotesk";color:var(--kaffe2)}
+.jul-tilkoeb b{white-space:nowrap;color:var(--kaffe);font-weight:700}
+.jul-knap{margin-top:24px;width:100%;justify-content:center}
+.jul-note{margin-top:12px;font:500 14px/1.5 "Host Grotesk";color:var(--kaffe2);text-align:center}
+.jul-note a{color:var(--kaffe);font-weight:700}
+@media(max-width:760px){
+ .jul{width:100%;max-width:100%;max-height:92svh;margin:auto 0 0;border-radius:0}
+ .jul[open]{display:block;animation:julop .45s cubic-bezier(.22,1,.36,1)}
+ .jul-billeder figure{flex-basis:82%;aspect-ratio:4/4.6}
+ .jul-billeder figure+figure{margin-left:6px}
+ .jul-tekst{padding:26px 20px calc(env(safe-area-inset-bottom,0px) + 26px)}
+ .jul-pris{font-size:48px}
+}
+@keyframes julop{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.jul[open]{animation:none}}
+.jul-foto{position:relative;min-width:0;background:var(--kaffe)}
+.jul-pile{position:absolute;right:12px;bottom:10px;z-index:2;display:flex;align-items:center;gap:4px;color:var(--papir);font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em}
+.jul-pile span{min-width:46px;text-align:center}
+.jul-pile button{width:40px;height:40px;border:1px solid rgba(251,245,236,.55);background:rgba(26,16,10,.35);color:var(--papir);font:400 16px/1 "Host Grotesk";cursor:pointer;transition:background .2s,border-color .2s}
+@media(hover:hover){.jul-pile button:hover{background:var(--papir);color:var(--kaffe);border-color:var(--papir)}}
+.jul-billeder figcaption{padding-right:170px}
+@media(max-width:760px){.jul-pile button{display:none}.jul-billeder figcaption{padding-right:70px}}
+@media(min-width:761px){
+ .jul-billeder{position:absolute;inset:0}
+ .jul-billeder figure{aspect-ratio:auto;height:100%}
+ .jul-tekst{min-height:min(640px,86svh)}
+}
+@media(max-width:760px){
+ .jul-pile{top:12px;left:12px;right:auto;bottom:auto;padding:9px 10px;background:rgba(26,16,10,.55)}
+ .jul-pile span{min-width:0}
+ .jul-billeder figcaption{padding-right:18px}
+}

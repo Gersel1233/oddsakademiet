@@ -254,6 +254,37 @@
     }
   }
 
+
+  /* ---------- juleplatten: vises kun, mens opslaget "Juleplatte" er aktivt i admin ---------- */
+  {
+    const linje = $('#jullinje'), dlg = $('#jul');
+    const vis = () => {
+      if (!linje) return;
+      const n = (S.getNews() || []).find((x) => /juleplatte/i.test(x.title || '') && S.newsVisibleNow(x));
+      linje.hidden = !n;
+      const e = (S.getSettings() || {}).email, mail = $('#julmail');
+      if (e && mail) mail.href = `mailto:${e}?subject=${encodeURIComponent('Juleplatte')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne bestille juleplatte\n\nDato:\nAntal personer:\nRis à la mande (antal):\nBrød (antal):\nNavn og telefon:\n')}`;
+    };
+    S.subscribe(vis); vis();
+    if (linje && dlg) {
+      linje.addEventListener('click', () => {
+        dlg.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        const r = $('#julbilleder'); if (r) r.scrollLeft = 0;
+      });
+      const r = $('#julbilleder'), tal = $('#jultal');
+      const fig = () => [...r.children];
+      const nu = () => Math.round(r.scrollLeft / (fig()[1].offsetLeft - fig()[0].offsetLeft || r.clientWidth));
+      r.addEventListener('scroll', () => { if (tal) tal.textContent = `${Math.min(nu(), fig().length - 1) + 1} / ${fig().length}`; }, { passive: true });
+      dlg.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
+        const f = fig(), i = Math.max(0, Math.min(f.length - 1, nu() + +b.dataset.j));
+        r.scrollTo({ left: f[i].offsetLeft - f[0].offsetLeft, behavior: 'smooth' });
+      }));
+      $('#julluk').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    }
+  }
+
   /* ---------- åbningstider ---------- */
   const tegnTider = () => {
     const h = timer(), wd = ugedag(idagISO());
