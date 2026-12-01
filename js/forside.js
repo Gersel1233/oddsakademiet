@@ -267,21 +267,39 @@
     };
     S.subscribe(vis); vis();
     if (linje && dlg) {
-      linje.addEventListener('click', () => {
-        dlg.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
-        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-        const r = $('#julbilleder'); if (r) r.scrollLeft = 0;
-      });
-      const r = $('#julbilleder'), tal = $('#jultal');
+      const r = $('#julbilleder'), prikker = [...document.querySelectorAll('#julprikker i')];
       const fig = () => [...r.children];
-      const nu = () => Math.round(r.scrollLeft / (fig()[1].offsetLeft - fig()[0].offsetLeft || r.clientWidth));
-      r.addEventListener('scroll', () => { if (tal) tal.textContent = `${Math.min(nu(), fig().length - 1) + 1} / ${fig().length}`; }, { passive: true });
+      const nu = () => { const f = fig(); const w = (f[1] ? f[1].offsetLeft - f[0].offsetLeft : r.clientWidth) || 1; return Math.max(0, Math.min(f.length - 1, Math.round(r.scrollLeft / w))); };
+      r.addEventListener('scroll', () => { const i = nu(); prikker.forEach((p, k) => p.classList.toggle('nu', k === i)); }, { passive: true });
       dlg.querySelectorAll('[data-j]').forEach((b) => b.addEventListener('click', () => {
         const f = fig(), i = Math.max(0, Math.min(f.length - 1, nu() + +b.dataset.j));
         r.scrollTo({ left: f[i].offsetLeft - f[0].offsetLeft, behavior: 'smooth' });
       }));
-      $('#julluk').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      let egenHistorik = false;
+      const aabn = (medHistorik) => {
+        if (dlg.open) return;
+        dlg.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+        dlg.classList.remove('luk');
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+        document.documentElement.classList.add('jul-aaben');
+        r.scrollLeft = 0; const ark = dlg.querySelector('.jul-ark'); if (ark) ark.scrollTop = 0;
+        // telefonens tilbage-knap / swipe tilbage lukker arket i stedet for at forlade siden
+        if (medHistorik) { history.pushState({ jul: 1 }, '', '#juleplatte'); egenHistorik = true; }
+      };
+      const lukNu = () => {
+        if (!dlg.open) return;
+        dlg.classList.add('luk');
+        const f = () => { dlg.classList.remove('luk'); dlg.close(); document.documentElement.classList.remove('jul-aaben'); };
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) f(); else setTimeout(f, 260);
+      };
+      const luk = () => { if (egenHistorik && history.state && history.state.jul) { history.back(); } else { lukNu(); if (location.hash === '#juleplatte') history.replaceState(null, '', location.pathname + location.search); } };
+      addEventListener('popstate', () => { egenHistorik = false; if (location.hash === '#juleplatte') aabn(false); else lukNu(); });
+      linje.addEventListener('click', () => aabn(true));
+      $('#julluk').addEventListener('click', luk);
+      dlg.addEventListener('cancel', (e) => { e.preventDefault(); luk(); });
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) luk(); });
+      // et link direkte til spiis.dk/#juleplatte (fx fra Facebook) åbner arket med det samme
+      if (location.hash === '#juleplatte') { let n = 0; const t = setInterval(() => { if (!linje.hidden) { clearInterval(t); aabn(false); } else if (++n > 25) clearInterval(t); }, 200); }
     }
   }
 
@@ -399,7 +417,8 @@
     if (farve !== statusFarve) { statusFarve = farve; if (sfEl) sfEl.style.background = farve; if (sfMeta) sfMeta.setAttribute('content', farve); }
     // bunden: Safari farver værktøjslinjen efter det, der ligger fast i bunden – striben får farven af det indhold, der er lige der
     if (sfBund) {
-      let el = document.elementFromPoint(innerWidth / 2, innerHeight - 24), bf = '';
+      // faste ting (Bestil-knappen, topbaren) springes over – striben skal have farven fra selve siden
+      let el = document.elementsFromPoint(innerWidth / 2, innerHeight - 4).find((x) => !x.closest('.tlf-bestil,.topbar,.statusfarve')), bf = '';
       while (el && el !== document.documentElement) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) { bf = c; break; } el = el.parentElement; }
       bf = bf || '#FBF5EC';
       if (bf !== bundFarve) { bundFarve = bf; sfBund.style.background = bf; }
