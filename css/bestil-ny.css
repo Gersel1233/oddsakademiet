@@ -382,3 +382,18 @@ html{overflow-x:clip}
 @keyframes kvPrik{0%{opacity:0;transform:rotate(var(--v)) translateY(0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--v)) translateY(calc(var(--a) * -1)) scale(1)}}
 @keyframes kvOp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
 .bestil-side .motor .kv-prikker span{border-radius:50%!important}
+
+/* ===== telefon/touch: ingen "hover"-farve, der bliver hængende efter et tryk ===== */
+.bestil-side .motor .builder__dagens,.bestil-side .motor .builder__dagens--valg{box-shadow:none!important}
+@media (hover:none){
+  .bestil-side .motor .stepper button:hover:not(:disabled){background:transparent;color:var(--kaffe)}
+  .bestil-side .motor .stepper button:active:not(:disabled){background:rgba(43,31,24,.08);transform:none}
+  .bestil-side .knap:hover,.bestil-side .motor .btn:hover{background:transparent;color:inherit}
+  .bestil-side .knap--orange:hover,.bestil-side .form__submit:hover,.bestil-side .motor .btn--accent:hover,.bestil-side .motor #confirmSend:hover,.bestil-side .motor .har-kvittering #orderAgainBtn:hover{background:var(--kaffe);border-color:var(--kaffe);color:var(--papir)}
+  .bestil-side .bt-knapper .knap:hover{background:transparent;border-color:rgba(251,245,236,.7);color:var(--papir)}
+  .bestil-side .bt-knapper .bt-mad:hover{background:var(--papir);color:var(--kaffe);border-color:var(--papir)}
+  .dag-knap:hover:not(.valgt),.tid-knap:hover:not(.valgt),.type-kort:hover:not(.valgt){border-color:rgba(43,31,24,.22)}
+  .bestil-side .motor .segmented.spisevalg label:hover span{border-color:rgba(43,31,24,.22)}
+  .bestil-side .motor .segmented.spisevalg input:checked + span{border-color:var(--kaffe)}
+  .bestil-side .motor .tapas__cavaqty .cavabtn:hover{background:transparent;color:var(--kaffe)}
+}
