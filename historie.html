@@ -149,15 +149,24 @@ footer a{text-decoration:none}
  .finale .knap{width:100%}
 }
 
+/* jul (december) – sne og nissehue, samme som forsiden */
+.jul-sne{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+.jul-hue{display:none}
+.juletid .ord{position:relative}
+.juletid .ord .jul-hue{display:block;position:absolute;left:.04em;top:-.19em;width:.9em;height:.63em;transform:rotate(-6deg);transform-origin:42% 77%;pointer-events:none;overflow:visible;filter:drop-shadow(0 .02em .03em rgba(0,0,0,.35))}
+.juletid .ord .jul-hue .jh-svaj{transform-box:fill-box;transform-origin:0% 40%;animation:jhsvaj 3.2s ease-in-out infinite alternate}
+@keyframes jhsvaj{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.juletid .ord .jul-hue .jh-svaj{animation:none}}
 </style>
 <link rel="canonical" href="https://spiis.dk/historie.html">
+<script>/* jul: 1.–31. december (sættes tidligt, så det rigtige billede hentes fra start) */if(new Date().getMonth()===11||/[?&]jul=1\b/.test(location.search))document.documentElement.classList.add("juletid")</script>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="spiis-hue" viewBox="6 6.5 36 34.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 30.2v6.2c0 1.6 1.3 2.9 2.9 2.9h9.4c1.6 0 2.9-1.3 2.9-2.9v-6.2" stroke-width="3.4"/><path d="M15.4 31.1c-4.4-.6-7.9-4.3-7.9-8.8 0-4.3 3.1-7.9 7.4-8.7C16.1 10.4 19.7 8.1 24 8.1s7.9 2.3 9.1 5.5c4.3.8 7.4 4.4 7.4 8.7 0 4.5-3.5 8.2-7.9 8.8" stroke-width="3.4"/><path d="M20.6 30.2v3.4M24 30.2v3.4M27.4 30.2v3.4" stroke-width="2.6"/></g></symbol></svg>
 
 <nav class="top"><a href="./" aria-label="Til forsiden"><span class="ord"><svg class="hue" aria-hidden="true" focusable="false"><use href="#spiis-hue"/></svg><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="mini" href="./">Til forsiden</a></nav>
 
 <header class="aabning">
- <div class="bg"><img src="ny/assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen" decoding="async"></div>
+ <div class="bg"><img id="parbaren" src="ny/assets/v2/par-baren.webp" alt="Tegning af Janni og Martin bag baren i Kiffen" decoding="async"><script>if(document.documentElement.classList.contains("juletid"))document.getElementById("parbaren").src="ny/assets/v2/par-baren-jul.webp"</script></div>
  <div class="ind">
   <div><span class="mini">Historien om Spiis</span><h1><span class="lin"><span>Fra en drøm</span></span><span class="lin"><span>til Spiis.</span></span></h1><p class="indled">Om en sygeplejerske med en drøm, en mand der sagde sit job op, og et køkken i Karlslunde, hvor maden bliver lavet fra bunden hver dag.</p></div>
   <span class="mini ned">Scroll</span>
@@ -251,6 +260,7 @@ footer a{text-decoration:none}
  addEventListener('resize', tegn); tegn();
 })();
 </script>
+<script src="ny/jul.js?v=__V__"></script>
 <script src="ny/et-tryk.js?v=__V__"></script>
 </body>
 </html>

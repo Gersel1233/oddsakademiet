@@ -25,7 +25,7 @@
     </g>
     <path d="M6 61 Q42 51 80 57" stroke="#d9cfc3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
   </svg>`;
-  document.querySelectorAll('.hero-ind .logo .ord, .fod .ord, .topbar .mini .ord').forEach((ord) => {
+  document.querySelectorAll('.ord').forEach((ord) => {
     if (ord.querySelector('.jul-hue')) return;
     const h = ord.querySelector('.hue'); if (!h) return;
     const id = Math.random().toString(36).slice(2, 7);
@@ -48,17 +48,47 @@
     while (fnug.length < n) fnug.push(ny(false));
     fnug.length = n;
   };
+  /* lyse og mørke flader: på lyse flader er fnuggene lysegrå, ellers kan de ikke ses */
+  const RAEKKE = 24; let lys = [];
+  const erLys = (el) => {
+    for (let e = el; e && e !== document; e = e.parentElement) {
+      if (/^(IMG|PICTURE|VIDEO|CANVAS)$/.test(e.tagName) && !e.classList.contains('jul-sne')) return false;
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none' && /url\(/.test(cs.backgroundImage)) return false;
+      const m = cs.backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] > .5)) return (.299 * m[0] + .587 * m[1] + .114 * m[2]) / 255 > .62;
+    }
+    return true;
+  };
+  const maal = () => {
+    const ud = [];
+    for (let y = RAEKKE / 2; y < H + RAEKKE; y += RAEKKE) {
+      const el = document.elementsFromPoint(W / 2, Math.min(H - 1, y)).find((x) => !x.closest('.jul-sne,.topbar,.top,.tlf-bestil,#tlfbestil,.jul-hue'));
+      ud.push(el ? erLys(el) : true);
+    }
+    lys = ud;
+  };
+  let maaltid = 0, rulTid = -1e9;
   const tegn = (t) => {
     if (!koer) return;
     const dt = Math.min(3, sidst ? (t - sidst) / 16.7 : 1); sidst = t;
-    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff';
+    if (t - maaltid > (t - rulTid < 500 ? 90 : 400)) { maaltid = t; maal(); }
+    ctx.clearRect(0, 0, W, H);
+    for (const graa of [false, true]) {
+      ctx.fillStyle = graa ? '#9c8f84' : '#fff';
+      for (const s of fnug) {
+        const l = !!lys[Math.max(0, Math.floor(s.y / RAEKKE))];
+        if (l !== graa) continue;
+        ctx.globalAlpha = graa ? Math.min(.75, s.a + .2) : s.a; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+      }
+    }
     for (const s of fnug) {
       s.y += s.v * dt; s.f += .012 * dt; s.x += Math.sin(s.f) * .35 * dt;
       if (s.y > H + 6) Object.assign(s, ny(true));
-      ctx.globalAlpha = s.a; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
     }
     requestAnimationFrame(tegn);
   };
+  addEventListener('scroll', () => { rulTid = performance.now(); }, { passive: true });
   str(); addEventListener('resize', str, { passive: true });
   document.addEventListener('visibilitychange', () => { koer = !document.hidden; if (koer) { sidst = 0; requestAnimationFrame(tegn); } });
   requestAnimationFrame(tegn);

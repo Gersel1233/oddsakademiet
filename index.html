@@ -100,8 +100,8 @@ gaa(h);addEventListener('hashchange',function(){gaa(location.hash);});})();</scr
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Host+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="ny/assets/v2/hero.webp" media="not all and (max-width: 700px) and (orientation: portrait)">
-<link rel="preload" as="image" href="ny/assets/v2/hero-tlf.webp" media="(max-width: 700px) and (orientation: portrait)">
+<script>/* jul: 1.–31. december (sættes tidligt, så det rigtige billede hentes fra start) */if(new Date().getMonth()===11||/[?&]jul=1\b/.test(location.search))document.documentElement.classList.add("juletid")</script>
+<script>/* forsidebilledet hentes først – juleudgaven i december */(function(){var j=document.documentElement.classList.contains("juletid")?"-jul":"";[["hero","not all and (max-width: 700px) and (orientation: portrait)"],["hero-tlf","(max-width: 700px) and (orientation: portrait)"]].forEach(function(x){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="ny/assets/v2/"+x[0]+j+".webp";l.media=x[1];document.head.appendChild(l)})})()</script>
 <link rel="stylesheet" href="css/forside.css?v=__V__">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="spiis-hue" viewBox="6 6.5 36 34.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 30.2v6.2c0 1.6 1.3 2.9 2.9 2.9h9.4c1.6 0 2.9-1.3 2.9-2.9v-6.2" stroke-width="3.4"/><path d="M15.4 31.1c-4.4-.6-7.9-4.3-7.9-8.8 0-4.3 3.1-7.9 7.4-8.7C16.1 10.4 19.7 8.1 24 8.1s7.9 2.3 9.1 5.5c4.3.8 7.4 4.4 7.4 8.7 0 4.5-3.5 8.2-7.9 8.8" stroke-width="3.4"/><path d="M20.6 30.2v3.4M24 30.2v3.4M27.4 30.2v3.4" stroke-width="2.6"/></g></symbol></svg>
