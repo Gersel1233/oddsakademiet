@@ -423,3 +423,17 @@ html{overflow-x:clip}
   .bestil-side #bestil{padding-bottom:48px}
   .bestil-side .sektion.tapas{padding-top:52px;padding-bottom:52px}
 }
+
+/* ===== tapas bestilles nu ved at ringe – formularen er slået fra (står skjult, så motoren stadig virker) ===== */
+.bestil-side .tapas-motor[hidden]{display:none!important}
+.bestil-side .tapas-ring{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;padding:clamp(28px,4vw,44px);background:var(--kaffe);color:var(--papir)}
+.bestil-side .tapas-ring>div{flex:1 1 320px}
+.bestil-side .tapas-ring-kicker{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase;color:#F2A26A}
+.bestil-side .tapas-ring h3{margin-top:12px;font:800 clamp(34px,4vw,52px)/.95 "Bricolage Grotesque";letter-spacing:-.04em;color:var(--papir)}
+.bestil-side .tapas-ring p:not(.tapas-ring-kicker){margin-top:12px;max-width:44ch;font:500 16px/1.55 "Host Grotesk";color:rgba(251,245,236,.78)}
+.bestil-side .tapas-ring-knap{flex:0 1 auto;display:flex;flex-direction:column;gap:8px;min-width:260px;padding:20px 26px;background:#F2A26A;color:var(--kaffe);text-decoration:none;transition:background .2s}
+.bestil-side .tapas-ring-knap span{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase}
+.bestil-side .tapas-ring-knap b{font:800 clamp(30px,3.4vw,40px)/1 "Bricolage Grotesque";letter-spacing:-.03em}
+@media(hover:hover){.bestil-side .tapas-ring-knap:hover{background:var(--papir)}}
+.bestil-side .tapas-ring-knap:active{background:var(--papir)}
+@media(max-width:700px){.bestil-side .tapas-ring{padding:26px 20px}.bestil-side .tapas-ring-knap{min-width:0;width:100%}}
