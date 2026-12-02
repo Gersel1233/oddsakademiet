@@ -21,9 +21,9 @@
     <path d="M10 52 C12 30 30 12 56 11 C66 11 70 16 68 26 C66 36 70 44 74 50 Z" fill="url(#jhR)"/>
     <path d="M22 40 C26 28 38 19 52 16" stroke="#F2747A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
     <g fill="url(#jhH)">
-      <rect x="4" y="46" width="76" height="15" rx="7.5" transform="rotate(-4 42 53)"/>
-      ${[8, 16, 24, 32, 40, 48, 56, 64, 72].map((x, i) => `<circle cx="${x + 2}" cy="${i % 2 ? 46.5 : 61.5 - x * .07}" r="3.4"/>`).join('')}
+      ${Array.from({ length: 21 }, (_, i) => { const t = i / 20, x = (1 - t) ** 2 * 5 + 2 * (1 - t) * t * 42 + t * t * 80, y = (1 - t) ** 2 * 57 + 2 * (1 - t) * t * 47 + t * t * 53; return `<circle cx="${x.toFixed(1)}" cy="${(y + (i % 2 ? -1.6 : 1.4)).toFixed(1)}" r="${(6.6 + (i % 3) * .5).toFixed(1)}"/>`; }).join('')}
     </g>
+    <path d="M6 61 Q42 51 80 57" stroke="#d9cfc3" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
   </svg>`;
   document.querySelectorAll('.hero-ind .logo .ord, .fod .ord, .topbar .mini .ord').forEach((ord) => {
     if (ord.querySelector('.jul-hue')) return;
