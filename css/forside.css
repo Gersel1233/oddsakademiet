@@ -787,17 +787,12 @@ a.google:hover .g-tekst em{color:var(--orange)}
 
 /* ===== jul (kun 1.–31. december, sættes af ny/jul.js) ===== */
 .jul-sne{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
-.jul-laage{display:none}
-.jul .jul-laage{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--papir)}
-.jul-laage .jl-tal{display:grid;place-items:center;width:46px;height:46px;background:#B8343A;color:#fff;font:800 24px/1 "Bricolage Grotesque";letter-spacing:-.03em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
-.jul-laage .jl-tekst{display:flex;flex-direction:column;gap:4px;font:500 15px/1.1 "Host Grotesk";color:rgba(251,245,236,.9)}
-.jul-laage b{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.2em;text-transform:uppercase;color:#F2A26A}
-.intro .hero-ind .jul-laage{opacity:0}
-.intro.klar .hero-ind .jul-laage{animation:strom .9s cubic-bezier(.22,1,.36,1) .9s both}
-/* nissehue på sidste bogstav i det store logo og i bunden */
-.jul .hero-ind .ord>span:last-child::before,.jul .fod .ord>span:last-child::before{content:"";position:absolute;left:52%;top:-.38em;width:.62em;height:.5em;transform:translateX(-50%) rotate(16deg);transform-origin:50% 100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 50'%3E%3Cpath d='M8 40C12 22 24 6 40 6c9 0 14 6 15 14-6-4-12-3-15 2-4 6-3 13-2 18Z' fill='%23B8343A'/%3E%3Cpath d='M30 10c6-2 12 0 15 4' stroke='%23d64a50' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='21' r='6' fill='%23fff'/%3E%3Crect x='3' y='37' width='42' height='11' rx='5.5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
-.intro .hero-ind .ord>span:last-child::before{opacity:0}
-.intro.klar .hero-ind .ord>span:last-child::before{animation:nisse .8s cubic-bezier(.34,1.45,.64,1) 1.45s both}
-@keyframes nisse{from{opacity:0;transform:translate(-50%,-.4em) rotate(-10deg)}to{opacity:1;transform:translateX(-50%) rotate(16deg)}}
-@media(prefers-reduced-motion:reduce){.intro.klar .hero-ind .ord>span:last-child::before,.intro.klar .hero-ind .jul-laage{animation:none;opacity:1}}
-@media(max-width:700px){.jul .jul-laage{margin-bottom:10px}.jul-laage .jl-tal{width:40px;height:40px;font-size:21px}.jul-laage .jl-tekst{font-size:14px}}
+.jul-hue{display:none}
+.jul .ord{position:relative}
+.jul .ord .jul-hue{display:block;position:absolute;left:-.11em;top:-.17em;width:.8em;height:.56em;transform:rotate(-12deg);transform-origin:40% 90%;pointer-events:none;overflow:visible;filter:drop-shadow(0 .02em .03em rgba(0,0,0,.35))}
+.jul .ord .jul-hue .jh-svaj{transform-box:fill-box;transform-origin:0% 40%;animation:jhsvaj 3.2s ease-in-out infinite alternate}
+@keyframes jhsvaj{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+.intro .hero-ind .ord .jul-hue{opacity:0}
+.intro.klar .hero-ind .ord .jul-hue{animation:jhind .9s cubic-bezier(.34,1.4,.64,1) .55s both}
+@keyframes jhind{from{opacity:0;transform:translateY(-.35em) rotate(-30deg)}to{opacity:1;transform:rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){.jul .ord .jul-hue .jh-svaj,.intro.klar .hero-ind .ord .jul-hue{animation:none;opacity:1}}

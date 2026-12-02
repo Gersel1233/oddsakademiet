@@ -1,5 +1,5 @@
 /* Jul på spiis.dk – tænder selv 1. december og slukker selv efter 31. december.
-   Diskret: lidt sne, en nissehue på logoet og dagens dato som en julekalenderlåge.
+   Diskret: lidt sne og en nissehue på kokkehuen i logoet.
    Test uden for december: spiis.dk/?jul=1 */
 (() => {
   const nu = new Date(), dag = nu.getDate();
@@ -7,16 +7,30 @@
   if (nu.getMonth() !== 11 && !tvang) return;
   document.documentElement.classList.add('jul');
 
-  /* julekalenderlågen i toppen */
-  const hero = document.querySelector('.hero-ind'), logo = hero && hero.querySelector('.logo');
-  if (logo) {
-    const d = nu.getMonth() === 11 ? dag : 1;
-    const tekst = d < 24 ? `${24 - d} ${24 - d === 1 ? 'dag' : 'dage'} til juleaften` : d === 24 ? 'Glædelig juleaften' : d <= 26 ? 'Glædelig jul' : 'Godt nytår fra Spiis';
-    const el = document.createElement('p');
-    el.className = 'jul-laage';
-    el.innerHTML = `<span class="jl-tal">${d}</span><span class="jl-tekst"><b>december</b>${tekst}</span>`;
-    logo.before(el);
-  }
+  /* nissehue oven på kokkehuen i logoet – kvasten svinger stille */
+  const HUE = `<svg class="jul-hue" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="jhR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0474E"/><stop offset=".55" stop-color="#B8262E"/><stop offset="1" stop-color="#7E141A"/></linearGradient>
+      <linearGradient id="jhH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DED4"/></linearGradient>
+      <radialGradient id="jhK" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD3C8"/></radialGradient>
+    </defs>
+    <g class="jh-svaj">
+      <path d="M58 14 C74 12 88 20 94 40 C90 37 85 37 82 41 C80 33 74 26 64 24 Z" fill="url(#jhR)"/>
+      <circle class="jh-kvast" cx="93" cy="44" r="7.5" fill="url(#jhK)"/>
+    </g>
+    <path d="M10 52 C12 30 30 12 56 11 C66 11 70 16 68 26 C66 36 70 44 74 50 Z" fill="url(#jhR)"/>
+    <path d="M22 40 C26 28 38 19 52 16" stroke="#F2747A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".55"/>
+    <g fill="url(#jhH)">
+      <rect x="4" y="46" width="76" height="15" rx="7.5" transform="rotate(-4 42 53)"/>
+      ${[8, 16, 24, 32, 40, 48, 56, 64, 72].map((x, i) => `<circle cx="${x + 2}" cy="${i % 2 ? 46.5 : 61.5 - x * .07}" r="3.4"/>`).join('')}
+    </g>
+  </svg>`;
+  document.querySelectorAll('.hero-ind .logo .ord, .fod .ord, .topbar .mini .ord').forEach((ord) => {
+    if (ord.querySelector('.jul-hue')) return;
+    const h = ord.querySelector('.hue'); if (!h) return;
+    const id = Math.random().toString(36).slice(2, 7);
+    h.insertAdjacentHTML('afterend', HUE.replace(/jh([RHK])\b/g, (m, k) => `jh${k}${id}`));
+  });
 
   /* sne – få, langsomme fnug; slukket ved "reducer bevægelse" og når fanen er skjult */
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
