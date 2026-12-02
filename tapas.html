@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tapas – ring og bestil | Spiis, café i Karlslunde</title>
+<meta name="description" content="Spiis tapas fra caféen i Kiffen, Karlslunde: oste, pølser, dip og hjemmebagt brød, anrettet i hånden på dagen. Ring og bestil på 93 99 58 58.">
+<meta name="theme-color" content="#2B1F18">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/favicon-96.png">
+<meta property="og:title" content="Spiis tapas – ring og bestil">
+<meta property="og:description" content="Tapasfade fra Spiis i Kiffen, Karlslunde. Ring og bestil på 93 99 58 58.">
+<meta property="og:image" content="https://spiis.dk/ny/assets/foto/tapas-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Host+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/forside.css?v=__V__">
+<link rel="stylesheet" href="css/tapas.css?v=__V__">
+<link rel="canonical" href="https://spiis.dk/tapas.html">
+</head>
+<body class="tapas-side"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="spiis-hue" viewBox="6 6.5 36 34.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 30.2v6.2c0 1.6 1.3 2.9 2.9 2.9h9.4c1.6 0 2.9-1.3 2.9-2.9v-6.2" stroke-width="3.4"/><path d="M15.4 31.1c-4.4-.6-7.9-4.3-7.9-8.8 0-4.3 3.1-7.9 7.4-8.7C16.1 10.4 19.7 8.1 24 8.1s7.9 2.3 9.1 5.5c4.3.8 7.4 4.4 7.4 8.7 0 4.5-3.5 8.2-7.9 8.8" stroke-width="3.4"/><path d="M20.6 30.2v3.4M24 30.2v3.4M27.4 30.2v3.4" stroke-width="2.6"/></g></symbol></svg>
+<nav class="topbar" id="topbar"><a class="mini" href="./" aria-label="Til toppen"><span class="ord"><svg class="hue" aria-hidden="true" focusable="false"><use href="#spiis-hue"/></svg><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="status-top" id="aabentnu" href="./#find" hidden></a>
+ <button class="menuknap" id="menuknap" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul class="links" id="links"><li><a href="./#tavle">Dagens ret</a></li><li><a href="./#menu">Menukort</a></li><li><a href="./#selskab">Selskaber</a></li><li><a href="./#find">Find os</a></li><li><a href="tapas.html" class="aktiv">Tapas</a></li><li><a href="bestil.html#bestil">Bestil</a></li><li class="menu-ekstra"><a class="knap" href="bestil.html#bestil">Bestil mad</a><p>Kongens Enge 42, Karlslunde · <a href="tel:+4593995858">93 99 58 58</a></p></li></ul></nav>
+
+<main>
+<section class="tp-top">
+ <div class="tp-tekst">
+  <p class="tp-kicker">Spiis tapas</p>
+  <h1>Tapas til bordet.</h1>
+  <p class="tp-lede">Oste, pølser, dip og vores hjemmebagte brød – alt anrettes i hånden på dagen.</p>
+  <div class="tp-priser">
+   <p><b id="tpPris">199 kr.</b><span>pr. person</span></p>
+   <p><b id="tpDuo">548 kr.</b><span>for 2 personer inkl. en flaske Cava Brut Nature – anbefalet af vores vinmand</span></p>
+  </div>
+  <a class="tp-ring" data-tlf href="tel:+4593995858"><span>Ring og bestil</span><b data-tlf-tekst>93 99 58 58</b></a>
+ </div>
+ <figure class="tp-foto"><img src="ny/assets/foto/tapas-1.webp" width="675" height="900" alt="Tapasfade med oste, pølser, oliven og dip" fetchpriority="high"><figcaption>Alt anrettes i hånden på dagen</figcaption></figure>
+</section>
+
+<section class="tp-info" aria-label="Sådan bestiller I">
+ <div class="tp-info-g">
+  <div class="tp-fakta"><span>Bestil senest</span><b data-tapas-forud>dagen før</b></div>
+  <div class="tp-fakta"><span>Kan bestilles til</span><b id="tpDage">–</b></div>
+  <div class="tp-fakta"><span>Tidspunkt</span><b id="tpTid">–</b></div>
+ </div>
+</section>
+
+<section class="tp-faar">
+ <div class="tp-faar-g">
+  <div><h2>Det får I.</h2><p class="tp-note">Kan anrettes på porcelænsfade, klar til servering.</p></div>
+  <ul class="tp-liste" id="tpListe"></ul>
+ </div>
+</section>
+
+<section class="tp-saadan">
+ <h2>Sådan bestiller I.</h2>
+ <ol class="tp-trin">
+  <li><span>01</span><b>Ring til os</b><p>på <a data-tlf href="tel:+4593995858"><span data-tlf-tekst>93 99 58 58</span></a> – senest <span data-tapas-forud>dagen før</span>.</p></li>
+  <li><span>02</span><b>Fortæl os det vigtige</b><p>Dato, tidspunkt og hvor mange I er.</p></li>
+  <li><span>03</span><b>Vi anretter i hånden</b><p>på dagen, så det er klar, når I kommer.</p></li>
+ </ol>
+ <a class="tp-ring tp-ring-lys" data-tlf href="tel:+4593995858"><span>Ring og bestil</span><b data-tlf-tekst>93 99 58 58</b></a>
+ <p class="tp-mad">Vil I hellere bestille mad til i dag? <a href="bestil.html#bestil">Bestil mad online →</a></p>
+</section>
+</main>
+
+<footer class="bestil-fod"><a href="./" class="ord" aria-label="Til forsiden"><svg class="hue" aria-hidden="true" focusable="false"><use href="#spiis-hue"/></svg><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></a><p>Kongens Enge 42, 2690 Karlslunde · <a href="tel:+4593995858">93 99 58 58</a> · <span id="year"></span></p><p><a href="admin.html" rel="nofollow">Personale</a> · <a href="https://lesreg.com">Hjemmeside af Lesreg</a></p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js?v=__V__"></script>
+<script src="js/store.js?v=__V__"></script>
+<script src="ny/tapas.js?v=__V__"></script>
+<script src="ny/et-tryk.js?v=__V__"></script>
+</body>
+</html>

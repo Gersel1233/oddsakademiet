@@ -126,7 +126,7 @@
       { navn: 'Poke bowl', img: 'bowls.webp', alt: 'Poke bowls', tekst: esc(((r('Poke bowl') || {}).desc || '').replace(/\.$/, '')) + '.', menu: 'Poke bowl' },
       { navn: 'Nachos', img: 'nachos.webp', alt: 'Nachos med kylling, ost, salsa og creme fraiche', tekst: esc((r('Nachos') || {}).desc || ''), menu: 'Nachos' },
       { navn: 'Spiis-brød', img: 'brod.webp', alt: 'Hjemmebagt Spiis-brød', tekst: 'Hjemmebagt.', menu: 'Spiis-brød' },
-      { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Ring og bestil dagen før på 93 99 58 58.', link: `${BESTIL}#tapas`, etiket: 'Se tapas' },
+      { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Ring og bestil dagen før på 93 99 58 58.', link: 'tapas.html', etiket: 'Se tapas' },
       { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
       { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: '#selskab', etiket: 'Book jeres fest' },
     ].filter((k) => !k.menu || r(k.menu));
