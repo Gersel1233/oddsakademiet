@@ -6,7 +6,7 @@
    bestilling, tapas og opslag ligger nu på bestil.html, resten findes her under nye navne */
 (function(){var h=location.hash,q=location.search;
 if(/[?&](ret|kat|dag)=/.test(q)){location.replace('bestil.html'+q+'#bestil');return;}
-var til={'#bestil':'bestil.html#bestil','#tapas':'tapas.html','#nyheder':'bestil.html#nyheder','#dagens':'#tavle','#dagensret':'#tavle','#menukort':'#menu','#kontakt':'#find','#selskaber':'#selskab','#booking':'#selskab'};
+var til={'#bestil':'bestil.html#bestil','#tapasside':'tapas.html','#nyheder':'bestil.html#nyheder','#dagens':'#tavle','#dagensret':'#tavle','#menukort':'#menu','#kontakt':'#find','#selskaber':'#selskab','#booking':'#selskab'};
 function gaa(h){var m=til[h];if(!m)return false;if(m.charAt(0)==='#'){history.replaceState(null,'',location.pathname+location.search+m);var e=document.getElementById(m.slice(1));if(e)e.scrollIntoView();}else location.replace(m);return true;}
 gaa(h);addEventListener('hashchange',function(){gaa(location.hash);});})();</script>
 
@@ -112,7 +112,7 @@ gaa(h);addEventListener('hashchange',function(){gaa(location.hash);});})();</scr
 
 <nav class="topbar" id="topbar"><a class="mini" href="#top" aria-label="Til toppen"><span class="ord"><svg class="hue" aria-hidden="true" focusable="false"><use href="#spiis-hue"/></svg><span>s</span><span>p</span><span class="i">ı</span><span class="i">ı</span><span>s</span></span></a><a class="status-top" id="aabentnu" href="#find" hidden></a>
  <button class="menuknap" id="menuknap" type="button" aria-expanded="false" aria-controls="links">Menu</button>
- <ul class="links" id="links"><li><a href="#tavle">Dagens ret</a></li><li><a href="#menu">Menukort</a></li><li><a href="tapas.html">Tapas</a></li><li><a href="#selskab">Selskaber</a></li><li><a href="#find">Find os</a></li><li><a href="bestil.html#bestil">Bestil</a></li><li class="menu-ekstra"><a class="knap" href="bestil.html#bestil">Bestil mad</a><p>Kongens Enge 42, Karlslunde · <a href="tel:+4593995858">93 99 58 58</a></p></li></ul></nav>
+ <ul class="links" id="links"><li><a href="#tavle">Dagens ret</a></li><li><a href="#menu">Menukort</a></li><li><a href="#tapas">Tapas</a></li><li><a href="#selskab">Selskaber</a></li><li><a href="#find">Find os</a></li><li><a href="bestil.html#bestil">Bestil</a></li><li class="menu-ekstra"><a class="knap" href="bestil.html#bestil">Bestil mad</a><p>Kongens Enge 42, Karlslunde · <a href="tel:+4593995858">93 99 58 58</a></p></li></ul></nav>
 
 <header class="hero" id="top" data-tone="moerk">
  <div class="hero-bg" aria-hidden="true"></div>
@@ -177,6 +177,18 @@ gaa(h);addEventListener('hashchange',function(){gaa(location.hash);});})();</scr
  <p class="lede">Tryk + ved en ret for at bestille. Du vælger tidspunkt, og betaler når du kommer.</p>
  <nav class="kat-nav" id="katnav" aria-label="Kategorier"></nav>
  <div class="menu" id="menukort"></div>
+</div></section>
+
+<section class="band tapas-forside" id="tapas" data-tone="moerk"><div class="ind tf-g">
+ <a class="tf-foto" href="tapas.html" aria-label="Se Spiis tapas"><img src="ny/assets/foto/tapas-1.webp" width="675" height="900" alt="Tapasfade med oste, pølser, oliven og dip" loading="lazy" decoding="async"></a>
+ <div class="tf-tekst">
+  <p class="tf-kicker">Spiis tapas</p>
+  <h2><span>Tapas</span> <span>til bordet.</span></h2>
+  <p class="lede">Oste, pølser, dip og vores hjemmebagte brød – alt anrettes i hånden på dagen.</p>
+  <p class="tf-pris"><b id="tfPris">199 kr.</b> <span>pr. person</span></p>
+  <ul class="tf-fakta"><li><span>Bestil senest</span><b data-tf-forud>dagen før</b></li><li><span>Kan bestilles til</span><b id="tfDage">mandag–fredag</b></li><li><span>Tidspunkt</span><b id="tfTid">kl. 16–21</b></li></ul>
+  <div class="tf-knapper"><a class="tf-ring" data-tf-tlf href="tel:+4593995858"><span>Ring og bestil</span><b data-tf-tlftekst>93 99 58 58</b></a><a class="tf-se" href="tapas.html">Se hvad I får <i aria-hidden="true">→</i></a></div>
+ </div>
 </div></section>
 
 <section class="band selskab" id="selskab"><div class="ind g">

@@ -745,3 +745,42 @@ a.google:hover .g-tekst em{color:var(--orange)}
  .jul-forside-tekst{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)}
  .jul-forside-tekst .jul-kicker{color:#F2A26A;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 }
+
+/* ===== tapas på forsiden ===== */
+.tapas-forside{background:var(--kaffe);color:var(--papir)}
+.tf-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.tf-foto{display:block;overflow:hidden}
+.tf-foto img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.tf-foto:hover img{transform:scale(1.03)}}
+.tf-kicker{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.2em;text-transform:uppercase;color:#F2A26A}
+.tf-tekst h2{margin-top:14px;font:800 clamp(44px,5.4vw,80px)/.92 "Bricolage Grotesque";letter-spacing:-.045em;color:var(--papir)}
+.tf-tekst h2 span{display:block}
+.tapas-forside .lede{margin-top:18px;max-width:36ch;color:rgba(251,245,236,.75)}
+.tf-pris{margin-top:24px;font:500 16px/1 "Host Grotesk";color:rgba(251,245,236,.7)}
+.tf-pris b{font:800 clamp(40px,4.4vw,60px)/1 "Bricolage Grotesque";letter-spacing:-.04em;color:#F2A26A;margin-right:6px}
+.tf-fakta{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid rgba(251,245,236,.22)}
+.tf-fakta li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(251,245,236,.14)}
+.tf-fakta span{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,245,236,.6)}
+.tf-fakta b{font:700 18px/1.2 "Bricolage Grotesque";letter-spacing:-.01em;text-align:right}
+.tf-knapper{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:30px}
+.tf-ring{display:inline-flex;flex-direction:column;gap:8px;padding:18px 26px;background:#F2A26A;color:var(--kaffe);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s}
+.tf-ring span{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.18em;text-transform:uppercase}
+.tf-ring b{font:800 clamp(28px,2.8vw,36px)/1 "Bricolage Grotesque";letter-spacing:-.03em}
+@media(hover:hover){.tf-ring:hover{background:var(--papir)}}
+.tf-ring:active{transform:scale(.985)}
+.tf-se{font:700 18px/1 "Bricolage Grotesque";color:var(--papir);text-decoration:none;padding-bottom:6px;border-bottom:1px solid rgba(251,245,236,.45)}
+.tf-se i{font-style:normal;display:inline-block;margin-left:4px;transition:transform .25s}
+@media(hover:hover){.tf-se:hover{border-color:#F2A26A}.tf-se:hover i{transform:translateX(4px)}}
+@media(max-width:900px){
+ .tf-g{grid-template-columns:minmax(0,1fr);gap:30px}
+ .tf-foto img{aspect-ratio:4/3.4}
+ .tf-ring{display:flex;width:100%}
+ .tf-fakta b{font-size:17px}
+}
+/* telefon: lukketiden på sin egen linje under "Åbent nu" i stedet for at blive skjult */
+.status-top .skil{font-style:normal}
+@media(max-width:520px){
+ .status-top{display:inline-flex;flex-direction:column;gap:3px;line-height:1.1}
+ .status-top .lang{display:block!important;font-size:12px;opacity:.85}
+ .status-top .skil{display:none}
+}

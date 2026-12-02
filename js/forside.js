@@ -81,11 +81,11 @@
       return '';
     };
     let tekst;
-    if (S.isClosureNow()) { const c = S.getClosure(); tekst = `<b>Lukket</b><span class="lang">${c.reopen ? ' · åbner ' + esc(S.formatDate(c.reopen, true).toLowerCase()) : ''}</span>`; }
-    else if (h.closed) tekst = `<b>Lukket i dag</b><span class="lang"> · åbner ${naeste()}</span>`;
-    else if (nuMin < min(h.open)) tekst = `<b>Åbner i dag kl. ${t(h.open)}</b><span class="lang"> · til ${t(h.close)}</span>`;
-    else if (nuMin < min(h.close)) tekst = `<b>Åbent nu</b><span class="lang"> · til ${t(h.close)}</span>`;
-    else tekst = `<b>Lukket for i dag</b><span class="lang"> · åbner ${naeste()}</span>`;
+    if (S.isClosureNow()) { const c = S.getClosure(); tekst = `<b>Lukket</b><span class="lang">${c.reopen ? '<i class="skil"> · </i>åbner ' + esc(S.formatDate(c.reopen, true).toLowerCase()) : ''}</span>`; }
+    else if (h.closed) tekst = `<b>Lukket i dag</b><span class="lang"><i class="skil"> · </i>åbner ${naeste()}</span>`;
+    else if (nuMin < min(h.open)) tekst = `<b>Åbner i dag kl. ${t(h.open)}</b><span class="lang"><i class="skil"> · </i>til ${t(h.close)}</span>`;
+    else if (nuMin < min(h.close)) tekst = `<b>Åbent nu</b><span class="lang"><i class="skil"> · </i>til ${t(h.close)}</span>`;
+    else tekst = `<b>Lukket for i dag</b><span class="lang"><i class="skil"> · </i>åbner ${naeste()}</span>`;
     el.innerHTML = tekst; el.hidden = false;
   };
 
@@ -309,8 +309,27 @@
 
   /* ---------- alt tegnes, når de rigtige data er hentet ---------- */
   let tegnet = false;
+
+  /* ---------- tapas på forsiden: pris, dage før, ugedage og tidsrum fra admin ---------- */
+  const TDAGE = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'];
+  const tegnTapas = () => {
+    if (!$('#tfPris')) return;
+    const st = S.getSettings() || {};
+    $('#tfPris').textContent = `${Number(st.tapasPrice) || 199} kr.`;
+    const r = S.tapasRegler ? S.tapasRegler() : { forud: 1 };
+    document.querySelectorAll('[data-tf-forud]').forEach((el) => { el.textContent = r.forud <= 1 ? 'dagen før' : `${r.forud} dage før`; });
+    const d = r.dage;
+    let dt = 'når vi har åbent';
+    if (d && d.length && d.length < 7) { const s = [...d].sort((a, b) => a - b); const sammen = s.every((x, i) => i === 0 || x === s[i - 1] + 1); dt = sammen && s.length > 2 ? `${TDAGE[s[0]]}–${TDAGE[s[s.length - 1]]}` : s.map((x) => TDAGE[x]).join(', ').replace(/, ([^,]*)$/, ' og $1'); }
+    else if (d && d.length === 7) dt = 'alle ugens dage';
+    $('#tfDage').textContent = dt;
+    $('#tfTid').textContent = r.fra && r.til ? `kl. ${r.fra.replace(':', '.')}–${r.til.replace(':', '.')}` : 'i åbningstiden';
+    const tlf = String(st.phone || '93 99 58 58').trim();
+    document.querySelectorAll('[data-tf-tlf]').forEach((a) => { a.href = 'tel:+45' + tlf.replace(/\s/g, ''); });
+    document.querySelectorAll('[data-tf-tlftekst]').forEach((el) => { el.textContent = tlf; });
+  };
   const tegnAlt = () => {
-    try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMenu(); tegnNyt(); tegnTider(); } catch (e) { console.error(e); }
+    try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMenu(); tegnNyt(); tegnTider(); tegnTapas(); } catch (e) { console.error(e); }
     document.documentElement.classList.add('data-klar');
     if (!tegnet) { tegnet = true; startRev(); }
     else markerNye();
