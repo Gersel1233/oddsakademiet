@@ -5,7 +5,7 @@
   const nu = new Date(), dag = nu.getDate();
   const tvang = /[?&]jul=1\b/.test(location.search);
   if (nu.getMonth() !== 11 && !tvang) return;
-  document.documentElement.classList.add('jul');
+  document.documentElement.classList.add('juletid'); // ikke 'jul' – det navn bruger juleplatte-arket
 
   /* nissehue oven på kokkehuen i logoet – kvasten svinger stille */
   const HUE = `<svg class="jul-hue" viewBox="0 0 100 70" aria-hidden="true" focusable="false">
