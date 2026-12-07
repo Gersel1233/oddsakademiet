@@ -56,6 +56,8 @@ Tid: ca. 20 minutter, én gang.
 
 Kommer der ingen sms? Se **Edge Functions → send-sms → Logs**. Står der "ugyldigt nummer", "SMS_KUN_TIL" eller "sms fejlede", står grunden lige der.
 
+**"sms fejlede 403 … Unauthorized IP-address" (kode `0x0213`)**: GatewayAPI afviser, fordi API-nøglen kun må bruges fra bestemte IP-adresser. Supabase sender fra skiftende adresser, så de kan ikke skrives på en liste. Gå til **gatewayapi.com → API → API Keys**, og fjern IP-begrænsningen på nøglen. Du kan også oprette en ny nøgle uden begrænsning og sætte den ind som `GATEWAYAPI_TOKEN` (se trin 4). Det skal ikke deployes igen bagefter.
+
 ## Trin 7 – Tænd for alle kunder
 **Edge Functions → Secrets** → slet `SMS_KUN_TIL`. Færdig.
 
