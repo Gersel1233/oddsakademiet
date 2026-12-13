@@ -3310,6 +3310,17 @@
       </div>`;
   }
 
+  /* ↩ FORTRYD I MENUKORTET (13/12): en ret forsvandt ved ét tryk på ✕
+     – og der var ingen vej tilbage. Nu står "Fortryd" i 12 sekunder,
+     og et tryk lægger menuen tilbage præcis som før sletningen. */
+  function fortrydMenu(foer, besked) {
+    toastFortryd(besked, '↩ Fortryd', () => {
+      S.setMenu(foer);
+      renderMenuEditor();
+      toast('↩ Fortrudt – retten er tilbage på menuen');
+    }, 12000);
+  }
+
   function renderMenuEditor() {
     const menu = S.getMenu();
     const st = S.getSettings();
@@ -3540,23 +3551,29 @@
       } else if (act === 'del-cat') {
         if (!confirm('Slet hele kategorien?')) return;
         const menu2 = collectCurrent();
-        menu2.categories.splice(Number(btn.closest('.menued__cat').dataset.ci), 1);
+        const foer = JSON.parse(JSON.stringify(menu2));
+        const [vaek] = menu2.categories.splice(Number(btn.closest('.menued__cat').dataset.ci), 1);
         S.setMenu(menu2);
         renderMenuEditor();
+        fortrydMenu(foer, `Kategorien "${(vaek && vaek.name) || 'uden navn'}" er slettet`);
       } else if (act === 'del-item') {
         const menu2 = collectCurrent();
+        const foer = JSON.parse(JSON.stringify(menu2));
         const ci = Number(btn.closest('.menued__cat').dataset.ci);
         const ii = Number(btn.closest('.menued__item').dataset.ii);
-        menu2.categories[ci].items.splice(ii, 1);
+        const [vaek] = menu2.categories[ci].items.splice(ii, 1);
         S.setMenu(menu2);
         renderMenuEditor();
+        fortrydMenu(foer, `"${(vaek && vaek.name) || 'Retten'}" er fjernet fra menuen`);
       } else if (act === 'del-witem') {
         const menu2 = collectCurrent();
+        const foer = JSON.parse(JSON.stringify(menu2));
         const wi = Number(btn.closest('.menued__cat').dataset.wi);
         const ii = Number(btn.closest('.menued__item').dataset.ii);
-        menu2.weekly[wi].splice(ii, 1);
+        const [vaek] = menu2.weekly[wi].splice(ii, 1);
         S.setMenu(menu2);
         renderMenuEditor();
+        fortrydMenu(foer, `"${(vaek && vaek.name) || 'Retten'}" er fjernet`);
       }
     };
   }
