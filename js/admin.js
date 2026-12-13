@@ -3599,6 +3599,46 @@
   }
 
   /* ============================================================
+     🎄 JULE- OG NYTÅRSLUKKET  (13/12)
+     Én knap: lukker online-bestilling i juleperioden og sætter en
+     flot jule-/nytårsskærm på spiis.dk, når folk vil bestille. Folk
+     med selskaber får telefon og mail – telefonen tages hele ferien.
+     Bygger på den samme ferie-periode som kortet herunder.
+     ============================================================ */
+  function julekortHtml(c) {
+    const jul = c.active && c.tema === 'jul';
+    /* forslag: 24/12 → 2/1 i den kommende/igangværende jul */
+    const nu = new Date();
+    const y = nu.getMonth() === 0 ? nu.getFullYear() - 1 : nu.getFullYear();
+    const fra = jul && c.from ? c.from : `${y}-12-24`;
+    const aabner = jul && c.reopen ? c.reopen : `${y + 1}-01-02`;
+    const besked = jul ? (c.message || '') : 'Vi holder jule- og nytårsferie og siger tak for i år. Vi glæder os til at se jer igen i det nye år.';
+    const igang = jul && S.isClosureNow();
+    return `
+      <div class="acard julkort ${jul ? 'is-on' : ''}" style="${jul ? 'border:2px solid #D9662A;' : ''}">
+        <div class="acard__head">
+          <h2>🎄 Jule- og nytårslukket ${jul ? (igang ? '– ER SLÅET TIL NU' : '– slået til') : ''}</h2>
+          <span class="sub">lukker online-bestilling i julen og viser en flot jule-skærm på hjemmesiden</span>
+        </div>
+        <p class="sub" style="color:var(--ink-soft);margin-bottom:12px;">
+          ${jul
+            ? `Hjemmesiden tager ikke imod madbestillinger fra <strong>${esc(S.formatDate(fra, false))}</strong>, og I åbner igen <strong>${esc(S.formatDate(aabner, false))}</strong>. Folk, der vil bestille, ser jule- og nytårsskærmen med jeres telefon og mail til selskaber.`
+            : 'Ret datoerne til jeres egne lukkedage, og tryk på knappen. Så lukker hjemmesiden for madbestillinger i perioden, og folk ser en flot jule- og nytårsskærm. Telefon og mail til selskaber står på skærmen – telefonen bliver taget hele ferien.'}
+        </p>
+        <div class="closure-fields">
+          <label class="afield"><span>Første lukkedag</span><input id="julFra" type="date" value="${esc(fra)}" /></label>
+          <label class="afield"><span>Åbner igen den</span><input id="julAabner" type="date" value="${esc(aabner)}" /></label>
+          <label class="afield afield--full"><span>Hilsen til kunderne <em>(valgfrit)</em></span><textarea id="julBesked" class="inline-input" rows="3">${esc(besked)}</textarea></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button class="abtn ${jul ? 'abtn--ghost' : 'abtn--accent'} abtn--big" id="julTil">${jul ? '💾 Gem ændringer' : '🎄 Slå juleferie til'}</button>
+          ${jul ? '<button class="abtn abtn--green abtn--big" id="julFraKnap">✅ Slå juleferie fra – åbn for bestilling</button>' : ''}
+          <a class="abtn abtn--ghost" href="bestil.html?ferieskaerm=jul" target="_blank" rel="noopener">👀 Se skærmen</a>
+        </div>
+      </div>`;
+  }
+
+  /* ============================================================
      ÅBNINGSTIDER
      ============================================================ */
   function renderHoursEditor() {
@@ -3624,6 +3664,8 @@
       </div>
 
       ${iDagMaadeHtml()}
+
+      ${julekortHtml(c)}
 
       <div class="acard">
         <div class="acard__head">
@@ -3772,7 +3814,27 @@
     }
     $('#closureActive').addEventListener('change', () => {
       $('#closureFields').hidden = !$('#closureActive').checked;
+      /* tændes en almindelig ferie her, er det ikke juleferien */
+      if ($('#closureActive').checked && !S.getClosure().active) S.setClosure({ tema: '' });
       saveClosure();
+    });
+
+    /* 🎄 jule- og nytårslukket – én knap (13/12) */
+    $('#julTil')?.addEventListener('click', () => {
+      const fra = $('#julFra').value, aabner = $('#julAabner').value;
+      if (!fra || !aabner) { toast('Vælg både første lukkedag og den dag I åbner igen'); return; }
+      if (aabner <= fra) { toast('"Åbner igen" skal ligge efter første lukkedag'); return; }
+      const c = S.getClosure();
+      const besked = $('#julBesked').value.trim();
+      S.setClosure({ active: true, from: fra, reopen: aabner, message: besked, tema: 'jul' });
+      renderHoursEditor();
+      toast(c.active && c.tema === 'jul' ? '🎄 Juleferien er opdateret' : '🎄 Juleferien er slået til – skærmen er på spiis.dk');
+    });
+    $('#julFraKnap')?.addEventListener('click', () => {
+      if (!confirm('Åbn for online bestilling igen og fjern juleskærmen fra hjemmesiden?')) return;
+      S.setClosure({ active: false, tema: '' });
+      renderHoursEditor();
+      toast('✅ Juleferien er slået fra – der kan bestilles igen');
     });
     $('#closureFrom').addEventListener('change', saveClosure);
     $('#closureReopen').addEventListener('change', saveClosure);
