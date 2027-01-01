@@ -737,7 +737,11 @@
     return lines;
   }
 
-  function renderOrderDates() {
+  /* `behold`: dagen kunden allerede har valgt. Den skal sættes, FØR dagen
+     tegnes. Før tegnede vi den første dag i listen og hoppede tilbage
+     bagefter – og imens røg dagens ret til en anden dag ud af kurven, og
+     tidspunktet sprang til 17.30. Det skete hvert minut (fundet 1/1-2027). */
+  function renderOrderDates(behold) {
     const plan = S.getPlan(14);
     const options = plan
       /* En dag hører kun til i listen, hvis der er en måde tilbage man
@@ -757,6 +761,7 @@
     orderDate.innerHTML = options.length
       ? options.join('')
       : `<option value="">${S.isClosureNow() ? 'Lukket for bestillinger lige nu' : 'Ingen dage åbne for bestilling lige nu'}</option>`;
+    if (behold && [...orderDate.options].some((o) => o.value === behold)) orderDate.value = behold;
     onOrderDateChange();
   }
 
@@ -2191,12 +2196,7 @@
   function refreshOrderDatesPreserving() {
     const form = $('#orderForm');
     if (form.hidden || form.contains(document.activeElement)) return;
-    const prev = orderDate.value;
-    renderOrderDates();
-    if ([...orderDate.options].some((o) => o.value === prev && !o.disabled)) {
-      orderDate.value = prev;
-      onOrderDateChange();
-    }
+    renderOrderDates(orderDate.value);
   }
 
   /* klokke-styrede tilstande (live-lager, "lukker snart", dagens dato
