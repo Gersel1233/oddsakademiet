@@ -1380,8 +1380,69 @@ body.dv-open { overflow: hidden; }
   align-items: center;
   margin-bottom: 8px;
 }
-/* faste retter har også "få tilbage" + udsolgt-knap */
-.menued__item--full { grid-template-columns: 1.2fr 1.6fr 74px 104px auto auto; }
+/* ---------- fast sortiment: én boks pr. kategori (1/1-2027) ----------
+   Før var alt én lang stak felter uden overskrifter, og på telefonen
+   kunne man ikke se, hvor en kategori sluttede og den næste begyndte. */
+.menued__overblik {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 16px;
+}
+.menued__hop {
+  border: 1px solid var(--line); background: var(--cream);
+  border-radius: 999px; padding: 6px 12px;
+  font: 600 0.82rem var(--font-body); color: var(--ink); cursor: pointer;
+}
+.menued__hop b {
+  display: inline-block; min-width: 20px; margin-left: 4px; padding: 0 6px;
+  border-radius: 999px; background: #fff; color: var(--ink-soft); font-weight: 700;
+}
+.menued__cat[data-ci] {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream);
+  padding: 14px 14px 12px;
+  margin-bottom: 18px;
+  scroll-margin-top: 90px;
+}
+.menued__cathead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px; align-items: end;
+}
+.menued__catlabel, .menued__felt, .menued__flyt { display: grid; gap: 4px; min-width: 0; }
+.menued__catlabel > span, .menued__felt > span, .menued__flyt > span {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.menued__catlabel input { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.menued__catknap { display: flex; gap: 6px; }
+.menued__catinfo { margin: 8px 0 10px; font-size: 0.82rem; color: var(--ink-soft); }
+.menued__cat[data-ci] .menued__items { display: grid; gap: 10px; }
+.menued__item--full {
+  grid-template-columns: 1.1fr 2fr 96px 104px;
+  align-items: end;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 0;
+}
+.menued__retbund {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: end;
+}
+.menued__flyt { flex: 1 1 200px; max-width: 320px; }
+.menued__retbund .soldbtn { margin-left: auto; }
+.menued__item--dublet { border-color: var(--red); box-shadow: 0 0 0 2px var(--red-soft); }
+.menued__item--dublet [data-f="name"] { border-color: var(--red); }
+.menued__advarsel {
+  grid-column: 1 / -1; margin: 0;
+  background: var(--red-soft); color: var(--red);
+  border-radius: 8px; padding: 8px 10px;
+  font-size: 0.85rem; font-weight: 600;
+}
+.menued__addret { margin-top: 10px; }
+.abtn[disabled] { opacity: 0.35; cursor: default; }
 .menued__item--out [data-f="name"] { text-decoration: line-through; color: var(--ink-soft); background: var(--red-soft); }
 /* ---------- valgmuligheder på en menukort-vare ----------
    Ligger under varens egen række i fuld bredde, og er tydeligt rykket
@@ -1716,6 +1777,14 @@ body.dv-open { overflow: hidden; }
   .hoursrow { grid-template-columns: 1fr 1fr; }
   .hoursrow .dash { display: none; }
   .menued__item { grid-template-columns: 1fr; }
+  .menued__item--full { grid-template-columns: 1fr 1fr; }
+  .menued__felt--navn, .menued__felt--desc { grid-column: 1 / -1; }
+  .menued__cathead { grid-template-columns: 1fr; }
+  .menued__catknap { justify-content: flex-end; }
+  .menued__valg { margin-left: 4px; max-width: 100%; }
+  .menued__valgadd { white-space: normal; text-align: left; max-width: 100%; }
+  .menued__flyt { flex-basis: 100%; max-width: none; }
+  .menued__retbund .soldbtn { margin-left: 0; }
   .menued__valgrk { grid-template-columns: 1fr 78px auto; }
   .formgrid { grid-template-columns: 1fr; }
 }

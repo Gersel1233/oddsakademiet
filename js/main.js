@@ -965,7 +965,10 @@
     if (extras.length) groups.push({ name: 'Dagens ekstra retter', items: extras });
     menu.categories
       .filter((cat) => cat.availability !== 'hverdage' || !weekend)
-      .forEach((cat) => groups.push({ name: cat.name, items: cat.items.filter((i) => i.name) }));
+      .map((cat) => ({ name: cat.name, items: cat.items.filter((i) => i.name) }))
+      /* en tom kategori giver ikke en tom fane i bestillingen */
+      .filter((g) => g.items.length)
+      .forEach((g) => groups.push(g));
     groups.forEach((g) => g.items.forEach((item) => {
       const ivalg = valgFor(item);
       if (!ivalg.length) {

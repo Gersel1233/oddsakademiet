@@ -68,7 +68,8 @@
     if (/salat/.test(key)) return '🥗';
     if (/friture|pommes|frit/.test(key)) return '🍟';
     if (/drik/.test(key)) return '🥤';
-    if (/nacho|bowl/.test(key)) return '🌮';
+    if (/bowl/.test(key)) return '🥗';
+    if (/nacho/.test(key)) return '🌮';
     if (/ret/.test(key)) return '🍽️';
     if (/andet|brød|panini|sandwich/.test(key)) return '🥖';
     return '🍽️';
@@ -76,7 +77,8 @@
 
   function renderCategories() {
     const wrap = $('#menuCategories');
-    const cats = S.getMenu().categories;
+    /* en kategori uden retter (fx en tom "Salater") vises ikke */
+    const cats = S.getMenu().categories.filter((c) => (c.items || []).some((i) => i && i.name));
     wrap.innerHTML = cats.map((cat, i) => {
       /* sidste kategori får fuld bredde med varerne i spalter,
          så den ikke står alene i en smal kolonne */

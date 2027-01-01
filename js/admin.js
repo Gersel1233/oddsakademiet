@@ -3321,8 +3321,91 @@
     }, 12000);
   }
 
+  /* ------------------------------------------------------------
+     MENUKORTET SOM BOKSE (1/1-2027)
+     Personalet lagde syv nye bowls ind under "Panini & sandwich" – og
+     gav dem alle navnet "Poke bowl". På telefonen var editoren én lang
+     stak felter uden overskrifter, så ingen kunne se hvilken kategori
+     en ret hørte til. Nu er hver kategori en tydelig boks med navn og
+     antal, hver ret har felter med navn på, og "Står under" flytter en
+     ret til en anden kategori med ét valg. To retter med samme navn
+     får en rød advarsel: kurven og "udsolgt" kender retterne på navnet,
+     så ens navne bliver blandet sammen på hjemmesiden.
+     ------------------------------------------------------------ */
+  function menuNoegle(navn) { return String(navn || '').trim().toLowerCase(); }
+  function menuDubletter(cats) {
+    const antal = {};
+    cats.forEach((c) => (c.items || []).forEach((i) => {
+      const k = menuNoegle(i.name);
+      if (k) antal[k] = (antal[k] || 0) + 1;
+    }));
+    return new Set(Object.keys(antal).filter((k) => antal[k] > 1));
+  }
+  function menuOverblik(cats) {
+    if (!cats.length) return '';
+    return `<nav class="menued__overblik" aria-label="Spring til kategori">
+      ${cats.map((c, ci) => {
+        const n = (c.items || []).filter((i) => (i.name || '').trim()).length;
+        return `<button type="button" class="menued__hop" data-hop="${ci}">${esc(c.name || 'Uden navn')} <b>${n}</b></button>`;
+      }).join('')}
+    </nav>`;
+  }
+  function menuKatHtml(cat, ci, cats, dubletter) {
+    const n = (cat.items || []).filter((i) => (i.name || '').trim()).length;
+    const navn = cat.name || 'den nye kategori';
+    return `
+      <section class="menued__cat" data-ci="${ci}" data-id="${esc(cat.id || '')}" id="menued-kat-${ci}">
+        <div class="menued__cathead">
+          <label class="menued__catlabel"><span>Kategori</span>
+            <input class="inline-input" data-f="catname" value="${esc(cat.name)}" placeholder="Kategoriens navn, fx Bowls" /></label>
+          <label class="menued__catlabel menued__catlabel--dage"><span>Serveres</span>
+            <select class="inline-input" data-f="availability" title="Hvilke dage serveres kategorien?">
+              <option value="alle" ${cat.availability !== 'hverdage' ? 'selected' : ''}>Alle dage</option>
+              <option value="hverdage" ${cat.availability === 'hverdage' ? 'selected' : ''}>Kun hverdage</option>
+            </select></label>
+          <div class="menued__catknap">
+            <button type="button" class="abtn abtn--ghost abtn--icon" data-act="cat-op" title="Flyt kategorien op" ${ci === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="abtn abtn--ghost abtn--icon" data-act="cat-ned" title="Flyt kategorien ned" ${ci === cats.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="abtn abtn--danger abtn--icon" data-act="del-cat" title="Slet kategorien">🗑</button>
+          </div>
+        </div>
+        <p class="menued__catinfo">${n ? `${n} ${n === 1 ? 'ret' : 'retter'} · står på hjemmesiden under „${esc(cat.name || 'Uden navn')}"` : 'Ingen retter endnu – kategorien vises ikke på hjemmesiden, før der er en ret i den.'}</p>
+        <div class="menued__items">
+          ${(cat.items || []).map((item, ii) => menuRetHtml(item, ii, ci, cat.items.length, cats, dubletter)).join('')}
+        </div>
+        <button type="button" class="abtn abtn--ghost menued__addret" data-act="add-item">+ Tilføj ret i „${esc(navn)}"</button>
+      </section>`;
+  }
+  function menuRetHtml(item, ii, ci, antal, cats, dubletter) {
+    const dublet = dubletter.has(menuNoegle(item.name));
+    return `
+      <div class="menued__item menued__item--full ${item.soldout ? 'menued__item--out' : ''} ${dublet ? 'menued__item--dublet' : ''}" data-ii="${ii}">
+        <label class="menued__felt menued__felt--navn"><span>Navn</span>
+          <input class="inline-input" data-f="name" value="${esc(item.name)}" placeholder="Fx Thai Bowl" /></label>
+        <label class="menued__felt menued__felt--desc"><span>Beskrivelse</span>
+          <input class="inline-input" data-f="desc" value="${esc(item.desc || '')}" placeholder="Hvad er der i?" /></label>
+        <label class="menued__felt menued__felt--pris"><span>Pris (kr.)</span>
+          <input class="inline-input" data-f="price" type="number" min="0" value="${esc(item.price ?? '')}" placeholder="Pris" /></label>
+        <label class="menued__felt menued__felt--left"><span>Få tilbage?</span>
+          <input class="inline-input" data-f="left" type="number" min="1" max="99" value="${esc(item.left ?? '')}" placeholder="Valgfrit" title="Valgfrit: skriv fx 2, så viser hjemmesiden 'Kun 2 tilbage'" /></label>
+        ${dublet ? '<p class="menued__advarsel">⚠️ En anden ret hedder det samme. Giv den sit eget navn – ellers blander hjemmesiden dem sammen i kurven og ved „udsolgt".</p>' : ''}
+        <div class="menued__retbund">
+          <label class="menued__flyt"><span>Står under</span>
+            <select class="inline-input" data-f="moveto" title="Flyt retten til en anden kategori">
+              ${cats.map((c, k) => `<option value="${k}" ${k === ci ? 'selected' : ''}>${esc(c.name || 'Uden navn')}</option>`).join('')}
+            </select></label>
+          <button type="button" class="abtn abtn--ghost abtn--icon" data-act="item-op" title="Flyt retten op" ${ii === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="abtn abtn--ghost abtn--icon" data-act="item-ned" title="Flyt retten ned" ${ii === antal - 1 ? 'disabled' : ''}>↓</button>
+          <button class="soldbtn ${item.soldout ? 'is-out' : ''}" data-act="toggle-soldout" data-f="soldout" data-on="${item.soldout ? 1 : 0}" title="${item.soldout ? 'Tryk for at sætte retten til salg igen' : 'Tryk, når retten er udsolgt i dag'}">${item.soldout ? 'UDSOLGT ✕' : 'Udsolgt?'}</button>
+          <button class="abtn abtn--danger abtn--icon" data-act="del-item" title="Fjern retten">✕</button>
+        </div>
+        ${mValgBlok(item)}
+      </div>`;
+  }
+
   function renderMenuEditor() {
     const menu = S.getMenu();
+    const dubletter = menuDubletter(menu.categories);
     const st = S.getSettings();
     const tapasItems = (Array.isArray(st.tapasItems) && st.tapasItems.length ? st.tapasItems : S.DEFAULT_TAPAS_ITEMS).join('\n');
     $('#view-menukort').innerHTML = `
@@ -3347,32 +3430,10 @@
           <h2>📖 Fast sortiment</h2>
           <span class="sub">alt gemmes automatisk, mens du skriver</span>
         </div>
-        <p class="sub" style="color:var(--ink-soft);margin-bottom:16px;">Redigér kategorier og retter – ændringer er på hjemmesiden med det samme.</p>
+        <p class="sub" style="color:var(--ink-soft);margin-bottom:14px;">Hver boks er én kategori på hjemmesiden. En ret står på hjemmesiden under den boks, den ligger i – ligger den forkert, så vælg den rigtige i „Står under".</p>
+        ${menuOverblik(menu.categories)}
         <div id="menuCats">
-          ${menu.categories.map((cat, ci) => `
-            <div class="menued__cat" data-ci="${ci}">
-              <div class="menued__catname">
-                <input class="inline-input" data-f="catname" value="${esc(cat.name)}" placeholder="Kategorinavn" />
-                <select class="inline-input" data-f="availability" style="width:auto;" title="Hvilke dage serveres kategorien?">
-                  <option value="alle" ${cat.availability !== 'hverdage' ? 'selected' : ''}>Alle dage</option>
-                  <option value="hverdage" ${cat.availability === 'hverdage' ? 'selected' : ''}>Kun hverdage</option>
-                </select>
-                <button class="abtn abtn--danger abtn--icon" data-act="del-cat" title="Slet kategori">🗑</button>
-              </div>
-              <div class="menued__items">
-                ${cat.items.map((item, ii) => `
-                  <div class="menued__item menued__item--full ${item.soldout ? 'menued__item--out' : ''}" data-ii="${ii}">
-                    <input class="inline-input" data-f="name" value="${esc(item.name)}" placeholder="Navn" />
-                    <input class="inline-input" data-f="desc" value="${esc(item.desc || '')}" placeholder="Beskrivelse" />
-                    <input class="inline-input" data-f="price" type="number" min="0" value="${esc(item.price ?? '')}" placeholder="Pris" />
-                    <input class="inline-input" data-f="left" type="number" min="1" max="99" value="${esc(item.left ?? '')}" placeholder="Få tilbage?" title="Valgfrit: skriv fx 2, så viser hjemmesiden 'Kun 2 tilbage'" />
-                    <button class="soldbtn ${item.soldout ? 'is-out' : ''}" data-act="toggle-soldout" data-f="soldout" data-on="${item.soldout ? 1 : 0}" title="${item.soldout ? 'Tryk for at sætte retten til salg igen' : 'Tryk, når retten er udsolgt i dag'}">${item.soldout ? 'UDSOLGT ✕' : 'Udsolgt?'}</button>
-                    <button class="abtn abtn--danger abtn--icon" data-act="del-item" title="Fjern ret">✕</button>
-                    ${mValgBlok(item)}
-                  </div>`).join('')}
-              </div>
-              <button class="abtn abtn--ghost" data-act="add-item">+ Tilføj ret</button>
-            </div>`).join('')}
+          ${menu.categories.map((cat, ci) => menuKatHtml(cat, ci, menu.categories, dubletter)).join('')}
         </div>
         <button class="abtn" id="menuAddCat">+ Tilføj kategori</button>
       </div>
@@ -3410,7 +3471,7 @@
 
     function collectMenu() {
       const categories = $$('#menuCats .menued__cat').map((catEl) => ({
-        id: `cat-${Math.random().toString(36).slice(2, 8)}`,
+        id: catEl.dataset.id || `cat-${Math.random().toString(36).slice(2, 8)}`,
         name: $('[data-f="catname"]', catEl).value.trim() || 'Uden navn',
         availability: $('[data-f="availability"]', catEl).value,
         items: $$('.menued__item', catEl).map((itemEl) => ({
@@ -3468,7 +3529,7 @@
 
     $('#menuAddCat').addEventListener('click', () => {
       const menu2 = collectCurrent();
-      menu2.categories.push({ id: 'ny', name: '', items: [{ name: '', desc: '', price: null }] });
+      menu2.categories.push({ id: `cat-${Math.random().toString(36).slice(2, 8)}`, name: '', availability: 'alle', items: [{ name: '', desc: '', price: null }] });
       S.setMenu(menu2);
       renderMenuEditor();
     });
@@ -3477,7 +3538,7 @@
     function collectCurrent() {
       return {
         categories: $$('#menuCats .menued__cat').map((catEl) => ({
-          id: 'cat',
+          id: catEl.dataset.id || `cat-${Math.random().toString(36).slice(2, 8)}`,
           name: $('[data-f="catname"]', catEl).value,
           availability: $('[data-f="availability"]', catEl).value,
           items: $$('.menued__item', catEl).map((itemEl) => ({
@@ -3500,16 +3561,51 @@
       };
     }
 
-    /* selects og talfelter gemmer også selv ved ændring */
+    /* selects og talfelter gemmer også selv ved ændring.
+       "Står under" flytter retten til en anden kategori – nederst i den. */
     $('#view-menukort').onchange = (e) => {
-      if (e.target.matches && e.target.matches('input, select')) autosaveMenu();
+      if (!e.target.matches) return;
+      if (e.target.matches('[data-f="moveto"]')) {
+        const menu2 = collectCurrent();
+        const ci = Number(e.target.closest('.menued__cat').dataset.ci);
+        const ii = Number(e.target.closest('.menued__item').dataset.ii);
+        const til = Number(e.target.value);
+        if (!menu2.categories[til] || til === ci) return;
+        const [ret] = menu2.categories[ci].items.splice(ii, 1);
+        menu2.categories[til].items.push(ret);
+        S.setMenu(menu2);
+        renderMenuEditor();
+        toast(`„${(ret.name || 'Retten').trim()}" står nu under „${menu2.categories[til].name || 'Uden navn'}" ✓`);
+        return;
+      }
+      if (e.target.matches('input, select')) autosaveMenu();
     };
 
     /* onclick (ikke addEventListener) så vi ikke stabler lyttere ved gen-render */
     $('#view-menukort').onclick = (e) => {
+      const hop = e.target.closest('[data-hop]');
+      if (hop) {
+        document.getElementById(`menued-kat-${hop.dataset.hop}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const act = btn.dataset.act;
+      if (act === 'item-op' || act === 'item-ned' || act === 'cat-op' || act === 'cat-ned') {
+        const menu2 = collectCurrent();
+        const ci = Number(btn.closest('.menued__cat').dataset.ci);
+        const flyt = (liste, i, d) => {
+          const j = i + d;
+          if (j < 0 || j >= liste.length) return;
+          [liste[i], liste[j]] = [liste[j], liste[i]];
+        };
+        if (act.startsWith('item')) flyt(menu2.categories[ci].items, Number(btn.closest('.menued__item').dataset.ii), act === 'item-op' ? -1 : 1);
+        else flyt(menu2.categories, ci, act === 'cat-op' ? -1 : 1);
+        S.setMenu(menu2);
+        renderMenuEditor();
+        savedToast();
+        return;
+      }
       if (act === 'toggle-soldout') {
         /* ét tryk markerer udsolgt OG gemmer med det samme – hurtigt midt i en travl aften */
         const on = btn.dataset.on === '1';
@@ -3542,10 +3638,14 @@
         if (act === 'add-item') {
           const ci = Number(btn.closest('.menued__cat').dataset.ci);
           menu2.categories[ci].items.push({ name: '', desc: '', price: null });
-        } else {
-          const wi = Number(btn.closest('.menued__cat').dataset.wi);
-          menu2.weekly[wi].push({ name: '', desc: '', price: null });
+          S.setMenu(menu2);
+          renderMenuEditor();
+          /* markøren står klar i den nye ret – i den rigtige kategori */
+          $(`#menued-kat-${ci} .menued__item:last-child [data-f="name"]`)?.focus();
+          return;
         }
+        const wi = Number(btn.closest('.menued__cat').dataset.wi);
+        menu2.weekly[wi].push({ name: '', desc: '', price: null });
         S.setMenu(menu2);
         renderMenuEditor();
       } else if (act === 'del-cat') {
