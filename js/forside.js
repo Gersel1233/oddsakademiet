@@ -117,22 +117,26 @@
     const pris = dagensPris(iso);
     const r = (n) => findRet(n);
     const sb = r('Smash-burger som menu');
+    /* bowls er en hel kategori med hver sit navn – kortet viser dem samlet */
+    const bk = menu().find((k) => /bowl/i.test(k.name || '') && k.items.length > 1), bi = bk ? bk.items.filter((x) => x && x.name) : [];
+    const bpris = bi.map((x) => Number(x.price)).filter((x) => x > 0);
     const L = [
       { navn: l.length ? l.map((d) => String(d.title).replace(/\.+$/, '')).join(' eller ') : 'Dagens ret', kicker: l.length ? 'Dagens ret' : '', dagens: true, tal: `<div class="tal tekst or"><div><span>${DAGE[ugedag(iso)]}</span><b>${nu.getDate()}/${nu.getMonth() + 1}</b><small>${l.length ? 'Ny ret i dag' : 'Se ugens tavle'}</small></div></div>`,
         tekst: l.length ? esc(String(l[0].desc || l[0].description || 'Hjemmelavet fra bunden i dag.').replace(/\.+$/, '') + '.') : 'Ny hjemmelavet ret hver dag. Se ugens tavle.',
         prisTekst: pris ? kr(pris) : '',
         knap: bestilIdag ? `<a class="plus" href="${bestilLink(l.length === 1 ? l[0].title : '', 'dagens')}" aria-label="Bestil dagens ret">+</a>` : '<a class="plus" href="#tavle" aria-label="Se ugens retter">→</a>' },
       { navn: 'Smash-burger', img: 'smash-burger.webp', alt: 'Smash-burger med pommes og dip', tekst: sb ? esc(`Som menu med pommes, dip og sodavand: ${sb.price} kr.`) : '', menu: 'Smash-burger' },
-      { navn: 'Poke bowl', img: 'bowls.webp', alt: 'Poke bowls', tekst: esc(((r('Poke bowl') || {}).desc || '').replace(/\.$/, '')) + '.', menu: 'Poke bowl' },
+      bi.length && { navn: bk.name, img: 'bowls.webp', alt: 'Bowls fra Spiis', tekst: esc(bi.slice(0, 3).map((x) => x.name).join(', ') + (bi.length > 3 ? ` og ${bi.length - 3} andre` : '')) + '.',
+        m: { name: '', kat: bk.name, price: bpris.length ? Math.min(...bpris) : null, soldout: bi.every((x) => x.soldout) } },
       { navn: 'Nachos', img: 'nachos.webp', alt: 'Nachos med kylling, ost, salsa og creme fraiche', tekst: esc((r('Nachos') || {}).desc || ''), menu: 'Nachos' },
       { navn: 'Spiis-brød', img: 'brod.webp', alt: 'Hjemmebagt Spiis-brød', tekst: 'Hjemmebagt.', menu: 'Spiis-brød' },
       { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Ring eller skriv senest dagen før.', link: 'tapas.html', etiket: 'Se tapas' },
       { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
       { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: '#selskab', etiket: 'Book jeres fest' },
-    ].filter((k) => !k.menu || r(k.menu));
+    ].filter((k) => k && (!k.menu || r(k.menu)));
     const foer = el._loopW ? (((el.scrollLeft - el._loopW) % el._loopW) + el._loopW) % el._loopW : 0;
     el.innerHTML = L.map((k, i) => {
-      const m = k.menu ? r(k.menu) : null, ud = m && m.soldout;
+      const m = k.m || (k.menu ? r(k.menu) : null), ud = m && m.soldout;
       const tal = k.tal || `<div class="tal"><img src="${IMG + k.img}" alt="${esc(k.alt)}" loading="lazy" decoding="async"></div>`;
       let bund;
       if (k.knap) bund = `<b>${k.prisTekst}</b>${k.knap}`;
@@ -187,7 +191,10 @@
       const [, m, dd] = d.split('-').map(Number);
       const dato = `<span class="d"><small>${idag ? 'I dag' : DAGE[w].slice(0, 3)}</small><b>${dd}</b><small>${MDR[m - 1]}</small></span>`;
       let tekst;
-      if (lukket) tekst = '<span class="navn">Lukket</span>';
+      const tapas = S.erTapasdag(d) && d >= S.tapasFoersteDato();
+      const dmsg = idag ? '' : S.getDayMsg(d);
+      if (tapas) tekst = tapasHtml('navn');
+      else if (lukket) tekst = '<span class="navn">Lukket</span>';
       else if (l.length) tekst = l.map((x) => {
         const ude = x.soldout || restFor(d, x.title) === 0;
         const knap = kanBestil && !ude
@@ -197,9 +204,62 @@
         return `<span class="navn">${esc(String(x.title).replace(/\.+$/, ''))}${ude && d >= iso ? ' <em class="ude-tag">Udsolgt</em>' : ''}</span>`
           + (besk ? `<span class="besk">${esc(besk)}</span>` : '') + knap;
       }).join('<i>eller</i>');
-      else tekst = `<span class="navn">${ingen ? esc(S.ingenRetTekst()) : 'Ingen dagens ret'}</span>`;
-      return `<div class="dag ${idag ? 'nu' : ''} ${!l.length || lukket ? 'tom' : ''}">${dato}<div class="t">${tekst}</div></div>`;
+      else tekst = `<span class="navn">Ingen dagens ret${ingen ? `. ${esc(S.ingenRetTekst())}` : ''}</span>`;
+      if (dmsg) tekst += `<span class="besk">${noteHtml(dmsg)}</span>`;
+      return `<div class="dag ${idag ? 'nu' : ''} ${(!l.length || lukket) && !tapas ? 'tom' : ''}">${dato}<div class="t">${tekst}</div></div>`;
     }).join('');
+  };
+
+  /* ---------- månedens menu, uge for uge ----------
+     Hele planen fra admin → Dagens ret, så siden følger månedssedlen:
+     retter køkkenet en ret, retter den sig selv her. Kun uger med retter i
+     vises, og en uge forsvinder, når den er forbi. */
+  const MAANED = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+  const tapasPris = () => Number((S.getSettings() || {}).tapasPrice) || 199;
+  const tapasHtml = (kl) => `<span class="${kl}">Tapas – ${tapasPris()} kr. pr. person</span><a class="forud" href="tapas.html">Bestil senest ${S.tapasRegler().forud <= 1 ? 'dagen før' : S.tapasRegler().forud + ' dage før'} <span aria-hidden="true">→</span></a>`;
+  let ugeAaben = null;
+  const tegnMaaned = () => {
+    const el = $('#maaned'); if (!el) return;
+    const iso = idagISO(), start = S.addDays(iso, -ugedag(iso)), sidste = S.addDays(iso, 13);
+    const uger = [];
+    for (let u = 0; u < 9; u++) {
+      const dage = [0, 1, 2, 3, 4].map((i) => S.addDays(start, u * 7 + i));
+      if (dage[4] >= iso && dage.some((d) => retter(d).length)) uger.push(dage);
+    }
+    // én uge alene står allerede i listen ovenover
+    el.hidden = uger.length < 2;
+    if (el.hidden) { el.innerHTML = ''; return; }
+    const alle = uger.flat(), dele = (d) => d.split('-').map(Number);
+    const mdr = [...new Set(alle.filter((d) => retter(d).length).map((d) => MAANED[dele(d)[1] - 1]))];
+    const tael = {};
+    alle.forEach((d) => retter(d).forEach((x) => { if (x.price) tael[x.price] = (tael[x.price] || 0) + 1; }));
+    const fast = Number(Object.keys(tael).sort((a, b) => tael[b] - tael[a])[0]) || null;
+    const st = S.getSettings() || {};
+    if (!ugeAaben) ugeAaben = new Set([uger[0][0]]);
+    const bred = matchMedia('(min-width: 901px)').matches;
+    const raekke = (d) => {
+      const l = retter(d), lukket = S.hoursFor(d).closed || S.isInClosure(d) || S.getBlockedDates().includes(d), forbi = d < iso;
+      const msg = S.getDayMsg(d);
+      let t, tom = false;
+      if (S.erTapasdag(d)) t = forbi || d < S.tapasFoersteDato() ? `<b>Tapas – ${tapasPris()} kr. pr. person</b>` : tapasHtml('mr');
+      else if (lukket) { t = '<span>Lukket</span>'; tom = true; }
+      else if (l.length) t = l.map((x) => {
+        const ude = x.soldout || restFor(d, x.title) === 0;
+        const kan = !forbi && d <= sidste && !ude && kanBestilleDag(d);
+        return `<span class="mr">${esc(String(x.title).replace(/\.+$/, ''))}${x.price && Number(x.price) !== fast ? ` <strong>${kr(x.price)}</strong>` : ''}${ude && !forbi ? ' <em class="ude-tag">Udsolgt</em>' : ''}</span>`
+          + (kan ? `<a class="forud" href="${bestilLink(x.title, 'dagens', d)}">${d === iso ? 'Bestil' : 'Forudbestil'} <span aria-hidden="true">→</span></a>` : '');
+      }).join('<i>eller</i>');
+      else { t = `<span>Ingen dagens ret${S.harIngenRet(d) ? `. ${esc(S.ingenRetTekst())}` : ''}</span>`; tom = true; }
+      return `<li class="${tom ? 'tom' : ''}${forbi ? ' forbi' : ''}${d === iso ? ' nu' : ''}"><small>${DAGE[ugedag(d)]}</small><div>${t}${msg && !forbi ? `<p>${noteHtml(msg)}</p>` : ''}</div></li>`;
+    };
+    el.innerHTML = `<h3 class="mh">Menu for ${esc(mdr.join(' og '))}.</h3>
+      <p class="ml">${fast ? `Dagens ret ${kr(fast)}${/\D$/.test(kr(fast)) ? '' : '.'} ` : ''}To-go plus 10 kr. for emballage. Afhentning kl. ${esc(t(st.orderFrom || '16:00'))}–${esc(t(st.orderToTogo || '19:00'))}, eller spis i caféen. I kan bestille op til 14 dage frem. Vi tager forbehold for ændringer.</p>
+      <div class="uger" style="--uger:${Math.min(3, uger.length)}">${uger.map((u) => {
+        const a = dele(u[0]), b = dele(u[4]);
+        const spand = a[1] === b[1] ? `${a[2]}.–${b[2]}. ${MAANED[b[1] - 1]}` : `${a[2]}. ${MDR[a[1] - 1]} – ${b[2]}. ${MDR[b[1] - 1]}`;
+        return `<details class="muge" data-uge="${u[0]}" ${bred || ugeAaben.has(u[0]) ? 'open' : ''}><summary><b>Uge ${S.weekNumber(u[0])}</b><span>${spand}</span></summary><ul>${u.map(raekke).join('')}</ul></details>`;
+      }).join('')}</div>`;
+    el.querySelectorAll('.muge').forEach((m) => m.addEventListener('toggle', () => { if (m.open) ugeAaben.add(m.dataset.uge); else ugeAaben.delete(m.dataset.uge); }));
   };
 
   /* ---------- menukort ---------- */
@@ -337,7 +397,7 @@
     document.querySelectorAll('[data-tf-mail]').forEach((a) => { a.href = `mailto:${mail}?subject=${encodeURIComponent('Tapas hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne bestille tapas\n\nDato:\nTidspunkt:\nAntal personer:\nNavn og telefon:\n')}`; });
   };
   const tegnAlt = () => {
-    try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMenu(); tegnNyt(); tegnTider(); tegnTapas(); } catch (e) { console.error(e); }
+    try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMaaned(); tegnMenu(); tegnNyt(); tegnTider(); tegnTapas(); } catch (e) { console.error(e); }
     document.documentElement.classList.add('data-klar');
     if (!tegnet) { tegnet = true; startRev(); }
     else markerNye();

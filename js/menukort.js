@@ -145,7 +145,9 @@
       const lukket = !day.open || S.isOrderingClosed(day.iso);
       const dishes = day.dishes || [];
       let højre;
-      if (lukket) højre = `<span class="ugerow__lukket">${esc(lukketTekst(day.iso))}</span>`;
+      if (S.erTapasdag(day.iso) && day.iso >= S.tapasFoersteDato()) højre = `<div class="ugerow__ret"><span class="ugerow__navn">Tapas – ${kr(Number(S.getSettings().tapasPrice) || 199)} pr. person</span><span class="ugerow__desc"><a href="tapas.html">Bestilles senest dagen før</a></span></div>`;
+      else if (S.harIngenRet(day.iso) && !lukket) højre = `<span class="ugerow__tom">Ingen dagens ret. ${esc(S.ingenRetTekst())}</span>`;
+      else if (lukket) højre = `<span class="ugerow__lukket">${esc(lukketTekst(day.iso))}</span>`;
       else if (!dishes.length) {
         højre = S.weekStart(day.iso) > S.weekStart(iDag)
           ? '<span class="ugerow__tom">🗓️ Menuen for den uge lægges op i løbet af weekenden</span>'

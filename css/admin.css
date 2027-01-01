@@ -753,6 +753,10 @@ button { font-family: var(--font-body); }
 
 /* dagens ret-planlægger */
 .planner { display: grid; gap: 12px; }
+.planner__uge { margin: 14px 0 -2px; font-size: 1.15rem; }
+.planner__uge:first-child { margin-top: 0; }
+.planner__mere { margin-top: 16px; }
+.planday__ingen { margin-top: 8px; }
 .planday {
   display: grid;
   grid-template-columns: 150px 1fr 1.4fr 84px 84px auto;

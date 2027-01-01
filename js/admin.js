@@ -3086,27 +3086,40 @@
       </div>`;
   }
 
+  /* Månedsmenuen på forsiden henter retterne her. Køkkenet lægger en hel
+     måned ad gangen, så planen kan foldes ud – og den er altid lang nok
+     til at vise den sidste dag, der allerede ligger en ret på. */
+  let retterDage = 14;
   function renderDagensRetEditor() {
-    const plan = S.getPlan(14);
+    const iDagIso = S.todayISO();
+    let dage = retterDage;
+    for (let i = 14; i < 70; i++) {
+      const d = S.addDays(iDagIso, i);
+      if (S.getDagensRetList(d).length || S.harIngenRet(d)) dage = Math.max(dage, i + (7 - S.weekdayIndex(d)));
+    }
+    const plan = S.getPlan(dage);
     $('#view-dagensret').innerHTML = `
       <div class="acard">
         <div class="acard__head">
           <h2>🍲 Planlæg dagens ret(ter)</h2>
-          <span class="sub">alt gemmes automatisk – der kan være FLERE retter samme dag, og "🚫 Udsolgt" lukker en ret med ét tryk</span>
+          <span class="sub">forsidens månedsmenu følger det, I skriver her – alt gemmes automatisk, der kan være FLERE retter samme dag, og "🚫 Udsolgt" lukker en ret med ét tryk</span>
         </div>
         <div class="planner">
-          ${plan.map((day) => {
+          ${plan.map((day, pi) => {
             /* altid de RIGTIGE retter – også på en dag markeret "ingen dagens ret",
                ellers ville et gem her slette dem (getPlan skjuler dem for siden) */
             const rigtige = S.getDagensRetList(day.iso);
             const dishes = rigtige.length ? rigtige : [{ title: '', desc: '', price: '', stock: '' }];
             const isToday = day.iso === S.todayISO();
-            return `
+            const nyUge = pi === 0 || S.weekdayIndex(day.iso) === 0;
+            return `${nyUge ? `<h3 class="planner__uge">Uge ${S.weekNumber(day.iso)}</h3>` : ''}
             <div class="planday planday--multi ${day.open ? '' : 'planday--closed'} ${isToday ? 'planday--today' : ''}" data-iso="${day.iso}">
               <div class="planday__date">
                 <strong>${day.weekday}${isToday ? ' · i dag' : ''}</strong>
                 <small>${esc(S.formatDate(day.iso, false))}${day.open ? '' : ' · lukket'}</small>
-                ${day.ingenRet ? `<span class="tag tag--red" title="Retten står IKKE på spiis.dk denne dag">🚫 Ingen dagens ret</span><button type="button" class="abtn abtn--ghost" data-act="styr-ret" data-iso="${day.iso}">Sælg den igen</button>` : ''}
+                ${day.ingenRet ? `<span class="tag tag--red" title="Retten står IKKE på spiis.dk denne dag">🚫 Ingen dagens ret</span><button type="button" class="abtn abtn--ghost" data-act="styr-ret" data-iso="${day.iso}">${rigtige.length ? 'Sælg den igen' : 'Fortryd'}</button>`
+                  : (day.open && !rigtige.length ? `<button type="button" class="abtn abtn--ghost planday__ingen" data-act="styr-ret" data-iso="${day.iso}">Ingen dagens ret</button>` : '')}
+                ${S.erTapasdag(day.iso) ? '<small>🧀 Viser „Tapas" på hjemmesiden</small>' : ''}
               </div>
               <div class="planday__dishes">
                 ${dishes.map((d) => pdDishRow(day, d)).join('')}
@@ -3115,6 +3128,7 @@
             </div>`;
           }).join('')}
         </div>
+        ${dage < 70 ? '<button type="button" class="abtn planner__mere" data-flereuger>＋ Vis 2 uger mere</button>' : ''}
       </div>`;
 
     /* auto-gem: hver dags felter gemmer selv, mens der skrives (pr. dag) */
@@ -3169,6 +3183,11 @@
     };
     /* udsolgt-knap, fjern-ret og tilføj-ret */
     $('#view-dagensret').onclick = (e) => {
+      if (e.target.closest && e.target.closest('[data-flereuger]')) {
+        retterDage = Math.min(70, dage + 14);
+        renderDagensRetEditor();
+        return;
+      }
       const row = e.target.closest && e.target.closest('.planday');
       if (!row) return;
       /* "Flyt til dagens besked": teksten hoerer hjemme et andet sted -

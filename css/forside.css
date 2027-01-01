@@ -803,3 +803,39 @@ a.google:hover .g-tekst em{color:var(--orange)}
 /* juleudgaven af forsidebilledet (december) */
 .juletid .hero{background-image:url(../ny/assets/v2/hero-jul.webp)}
 @media(max-width:700px) and (orientation:portrait){.juletid .hero{background-image:url(../ny/assets/v2/hero-tlf-jul.webp)}}
+
+/* ===== månedens menu: uge for uge (følger admin → Dagens ret) ===== */
+.dag .t .besk{margin-top:8px;font:500 15px/1.5 "Host Grotesk";color:rgba(251,245,236,.72);max-width:44ch}
+.dag .t .besk a,.maaned p a{color:#F2A26A;overflow-wrap:anywhere}
+.maaned{grid-column:1/-1;margin-top:clamp(20px,3vw,40px);padding-top:clamp(36px,5vw,64px);border-top:1px solid rgba(251,245,236,.22)}
+.maaned[hidden]{display:none}
+.maaned .mh{font:800 clamp(34px,4vw,56px)/.98 "Bricolage Grotesque";letter-spacing:-.04em;color:var(--papir)}
+.maaned .ml{margin-top:14px;max-width:62ch;font:500 16px/1.55 "Host Grotesk";color:rgba(251,245,236,.72)}
+.uger{display:grid;grid-template-columns:repeat(var(--uger,3),minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:36px;align-items:start}
+.muge summary{list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:2px solid #F2A26A;cursor:default;pointer-events:none}
+.muge summary::-webkit-details-marker{display:none}
+.muge summary b{font:800 28px/1 "Bricolage Grotesque";letter-spacing:-.03em;color:#F2A26A}
+.muge summary span{font:500 15px/1 "Host Grotesk";color:rgba(251,245,236,.72)}
+.muge ul{list-style:none;margin:0;padding:0}
+.muge li{padding:16px 0;border-bottom:1px solid rgba(251,245,236,.14)}
+.muge li small{display:block;margin-bottom:6px;font:400 11px/1.2 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,245,236,.62)}
+.muge li .mr,.muge li div>b{display:block;font:700 18px/1.28 "Bricolage Grotesque";letter-spacing:-.01em;color:var(--papir)}
+.muge li .mr strong{color:#F2A26A;white-space:nowrap}
+.muge li i{display:block;margin:8px 0 4px;font:500 14px/1.4 "Host Grotesk";font-style:normal;color:rgba(251,245,236,.62)}
+.muge li p{margin-top:8px;font:500 15px/1.5 "Host Grotesk";color:rgba(251,245,236,.78)}
+.muge li .forud{display:inline-block;margin-top:10px;padding:6px 0;font:400 12px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A26A;text-decoration:none;border-bottom:1px solid rgba(242,162,106,.45)}
+@media(hover:hover){.muge li .forud:hover{color:var(--papir);border-color:var(--papir)}}
+.muge li.tom div{font:500 15px/1.45 "Host Grotesk";color:rgba(251,245,236,.62)}
+.muge li.forbi{opacity:.45}
+.muge li.nu small{color:#F2A26A}
+.maaned .ude-tag{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A26A;font-style:normal}
+@media(max-width:900px){
+ .uger{grid-template-columns:minmax(0,1fr);gap:0;margin-top:26px;border-top:1px solid rgba(251,245,236,.22)}
+ .muge{border-bottom:1px solid rgba(251,245,236,.22)}
+ .muge summary{align-items:center;padding:20px 0;border-bottom:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+ .muge summary span{margin-left:auto}
+ .muge summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 2px;border-right:1.5px solid var(--papir);border-bottom:1.5px solid var(--papir);transform:rotate(45deg);transition:transform .3s}
+ .muge[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+ .muge ul{padding-bottom:10px}
+ .muge li:last-child{border-bottom:0}
+}

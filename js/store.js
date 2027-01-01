@@ -1404,6 +1404,13 @@ const SpiisStore = (() => {
      Dagen er markeret uden dagens ret: hjemmesiden viser ingen ret, ikke
      "følger snart", ikke "udsolgt" og ikke morgendagens ret, men teksten
      herunder, som kan rettes i admin. */
+  /* Fredagen er caféen lukket, men der kan hentes tapas (bestilt dagen før).
+     Så skal ugen ikke bare sige "Lukket" den dag (1/1-2027, januar-sedlen). */
+  function erTapasdag(iso) {
+    const r = tapasRegler();
+    return !isOpenDay(iso) && !!r.dage && r.dage.includes(weekdayIndex(iso))
+      && !kalenderLukket(iso) && !isItemClosed(iso, 'tapas');
+  }
   const INGEN_RET_STD = 'Hele menukortet kan bestilles som normalt.';
   const ingenRetTekst = () => String((data.settings || {}).ingenRetTekst || '').trim() || INGEN_RET_STD;
   const harIngenRet = (iso) => isItemClosed(iso, 'dagensret');
@@ -1869,7 +1876,7 @@ const SpiisStore = (() => {
     getDayMark, setDayMark, getDayMsg, setDayMsg, DEFAULT_TAPAS_ITEMS,
     getClosedTypes, setTypeClosed, isTypeClosed, openTypesFor,
     getClosedItems, isItemClosed, setItemClosed, setDishesSoldout,
-    harIngenRet, ingenRetTekst, getSiteDishes, INGEN_RET_STD,
+    harIngenRet, ingenRetTekst, getSiteDishes, INGEN_RET_STD, erTapasdag,
     getDayTimes, setDayTimes, harEgneTider, orderFromFor,
     getClosure, setClosure, isClosureNow, isInClosure,
     timeslotsFor, orderSlots, orderToFor,
