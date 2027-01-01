@@ -1,4 +1,4 @@
-/* Tapas-siden: tapas bestilles ved at ringe. Alt på siden følger admin:
+/* Tapas-siden: tapas bestilles ved at ringe eller skrive en mail. Alt på siden følger admin:
    pris, cava-pris, "Det får I", hvor mange dage før, hvilke ugedage og tidsrummet. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -43,6 +43,10 @@
     const tlf = String(st.phone || '93 99 58 58').trim();
     document.querySelectorAll('[data-tlf]').forEach((a) => { a.href = 'tel:+45' + tlf.replace(/\s/g, ''); });
     document.querySelectorAll('[data-tlf-tekst]').forEach((el) => { el.textContent = tlf; });
+    // mailen fra admin, med en færdig skabelon
+    const mail = String(st.email || 'spiis.bestilling@gmail.com').trim();
+    document.querySelectorAll('[data-mail]').forEach((a) => { a.href = `mailto:${mail}?subject=${encodeURIComponent('Tapas hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne bestille tapas\n\nDato:\nTidspunkt:\nAntal personer:\nNavn og telefon:\n')}`; });
+    document.querySelectorAll('[data-mail-tekst]').forEach((el) => { el.textContent = mail; });
   };
   if (S) { S.subscribe(tegn); tegn(); }
 })();

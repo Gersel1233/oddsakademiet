@@ -41,7 +41,16 @@
 .tp-trin b{display:block;margin-top:12px;font:800 clamp(22px,2vw,28px)/1.1 "Bricolage Grotesque";letter-spacing:-.025em;color:var(--kaffe)}
 .tp-trin p{margin-top:8px;font:500 16px/1.5 "Host Grotesk";color:var(--kaffe2)}
 .tp-trin a{color:var(--kaffe);font-weight:700}
-.tp-ring-lys{margin-top:40px;background:var(--orange)}
+.tp-vej{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.tp-vej .tp-ring{margin-top:0}
+.tp-mail{display:inline-flex;flex-direction:column;justify-content:space-between;gap:10px;padding:20px 24px;border:2px solid var(--kaffe);color:var(--kaffe);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s}
+.tp-mail span{font:400 12px/1 "Tenor Sans",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--kaffe2)}
+.tp-mail b{font:700 clamp(18px,1.6vw,21px)/1.2 "Bricolage Grotesque";letter-spacing:-.02em;overflow-wrap:anywhere}
+@media(hover:hover){.tp-mail:hover{background:var(--kaffe);color:var(--papir)}.tp-mail:hover span{color:#F2A26A}}
+.tp-mail:active{transform:scale(.985)}
+.tp-vej-bund{margin-top:40px}
+@media(min-width:701px){.tp-vej .tp-ring,.tp-vej .tp-mail{min-width:312px}}
+.tp-ring-lys{background:var(--orange)}
 .tp-ring-lys span{color:var(--papir)}
 @media(hover:hover){.tp-ring-lys:hover{background:var(--kaffe)}.tp-ring-lys:hover span{color:#F2A26A}}
 .tp-mad{margin-top:22px;font:500 15px/1.5 "Host Grotesk";color:var(--kaffe2)}
@@ -53,7 +62,7 @@
  .tp-foto{order:-1;margin:0 -20px}
  .tp-foto img{aspect-ratio:4/3.6}
  .tp-foto figcaption{padding:0 20px}
- .tp-ring{display:flex;min-width:0;width:100%}
+ .tp-ring,.tp-mail{display:flex;min-width:0;width:100%}
  .tp-info-g{grid-template-columns:minmax(0,1fr)}
  .tp-fakta{flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0}
  .tp-fakta+.tp-fakta{border-left:0;border-top:1px solid rgba(251,245,236,.18)}

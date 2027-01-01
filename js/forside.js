@@ -126,7 +126,7 @@
       { navn: 'Poke bowl', img: 'bowls.webp', alt: 'Poke bowls', tekst: esc(((r('Poke bowl') || {}).desc || '').replace(/\.$/, '')) + '.', menu: 'Poke bowl' },
       { navn: 'Nachos', img: 'nachos.webp', alt: 'Nachos med kylling, ost, salsa og creme fraiche', tekst: esc((r('Nachos') || {}).desc || ''), menu: 'Nachos' },
       { navn: 'Spiis-brød', img: 'brod.webp', alt: 'Hjemmebagt Spiis-brød', tekst: 'Hjemmebagt.', menu: 'Spiis-brød' },
-      { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Ring og bestil dagen før på 93 99 58 58.', link: 'tapas.html', etiket: 'Se tapas' },
+      { navn: 'Tapas', img: 'tapas-1.webp', alt: 'Tapasplatte', tekst: 'Tapasplatter. Ring eller skriv senest dagen før.', link: 'tapas.html', etiket: 'Se tapas' },
       { navn: 'Sliders', img: 'selskab-2.webp', alt: 'Sliders til et selskab', tekst: 'Til buffet og fest.', link: '#selskab', etiket: 'Til selskaber' },
       { navn: 'Fest i Kiffen', img: 'kiffen-fest.webp', alt: 'Festsalen i Kiffen dækket op til en 60-års fødselsdag', tekst: 'Vi dækker op og laver maden. I holder festen.', link: '#selskab', etiket: 'Book jeres fest' },
     ].filter((k) => !k.menu || r(k.menu));
@@ -204,8 +204,9 @@
 
   /* ---------- menukort ---------- */
   const katId = (n) => 'kat-' + String(n).toLowerCase().replace(/[^a-z0-9æøå]+/g, '-');
-  /* kategoriens egen tekst – en mailadresse bliver til et link */
-  const noteHtml = (t) => esc(t).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
+  /* kategoriens egen tekst – mailadresse og telefonnummer bliver til links */
+  const noteHtml = (t) => esc(t).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|\b\d{2}(?: ?\d{2}){3}\b/g,
+    (m, mail) => (mail ? `<a href="mailto:${m}">${m}</a>` : `<a href="tel:+45${m.replace(/\s/g, '')}" class="note-tlf">${m}</a>`));
   const tegnMenu = () => {
     const el = $('#menukort'), nav = $('#katnav'); if (!el) return;
     const M = menu();
@@ -311,6 +312,9 @@
 
   /* ---------- alt tegnes, når de rigtige data er hentet ---------- */
   let tegnet = false;
+  /* skal stå FØR første tegning: er data hentet med det samme, tegnes der
+     straks, og stod den længere nede, gik resten af siden (Menu-knappen) i stå */
+  let io = null;
 
   /* ---------- tapas på forsiden: pris, dage før, ugedage og tidsrum fra admin ---------- */
   const TDAGE = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'];
@@ -329,6 +333,8 @@
     const tlf = String(st.phone || '93 99 58 58').trim();
     document.querySelectorAll('[data-tf-tlf]').forEach((a) => { a.href = 'tel:+45' + tlf.replace(/\s/g, ''); });
     document.querySelectorAll('[data-tf-tlftekst]').forEach((el) => { el.textContent = tlf; });
+    const mail = String(st.email || 'spiis.bestilling@gmail.com').trim();
+    document.querySelectorAll('[data-tf-mail]').forEach((a) => { a.href = `mailto:${mail}?subject=${encodeURIComponent('Tapas hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne bestille tapas\n\nDato:\nTidspunkt:\nAntal personer:\nNavn og telefon:\n')}`; });
   };
   const tegnAlt = () => {
     try { tegnStatus(); tegnIdag(); tegnKort(); tegnUge(); tegnMenu(); tegnNyt(); tegnTider(); tegnTapas(); } catch (e) { console.error(e); }
@@ -350,7 +356,6 @@
   }
 
   /* ---------- bevægelse: dukker blødt op ved scroll ---------- */
-  let io = null;
   function marker(el, type, i) {
     if (!el.hasAttribute('data-rev')) el.setAttribute('data-rev', type || '');
     if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', i % 6);

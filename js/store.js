@@ -1322,9 +1322,8 @@ const SpiisStore = (() => {
 
   /* det fysiske tapas-korts indhold – kan rettes i admin → Menukort */
   const DEFAULT_TAPAS_ITEMS = [
-    '5 forskellige oste', 'Chorizo', 'Lufttørret skinke', 'Paté', 'Lakserilette',
-    'Hummus', 'Pesto', 'Oliven', 'Cornichoner', 'Frugt',
-    'Vores hjemmelavede langtidshævede Spiis-brød',
+    'Fem forskellige oste', 'Lufttørret skinke', 'Chorizo', 'Lakserilette', 'Paté',
+    'Hummus', 'Frugt', 'Oliven', 'Cornichoner', 'Spiis’ langtidshævede brød',
   ];
 
   /* ============================================================

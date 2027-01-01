@@ -76,8 +76,9 @@
     return '🍽️';
   }
 
-  /* kategoriens egen tekst – en mailadresse bliver til et link */
-  const noteHtml = (t) => esc(t).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
+  /* kategoriens egen tekst – mailadresse og telefonnummer bliver til links */
+  const noteHtml = (t) => esc(t).replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|\b\d{2}(?: ?\d{2}){3}\b/g,
+    (m, mail) => (mail ? `<a href="mailto:${m}">${m}</a>` : `<a href="tel:+45${m.replace(/\s/g, '')}" class="note-tlf">${m}</a>`));
 
   function renderCategories() {
     const wrap = $('#menuCategories');
