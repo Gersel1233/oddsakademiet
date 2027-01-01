@@ -58,142 +58,119 @@
 
   const aktiv = () => !!demo || S.isClosureNow();
 
-  /* ---------- udseende ---------- */
+  /* ---------- udseende ----------
+     Nyt udtryk 1/1-2027: lyst papir og et rigtigt billede som resten af
+     siden. Én besked, én knap, og den første uges retter lige til at
+     trykke på. */
   const CSS = `
-.fsk{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));
-  background:radial-gradient(120% 80% at 50% 0%,#4a3426 0%,#2b1f18 55%,#160f0b 100%);color:#FBF5EC;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  font-family:"Host Grotesk",system-ui,sans-serif;opacity:0;transition:opacity .5s ease}
+.fsk{position:fixed;inset:0;z-index:9999;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;outline:none;
+  background:#FBF5EC;color:#2B1F18;font:500 16px/1.5 "Host Grotesk",system-ui,sans-serif;opacity:0;transition:opacity .35s ease}
 .fsk.is-aaben{opacity:1}
-.fsk canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.fsk__glod{position:fixed;left:50%;top:-30vh;width:120vh;height:120vh;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(closest-side,rgba(242,162,106,.22),rgba(242,162,106,0) 70%);filter:blur(8px)}
-.fsk__kort{position:relative;width:100%;max-width:560px;margin:auto;padding:clamp(28px,6vw,48px) clamp(22px,5vw,44px) clamp(24px,5vw,36px);
-  border:1px solid rgba(242,162,106,.28);background:linear-gradient(180deg,rgba(251,245,236,.06),rgba(251,245,236,.02));
-  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.fsk__kort::before,.fsk__kort::after{content:"";position:absolute;width:22px;height:22px;border:1px solid #F2A26A;opacity:.7}
-.fsk__kort::before{top:10px;left:10px;border-right:0;border-bottom:0}
-.fsk__kort::after{bottom:10px;right:10px;border-left:0;border-top:0}
-.fsk__luk{position:absolute;z-index:5;top:14px;right:14px;width:40px;height:40px;border:1px solid rgba(251,245,236,.25);background:transparent;color:#FBF5EC;
-  font:400 22px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
-.fsk__luk:hover,.fsk__luk:focus-visible{background:rgba(251,245,236,.08);border-color:#F2A26A;outline:none}
-.fsk__logo{padding-right:52px;display:flex;align-items:center;gap:8px;font:800 26px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.035em}
-.fsk__logo svg{width:24px;height:23px;color:#D9662A}
-.fsk__kicker{display:flex;align-items:center;gap:12px;margin:26px 0 0;font:400 12px/1.3 "Tenor Sans",serif;letter-spacing:.28em;text-transform:uppercase;color:#F2A26A}
-.fsk__kicker::before{content:"";width:34px;height:1px;background:#F2A26A}
-.fsk h2{margin:14px 0 0;font:800 clamp(40px,10vw,62px)/.95 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.045em;color:#FBF5EC}
-.fsk h2 em{display:block;font-style:normal;color:#F2A26A}
-.fsk__periode{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-.fsk__chip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(251,245,236,.22);font:500 14px/1.2 "Host Grotesk",system-ui;color:rgba(251,245,236,.92)}
-.fsk__chip b{font-weight:600;color:#FBF5EC}
-.fsk__chip--ok{border-color:rgba(242,162,106,.6);color:#F2A26A}
-.fsk__besked{margin:18px 0 0;font:400 16px/1.55 "Host Grotesk",system-ui;color:rgba(251,245,236,.86);white-space:pre-line}
-.fsk__skil{display:flex;align-items:center;gap:12px;margin:24px 0 18px;color:rgba(242,162,106,.75);font-size:12px}
-.fsk__skil::before,.fsk__skil::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(242,162,106,.45),transparent)}
-.fsk__info{display:grid;gap:12px}
-.fsk__linje{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
-.fsk__ikon{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(251,245,236,.22);color:#F2A26A}
-.fsk__ikon svg{width:18px;height:18px}
-.fsk__linje h3{margin:2px 0 3px;font:600 15px/1.3 "Host Grotesk",system-ui;color:#FBF5EC}
-.fsk__linje p{margin:0;font:400 14px/1.5 "Host Grotesk",system-ui;color:rgba(251,245,236,.75)}
-.fsk__selskab{margin-top:6px;padding:16px;background:rgba(242,162,106,.1);border:1px solid rgba(242,162,106,.35)}
-.fsk__knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.fsk__knap{display:inline-flex;align-items:center;height:52px;padding:0 0 0 20px;background:#F2A26A;color:#2B1F18;text-decoration:none;
-  font:400 13px/1 "Tenor Sans",serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;transition:transform .2s,background .2s}
-.fsk__knap b{font:800 16px/1 "Bricolage Grotesque",system-ui;letter-spacing:-.01em;text-transform:none;margin-left:8px}
-.fsk__knap i{font-style:normal;display:flex;align-items:center;height:100%;margin-left:16px;padding:0 16px;border-left:1px solid rgba(43,31,24,.3);font:800 18px/1 "Bricolage Grotesque",system-ui}
-.fsk__knap:hover,.fsk__knap:focus-visible{background:#FBF5EC;outline:none;transform:translateY(-1px)}
-.fsk__knap--ghost{background:transparent;color:#FBF5EC;border:1px solid rgba(251,245,236,.4)}
-.fsk__knap--ghost i{border-left-color:rgba(251,245,236,.3)}
-.fsk__knap--ghost:hover,.fsk__knap--ghost:focus-visible{background:rgba(251,245,236,.1);color:#FBF5EC}
-.fsk__bund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
-.fsk__hilsen{margin:0;font:400 12px/1.4 "Tenor Sans",serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,245,236,.6)}
-button.fsk__knap{border:0;cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
-.fsk [data-ind]{opacity:0;transform:translateY(14px)}
-.fsk.is-aaben [data-ind]{animation:fskInd .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
-@keyframes fskInd{to{opacity:1;transform:none}}
+.fsk__foto{display:block;width:100%;height:clamp(190px,31vh,300px);overflow:hidden;background:#F4E7D6}
+.fsk__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
+.fsk__luk{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border:0;border-radius:0;background:#FBF5EC;color:#2B1F18;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;-webkit-appearance:none;appearance:none;transition:background .2s}
+.fsk__luk svg{width:18px;height:18px}
+.fsk__luk:hover{background:#F4E7D6}
+.fsk__ark{padding:28px max(20px,env(safe-area-inset-right)) max(34px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.fsk h2{margin:0;max-width:none;font:800 clamp(40px,11.4vw,60px)/.96 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.045em;color:#2B1F18;text-wrap:balance}
+.fsk h2 span{display:block}
+.fsk__tekst{margin:16px 0 0;max-width:40ch;font:500 17px/1.5 "Host Grotesk",system-ui;color:#6B5547;white-space:pre-line}
+.fsk__knap{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:24px;padding:14px 24px;border:0;border-radius:0;background:#C2561F;color:#FBF5EC;
+  font:700 18px/1.2 "Bricolage Grotesque",system-ui;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .2s}
+.fsk__knap:hover{background:#2B1F18}
+.fsk h3{margin:34px 0 0;padding-bottom:12px;border-bottom:2px solid #2B1F18;font:700 20px/1.2 "Bricolage Grotesque",system-ui;letter-spacing:-.02em;color:#2B1F18}
+.fsk__dag{display:grid;grid-template-columns:50px minmax(0,1fr) 20px;gap:14px;align-items:center;min-height:74px;padding:13px 0;border-bottom:1px solid rgba(43,31,24,.16);color:#2B1F18;text-decoration:none}
+.fsk__dato{font:500 14px/1.1 "Host Grotesk",system-ui;color:#6B5547}
+.fsk__dato b{display:block;margin-top:3px;font:800 28px/1 "Bricolage Grotesque",system-ui;letter-spacing:-.04em;color:#2B1F18}
+.fsk__ret{font:700 17px/1.25 "Bricolage Grotesque",system-ui;letter-spacing:-.01em}
+.fsk__ret small{display:block;margin-top:4px;font:500 15px/1.35 "Host Grotesk",system-ui;letter-spacing:0;color:#6B5547}
+.fsk__dag svg{width:20px;height:20px;color:#C2561F;transition:transform .2s}
+@media(hover:hover){.fsk__dag:hover .fsk__ret{color:#C2561F}.fsk__dag:hover svg{transform:translateX(4px)}}
+.fsk__selskab{margin:30px 0 0;font:500 16px/1.5 "Host Grotesk",system-ui;color:#6B5547}
+.fsk__selskab b{display:block;font:700 18px/1.3 "Bricolage Grotesque",system-ui;letter-spacing:-.01em;color:#2B1F18}
+.fsk__links{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:4px}
+.fsk__links a{display:inline-flex;align-items:center;min-height:46px;color:#2B1F18;font:700 17px/1.2 "Bricolage Grotesque",system-ui;text-decoration:underline;text-decoration-color:#C2561F;text-decoration-thickness:2px;text-underline-offset:5px}
+@media(hover:hover){.fsk__links a:hover{color:#C2561F}}
+.fsk a:focus-visible,.fsk button:focus-visible{outline:3px solid #C2561F;outline-offset:3px}
+.fsk__knap:focus-visible{outline-color:#2B1F18}
+@media(min-width:900px){
+ .fsk.is-aaben,.fsk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .fsk__foto{position:sticky;top:0;height:100vh}
+ .fsk__foto img{object-position:46% 30%}
+ .fsk__ark{align-self:center;width:100%;max-width:620px;padding:64px clamp(40px,5vw,80px)}
+ .fsk h2{font-size:clamp(48px,4.6vw,68px)}
+ .fsk__luk{top:22px;right:22px}
+ .fsk__knap{width:auto;min-width:260px;display:inline-flex}
+}
+.fsk__ark{transform:translateY(18px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fsk.is-aaben .fsk__ark{transform:none}
 html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
-@media (prefers-reduced-motion:reduce){.fsk,.fsk [data-ind]{transition:none;animation:none!important;opacity:1;transform:none}}
-@media (max-width:420px){.fsk__knap{width:100%;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.fsk,.fsk__ark,.fsk *{transition:none!important}.fsk__ark{transform:none}}
 `;
+  const PIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>';
+  const KRYDS = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
+  /* juleknappens egen standardtekst siger "tak for i år" – overskriften
+     dækker den allerede, og efter nytår passer den ikke længere */
+  const STANDARD = /^Vi holder jule- og nytårsferie og siger tak for i år/;
+  const UGE = ['man', 'tir', 'ons', 'tor', 'fre', 'lør', 'søn'];
 
-  const IKON = {
-    hue: '<svg viewBox="6 6.5 36 34.5"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 30.2v6.2c0 1.6 1.3 2.9 2.9 2.9h9.4c1.6 0 2.9-1.3 2.9-2.9v-6.2" stroke-width="3.4"/><path d="M15.4 31.1c-4.4-.6-7.9-4.3-7.9-8.8 0-4.3 3.1-7.9 7.4-8.7C16.1 10.4 19.7 8.1 24 8.1s7.9 2.3 9.1 5.5c4.3.8 7.4 4.4 7.4 8.7 0 4.5-3.5 8.2-7.9 8.8" stroke-width="3.4"/><path d="M20.6 30.2v3.4M24 30.2v3.4M27.4 30.2v3.4" stroke-width="2.6"/></g></svg>',
-    kurv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l4-6 4 6"/><path d="M4 4l16 16"/></svg>',
-    tlf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
-  };
+  let el = null, sidsteFokus = null;
 
-  let el = null, sidsteFokus = null, stopFx = null;
+  /* "mandag d. 4. januar", hvor "d. 4." aldrig deles over to linjer */
+  const helDato = (iso) => lille(S.formatDate(iso)).replace(/ d\. /, ' d.\u00a0');
 
-  function tekster(c, jul) {
-    const last = c.reopen ? S.addDays(c.reopen, -1) : '';
-    const fra = c.from ? S.formatDate(c.from, false) : '';
-    const til = last ? S.formatDate(last, false) : '';
-    const aabner = c.reopen ? lille(S.formatDate(c.reopen)) : '';
-    return {
-      kicker: jul ? 'Jul &amp; nytår i Kiffen' : 'Ferie i Kiffen',
-      h: jul ? 'Vi holder juleferie.<em>Tak for i år.</em>' : 'Vi holder ferie.<em>Vi ses snart.</em>',
-      lukket: fra && til ? (fra === til ? esc(fra) : `${esc(fra)} – ${esc(til)}`) : (til ? `til og med ${esc(til)}` : ''),
-      aabner,
-      hilsen: jul ? 'Glædelig jul &amp; godt nytår ✦ Spiis' : 'Hilsen alle os i Spiis',
-    };
+  /* de første dage efter ferien, man kan bestille til */
+  function dage(c) {
+    return S.getPlan(14).filter((d) => d.open && d.iso >= c.reopen && !S.isInClosure(d.iso) && !S.isOrderingClosed(d.iso)).slice(0, 4);
   }
 
   function byg() {
     const c = periode();
     const jul = erJul(c);
-    const t = tekster(c, jul);
+    const forud = kanForud(c);
+    const last = c.reopen ? helDato(S.addDays(c.reopen, -1)) : '';
+    const aabner = c.reopen ? helDato(c.reopen) : '';
+    const md = S.todayISO().slice(5);
+    const hej = !jul ? 'Vi holder ferie.' : (md >= '12-27' || md < '02-01' ? 'Godt nytår.' : 'Glædelig jul.');
     const set = (S.getSettings && S.getSettings()) || {};
     const tlf = set.phone || '93 99 58 58';
     const mail = set.email || 'spiis.bestilling@gmail.com';
     const tlfLink = 'tel:+45' + tlf.replace(/\D/g, '').slice(-8);
-    const emne = jul ? 'Selskab hos Spiis (efter jul og nytår)' : 'Selskab hos Spiis';
-    const mailLink = `mailto:${mail}?subject=${encodeURIComponent(emne)}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne holde et selskab hos jer.\n\nDato:\nAntal gæster:\n\n')}`;
-    let i = 0;
-    const ind = () => `data-ind style="--i:${i++}"`;
+    const mailLink = `mailto:${mail}?subject=${encodeURIComponent('Selskab hos Spiis')}&body=${encodeURIComponent('Hej Spiis\n\nVi vil gerne holde et selskab hos jer.\n\nDato:\nAntal gæster:\n\n')}`;
+    /* trykkede man på en bestemt ret, skal den følge med videre */
+    const valgt = maal ? new URL(maal, location.href).searchParams.get('ret') || '' : '';
+    const besked = c.message && !STANDARD.test(c.message) ? c.message : '';
+    const liste = forud && !valgt ? dage(c) : [];
 
     el = document.createElement('div');
     el.className = 'fsk';
+    el.tabIndex = -1;
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'fskTitel');
     el.innerHTML = `
-      <div class="fsk__glod" aria-hidden="true"></div>
-      <canvas aria-hidden="true"></canvas>
-      <article class="fsk__kort">
-        <button type="button" class="fsk__luk" aria-label="Luk og se hjemmesiden">×</button>
-        <div class="fsk__logo" ${ind()}>${IKON.hue}<span>spiis</span></div>
-        <p class="fsk__kicker" ${ind()}>${t.kicker}</p>
-        <h2 id="fskTitel" ${ind()}>${t.h}</h2>
-        <div class="fsk__periode" ${ind()}>
-          ${t.lukket ? `<span class="fsk__chip">Lukket <b>${t.lukket}</b></span>` : ''}
-          ${t.aabner ? `<span class="fsk__chip fsk__chip--ok">Åbner igen <b>${esc(t.aabner)}</b></span>` : ''}
+      <button type="button" class="fsk__luk" aria-label="Luk">${KRYDS}</button>
+      <div class="fsk__foto"><img src="ny/assets/v2/par-baren-m.webp" alt="Janni og Martin bag disken i Kiffen" width="1100" height="1370"></div>
+      <div class="fsk__ark">
+        <h2 id="fskTitel"><span>${hej}</span>${aabner ? `<span>Vi ses ${esc(aabner)}.</span>` : ''}</h2>
+        <p class="fsk__tekst">${last ? `Køkkenet holder lukket til og med ${esc(last)}. ` : 'Køkkenet holder lukket lige nu. '}${forud
+          ? 'Du kan allerede nu bestille mad til dagene efter.'
+          : 'Så længe kan du ikke bestille mad på hjemmesiden.'}</p>
+        ${besked ? `<p class="fsk__tekst">${esc(besked)}</p>` : ''}
+        ${forud ? `<button type="button" class="fsk__knap fsk__efter">Forudbestil${valgt ? ` ${esc(valgt.replace(/\.$/, ''))}` : ' mad'}</button>` : ''}
+        ${liste.length ? `<h3>Eller vælg en dag</h3>${liste.map((d) => {
+          const retter = S.getSiteDishes(d.iso).filter((x) => x && x.title && !x.soldout);
+          const ret = S.dagensAllSoldOut(d.iso) ? null : retter[0];
+          const q2 = ret ? `&ret=${encodeURIComponent(ret.title)}&kat=dagens&tilfoej=1` : '';
+          return `<a class="fsk__dag" href="bestil.html?dag=${d.iso}${q2}#bestil">
+            <span class="fsk__dato">${UGE[S.weekdayIndex(d.iso)]}<b>${Number(d.iso.slice(8))}</b></span>
+            <span class="fsk__ret">${ret ? esc(ret.title.replace(/\.$/, '')) : 'Bestil fra menukortet'}${ret && Number(ret.price) ? `<small>${Number(ret.price)} kr.</small>` : ''}</span>${PIL}</a>`;
+        }).join('')}` : ''}
+        <div class="fsk__selskab"><b>Selskab eller catering?</b>Telefonen bliver taget hele ferien.
+          <div class="fsk__links"><a href="${tlfLink}">Ring ${esc(tlf)}</a><a href="${esc(mailLink)}">Skriv til os</a></div>
         </div>
-        ${c.message ? `<p class="fsk__besked" ${ind()}>${esc(c.message)}</p>` : ''}
-        <div class="fsk__skil" ${ind()} aria-hidden="true">✦</div>
-        <div class="fsk__info">
-          <div class="fsk__linje" ${ind()}>
-            <span class="fsk__ikon" aria-hidden="true">${IKON.kurv}</span>
-            ${kanForud(c)
-              ? `<div><h3>Køkkenet holder lukket i ferien</h3>
-            <p>Men du kan allerede nu forudbestille til ${esc(t.aabner)} og dagene efter.</p>
-            <div class="fsk__knapper"><button type="button" class="fsk__knap fsk__efter">Forudbestil<i>→</i></button></div></div>`
-              : `<div><h3>Online-bestilling er lukket i ferien</h3>
-            <p>Du kan ikke bestille mad på hjemmesiden, mens vi holder lukket${t.aabner ? ` – vi tager imod bestillinger igen ${esc(t.aabner)}` : ''}.</p></div>`}
-          </div>
-          <div class="fsk__linje fsk__selskab" ${ind()}>
-            <span class="fsk__ikon" aria-hidden="true">${IKON.tlf}</span>
-            <div><h3>Selskab eller catering?</h3>
-            <p>Ring til os – telefonen bliver taget hele ferien. Eller skriv dato og antal gæster, så vender vi tilbage.</p>
-            <div class="fsk__knapper">
-              <a class="fsk__knap" href="${tlfLink}">Ring <b>${esc(tlf)}</b><i>→</i></a>
-              <a class="fsk__knap fsk__knap--ghost" href="${esc(mailLink)}">Skriv til os<i>→</i></a>
-            </div></div>
-          </div>
-        </div>
-        <div class="fsk__bund" ${ind()}>
-          <p class="fsk__hilsen">${t.hilsen}</p>
-        </div>
-      </article>`;
+      </div>`;
 
     if (!document.getElementById('fskCss')) {
       const st = document.createElement('style');
@@ -208,15 +185,19 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
       if (e.key === 'Escape') luk(false);
       if (e.key === 'Tab') faelde(e);
     });
-    stopFx = effekt(el.querySelector('canvas'), jul);
+    /* en dag i listen: husk valget, så bestillingssiden ikke viser skærmen igen */
+    el.querySelectorAll('.fsk__dag').forEach((a) => a.addEventListener('click', (e) => {
+      husk();
+      if (paaBestil && new URL(a.href).search === location.search) { e.preventDefault(); luk(true); }
+    }));
   }
 
   /* hold tastaturet inde i skærmen, mens den er åben */
   function faelde(e) {
-    const f = [...el.querySelectorAll('a,button')].filter((x) => x.offsetParent !== null);
+    const f = [...el.querySelectorAll('a,button')].filter((x) => x.getClientRects().length);
     if (!f.length) return;
     const forst = f[0], sidst = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === forst) { e.preventDefault(); sidst.focus(); }
+    if (e.shiftKey && (document.activeElement === forst || document.activeElement === el)) { e.preventDefault(); sidst.focus(); }
     else if (!e.shiftKey && document.activeElement === sidst) { e.preventDefault(); forst.focus(); }
   }
 
@@ -226,7 +207,7 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
     byg();
     document.documentElement.classList.add('fsk-laast');
     requestAnimationFrame(() => requestAnimationFrame(() => el && el.classList.add('is-aaben')));
-    setTimeout(() => el && el.querySelector('.fsk__luk').focus({ preventScroll: true }), 60);
+    setTimeout(() => el && el.focus({ preventScroll: true }), 60);
   }
 
   function luk(efter) {
@@ -236,7 +217,6 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
     el = null;
     gammel.classList.remove('is-aaben');
     document.documentElement.classList.remove('fsk-laast');
-    if (stopFx) { stopFx(); stopFx = null; }
     setTimeout(() => gammel.remove(), 450);
     if (sidsteFokus && sidsteFokus.focus) sidsteFokus.focus({ preventScroll: true });
     if (efter && !paaBestil) { location.href = maal || 'bestil.html#bestil'; return; }
@@ -245,43 +225,13 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
     if (paaBestil && !efter && !demo) location.href = 'index.html';
   }
 
-  /* fine guldgnister (nytår) og langsomme fnug – stille, ikke støjende */
-  function effekt(cv, jul) {
-    if (!cv || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return null;
-    const ctx = cv.getContext('2d');
-    let w = 0, h = 0, raf = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const str = () => { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    str();
-    window.addEventListener('resize', str);
-    const n = Math.round(Math.min(90, (w * h) / 14000));
-    const p = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + 0.4,
-      vy: Math.random() * 0.35 + 0.12, vx: (Math.random() - 0.5) * 0.15,
-      fase: Math.random() * Math.PI * 2, guld: jul ? Math.random() < 0.45 : Math.random() < 0.25,
-    }));
-    const tegn = (tid) => {
-      ctx.clearRect(0, 0, w, h);
-      for (const d of p) {
-        d.y += d.vy; d.x += d.vx + Math.sin(tid / 1600 + d.fase) * 0.12;
-        if (d.y > h + 4) { d.y = -4; d.x = Math.random() * w; }
-        const glim = d.guld ? 0.35 + 0.65 * Math.abs(Math.sin(tid / 700 + d.fase)) : 0.55;
-        ctx.globalAlpha = glim;
-        ctx.fillStyle = d.guld ? '#F2C38A' : '#FBF5EC';
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(tegn);
-    };
-    raf = requestAnimationFrame(tegn);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', str); };
-  }
-
   /* ---------- hvornår vises den ---------- */
   function efterValgt() { try { return sessionStorage.getItem(EFTER) === '1'; } catch (e) { return false; } }
 
   function tjekBestil() {
     if (!paaBestil || el) return;
+    const dag = q.get('dag');
+    if (!demo && dag && !S.isInClosure(dag)) return;
     if (demo || (aktiv() && !efterValgt())) vis();
   }
 
