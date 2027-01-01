@@ -9,7 +9,10 @@
    Bygger på den ferie/luk-periode, admin allerede har (S.getClosure).
    - bestil.html: skærmen vises, så snart siden åbner i ferien.
    - forsiden / tapas: klik på "Bestil" i ferien viser skærmen i
-     stedet for bestillingssiden.
+     stedet for bestillingssiden – med en knap videre til at
+     forudbestille til efter ferien.
+   - "Forudbestil" ved en bestemt dag EFTER ferien går direkte til
+     bestillingen (1/1-2027). Feriedagene selv er stadig lukket.
    - Er perioden sat med juleknappen (tema: 'jul') – eller ligger den
      hen over jul/nytår – får skærmen jule- og nytårsudgaven.
    - Forhåndsvis uden at lukke noget: ?ferieskaerm=1 (eller =jul).
@@ -47,6 +50,11 @@
     const datoer = [`${y}-12-24`, `${y}-12-31`, `${y + 1}-01-01`];
     return datoer.some((d) => d >= fra && d < c.reopen);
   }
+
+  /* kan man allerede nu bestille til efter ferien? Kalenderen går 14 dage frem */
+  const kanForud = (c) => !!c.reopen && c.reopen <= S.addDays(S.todayISO(), 13);
+  const husk = () => { try { sessionStorage.setItem(EFTER, '1'); } catch (e) { /* privat browsing */ } };
+  let maal = ''; /* det link, der blev trykket på */
 
   const aktiv = () => !!demo || S.isClosureNow();
 
@@ -99,8 +107,7 @@
 .fsk__knap--ghost:hover,.fsk__knap--ghost:focus-visible{background:rgba(251,245,236,.1);color:#FBF5EC}
 .fsk__bund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
 .fsk__hilsen{margin:0;font:400 12px/1.4 "Tenor Sans",serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,245,236,.6)}
-.fsk__efter{background:none;border:0;padding:6px 0;color:#F2A26A;font:500 14px/1.3 "Host Grotesk",system-ui;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
-.fsk__efter:hover,.fsk__efter:focus-visible{color:#FBF5EC;outline:none}
+button.fsk__knap{border:0;cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0}
 .fsk [data-ind]{opacity:0;transform:translateY(14px)}
 .fsk.is-aaben [data-ind]{animation:fskInd .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
 @keyframes fskInd{to{opacity:1;transform:none}}
@@ -166,8 +173,12 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
         <div class="fsk__info">
           <div class="fsk__linje" ${ind()}>
             <span class="fsk__ikon" aria-hidden="true">${IKON.kurv}</span>
-            <div><h3>Online-bestilling er lukket i ferien</h3>
-            <p>Du kan ikke bestille mad på hjemmesiden, mens vi holder lukket${t.aabner ? ` – vi tager imod bestillinger igen ${esc(t.aabner)}` : ''}.</p></div>
+            ${kanForud(c)
+              ? `<div><h3>Køkkenet holder lukket i ferien</h3>
+            <p>Men du kan allerede nu forudbestille til ${esc(t.aabner)} og dagene efter.</p>
+            <div class="fsk__knapper"><button type="button" class="fsk__knap fsk__efter">Forudbestil<i>→</i></button></div></div>`
+              : `<div><h3>Online-bestilling er lukket i ferien</h3>
+            <p>Du kan ikke bestille mad på hjemmesiden, mens vi holder lukket${t.aabner ? ` – vi tager imod bestillinger igen ${esc(t.aabner)}` : ''}.</p></div>`}
           </div>
           <div class="fsk__linje fsk__selskab" ${ind()}>
             <span class="fsk__ikon" aria-hidden="true">${IKON.tlf}</span>
@@ -181,7 +192,6 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
         </div>
         <div class="fsk__bund" ${ind()}>
           <p class="fsk__hilsen">${t.hilsen}</p>
-          ${paaBestil && c.reopen ? `<button type="button" class="fsk__efter">Bestil til efter ferien →</button>` : ''}
         </div>
       </article>`;
 
@@ -221,7 +231,7 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
 
   function luk(efter) {
     if (!el) return;
-    if (efter) { try { sessionStorage.setItem(EFTER, '1'); } catch (e) { /* privat browsing */ } }
+    if (efter) husk();
     const gammel = el;
     el = null;
     gammel.classList.remove('is-aaben');
@@ -229,6 +239,7 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
     if (stopFx) { stopFx(); stopFx = null; }
     setTimeout(() => gammel.remove(), 450);
     if (sidsteFokus && sidsteFokus.focus) sidsteFokus.focus({ preventScroll: true });
+    if (efter && !paaBestil) { location.href = maal || 'bestil.html#bestil'; return; }
     /* lukker man på bestillingssiden uden at ville bestille, sendes
        man til forsiden – der er intet at bestille i ferien */
     if (paaBestil && !efter && !demo) location.href = 'index.html';
@@ -279,6 +290,11 @@ html.fsk-laast,html.fsk-laast body{overflow:hidden!important}
     if (paaBestil || !aktiv()) return;
     const a = e.target.closest && e.target.closest('a[href*="bestil.html"]');
     if (!a) return;
+    /* en bestemt dag efter ferien: lige igennem til bestillingen */
+    const dag = new URL(a.href, location.href).searchParams.get('dag');
+    if (dag && !demo && !S.isInClosure(dag)) { husk(); return; }
+    if (efterValgt() && !demo) return;
+    maal = a.href;
     e.preventDefault();
     vis();
   }, true);
