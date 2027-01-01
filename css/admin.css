@@ -1416,6 +1416,9 @@ body.dv-open { overflow: hidden; }
 }
 .menued__catlabel input { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
 .menued__catknap { display: flex; gap: 6px; }
+.menued__catbestil { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+.menued__catbestil .menued__catlabel input { font-family: var(--font-body); font-weight: 500; font-size: 1rem; }
+.menued__catlabel[hidden] { display: none; }
 .menued__catinfo { margin: 8px 0 10px; font-size: 0.82rem; color: var(--ink-soft); }
 .menued__cat[data-ci] .menued__items { display: grid; gap: 10px; }
 .menued__item--full {

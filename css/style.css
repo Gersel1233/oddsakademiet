@@ -1939,6 +1939,8 @@ body.menupage { padding-bottom: 0 !important; }
 .menuline--soldout .menuline__name { color: var(--ink-soft); }
 .menuline--soldout .menuline__name,
 .menuline--soldout .menuline__price { text-decoration: line-through; text-decoration-color: rgba(179, 55, 43, 0.55); }
+.menucat__note { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 10px; }
+.menucat__note a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .menuline--soldout .menuline__desc { opacity: 0.6; }
 .bitem--soldout { opacity: 0.68; }
 .bitem--soldout .bitem__info strong { text-decoration: line-through; text-decoration-color: rgba(179, 55, 43, 0.55); color: var(--ink-soft); }

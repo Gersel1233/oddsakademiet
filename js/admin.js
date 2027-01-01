@@ -3369,6 +3369,15 @@
             <button type="button" class="abtn abtn--danger abtn--icon" data-act="del-cat" title="Slet kategorien">🗑</button>
           </div>
         </div>
+        <div class="menued__catbestil">
+          <label class="menued__catlabel"><span>Bestilling på hjemmesiden</span>
+            <select class="inline-input" data-f="kunvis">
+              <option value="0" ${cat.kunVis ? '' : 'selected'}>Kan bestilles online</option>
+              <option value="1" ${cat.kunVis ? 'selected' : ''}>Vises kun – kan ikke bestilles online</option>
+            </select></label>
+          <label class="menued__catlabel" ${cat.kunVis ? '' : 'hidden'}><span>Tekst til kunden</span>
+            <input class="inline-input" data-f="catnote" value="${esc(cat.note || '')}" placeholder="Fx Bestil senest dagen før på mail" /></label>
+        </div>
         <p class="menued__catinfo">${n ? `${n} ${n === 1 ? 'ret' : 'retter'} · står på hjemmesiden under „${esc(cat.name || 'Uden navn')}"` : 'Ingen retter endnu – kategorien vises ikke på hjemmesiden, før der er en ret i den.'}</p>
         <div class="menued__items">
           ${(cat.items || []).map((item, ii) => menuRetHtml(item, ii, ci, cat.items.length, cats, dubletter)).join('')}
@@ -3469,11 +3478,21 @@
     })).filter((v) => v.navn);
     const laesValgTitel = (itemEl) => ($('[data-f="valgtitel"]', itemEl)?.value || '').trim();
 
+    /* "Vises kun": kategorien står på menukortet, men kan ikke lægges i kurven */
+    const laesKunVis = (catEl) => {
+      const note = ($('[data-f="catnote"]', catEl)?.value || '').trim();
+      return {
+        ...($('[data-f="kunvis"]', catEl)?.value === '1' ? { kunVis: true } : {}),
+        ...(note ? { note } : {}),
+      };
+    };
+
     function collectMenu() {
       const categories = $$('#menuCats .menued__cat').map((catEl) => ({
         id: catEl.dataset.id || `cat-${Math.random().toString(36).slice(2, 8)}`,
         name: $('[data-f="catname"]', catEl).value.trim() || 'Uden navn',
         availability: $('[data-f="availability"]', catEl).value,
+        ...laesKunVis(catEl),
         items: $$('.menued__item', catEl).map((itemEl) => ({
           name: $('[data-f="name"]', itemEl).value.trim(),
           desc: $('[data-f="desc"]', itemEl).value.trim(),
@@ -3541,6 +3560,7 @@
           id: catEl.dataset.id || `cat-${Math.random().toString(36).slice(2, 8)}`,
           name: $('[data-f="catname"]', catEl).value,
           availability: $('[data-f="availability"]', catEl).value,
+          ...laesKunVis(catEl),
           items: $$('.menued__item', catEl).map((itemEl) => ({
             name: $('[data-f="name"]', itemEl).value,
             desc: $('[data-f="desc"]', itemEl).value,
@@ -3578,6 +3598,7 @@
         toast(`„${(ret.name || 'Retten').trim()}" står nu under „${menu2.categories[til].name || 'Uden navn'}" ✓`);
         return;
       }
+      if (e.target.matches('[data-f="kunvis"]')) { collectAndSave(); return; }
       if (e.target.matches('input, select')) autosaveMenu();
     };
 

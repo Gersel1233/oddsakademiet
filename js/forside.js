@@ -204,16 +204,18 @@
 
   /* ---------- menukort ---------- */
   const katId = (n) => 'kat-' + String(n).toLowerCase().replace(/[^a-z0-9æøå]+/g, '-');
+  /* kategoriens egen tekst – en mailadresse bliver til et link */
+  const noteHtml = (t) => esc(t).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
   const tegnMenu = () => {
     const el = $('#menukort'), nav = $('#katnav'); if (!el) return;
     const M = menu();
     if (nav) nav.innerHTML = M.map((k) => `<a href="#${katId(k.name)}">${esc(k.name)}</a>`).join('');
     if (!katAaben) katAaben = new Set(M.length ? [M[0].name] : []);
-    el.innerHTML = M.map((k) => `<div class="kat${katAaben.has(k.name) ? ' aaben' : ''}" id="${katId(k.name)}" data-kat="${esc(k.name)}"><h3><button type="button" class="kat-knap" aria-expanded="${katAaben.has(k.name)}">${esc(k.name)}<span class="kat-tal">${k.items.length}</span></button></h3><div class="kat-retter"><div>${k.items.map((r) => {
+    el.innerHTML = M.map((k) => `<div class="kat${katAaben.has(k.name) ? ' aaben' : ''}" id="${katId(k.name)}" data-kat="${esc(k.name)}"><h3><button type="button" class="kat-knap" aria-expanded="${katAaben.has(k.name)}">${esc(k.name)}<span class="kat-tal">${k.items.length}</span></button></h3><div class="kat-retter"><div>${k.note ? `<p class="kat-note">${noteHtml(k.note)}</p>` : ''}${k.items.map((r) => {
       const harPris = r.price != null && r.price !== '';
       const ud = !!r.soldout;
       const faa = !ud && r.left != null && r.left !== '' ? `<span class="i-kurv">Kun ${Number(r.left)} tilbage</span>` : '';
-      return `<div class="ret ${ud ? 'ud' : ''}"><div><b>${esc(r.name)}${faa}</b>${r.desc ? `<i>${esc(r.desc)}</i>` : ''}</div>${ud ? '<span class="ud-tag">Udsolgt</span>' : ''}<em>${harPris ? kr(r.price) : 'Spørg i baren'}</em>${harPris && !ud ? `<a class="plus" href="${bestilLink(r.name, k.name)}" aria-label="Bestil ${esc(r.name)}">+</a>` : '<span class="plus-tom"></span>'}</div>`;
+      return `<div class="ret ${ud ? 'ud' : ''}"><div><b>${esc(r.name)}${faa}</b>${r.desc ? `<i>${esc(r.desc)}</i>` : ''}</div>${ud ? '<span class="ud-tag">Udsolgt</span>' : ''}<em>${harPris ? kr(r.price) : 'Spørg i baren'}</em>${harPris && !ud && !k.kunVis ? `<a class="plus" href="${bestilLink(r.name, k.name)}" aria-label="Bestil ${esc(r.name)}">+</a>` : '<span class="plus-tom"></span>'}</div>`;
     }).join('')}</div></div></div>`).join('');
   };
   let katAaben = null;

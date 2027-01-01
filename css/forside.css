@@ -410,6 +410,8 @@ button.plus{border:0;cursor:pointer}
 .dag .ude-tag{font:400 11px/1 "Tenor Sans",serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A26A;margin-left:10px;font-style:normal;vertical-align:middle}
 .dag .t a.knap.lille{text-decoration:none}
 .plus-tom{width:42px;flex:none}
+.kat-note{margin:14px 0 4px;font-size:15px;line-height:1.5;color:var(--kaffe2)}
+.kat-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 a.plus{text-decoration:none}
 .dagbesked{margin-top:18px;max-width:520px;padding:14px 16px;border:1px solid rgba(251,245,236,.35);font:500 15px/1.5 "Host Grotesk";color:var(--papir);background:rgba(26,16,10,.35)}
 .nyhed .ram{border:0;cursor:pointer;display:block;width:100%;text-align:left}

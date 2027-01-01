@@ -68,12 +68,16 @@
     if (/salat/.test(key)) return '🥗';
     if (/friture|pommes|frit/.test(key)) return '🍟';
     if (/drik/.test(key)) return '🥤';
+    if (/smørrebrød/.test(key)) return '🍞';
     if (/bowl/.test(key)) return '🥗';
     if (/nacho/.test(key)) return '🌮';
     if (/ret/.test(key)) return '🍽️';
     if (/andet|brød|panini|sandwich/.test(key)) return '🥖';
     return '🍽️';
   }
+
+  /* kategoriens egen tekst – en mailadresse bliver til et link */
+  const noteHtml = (t) => esc(t).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
 
   function renderCategories() {
     const wrap = $('#menuCategories');
@@ -86,6 +90,7 @@
       return `
       <div class="card menucat ${wide ? 'menucat--wide' : ''} is-visible" data-reveal>
         <h4><span class="menucat__icon" aria-hidden="true">${catIcon(cat)}</span>${esc(cat.name)}${cat.availability === 'hverdage' ? '<span class="menucat__badge">Kun hverdage</span>' : ''}</h4>
+        ${cat.note ? `<p class="menucat__note">${noteHtml(cat.note)}</p>` : ''}
         <div class="menucat__items">
         ${cat.items.map((item) => `
           <div class="menuline ${item.soldout ? 'menuline--soldout' : ''}">
@@ -103,7 +108,7 @@
     /* note om weekend-udvalget, hvis nogle kategorier kun er hverdage */
     const note = $('#menucatsNote');
     if (note) {
-      const weekendCats = cats.filter((c) => c.availability !== 'hverdage').map((c) => c.name);
+      const weekendCats = cats.filter((c) => c.availability !== 'hverdage' && !c.kunVis).map((c) => c.name);
       note.textContent = cats.some((c) => c.availability === 'hverdage') && weekendCats.length
         ? `I weekenden serverer vi: ${weekendCats.join(', ')}.`
         : '';

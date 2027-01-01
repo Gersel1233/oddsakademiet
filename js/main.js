@@ -964,6 +964,9 @@
     const extras = (menu.weekly[wIdx] || []).filter((i) => i.name);
     if (extras.length) groups.push({ name: 'Dagens ekstra retter', items: extras });
     menu.categories
+      /* "Vises kun" (fx smørrebrød, der bestilles dagen før på mail) kan
+         ikke lægges i kurven */
+      .filter((cat) => !cat.kunVis)
       .filter((cat) => cat.availability !== 'hverdage' || !weekend)
       .map((cat) => ({ name: cat.name, items: cat.items.filter((i) => i.name) }))
       /* en tom kategori giver ikke en tom fane i bestillingen */
